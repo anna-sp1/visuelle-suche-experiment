@@ -145,8 +145,20 @@ const glasses_check_trial = {
     }
 };
 
+// Hinweis direkt nach der Einwilligung (19.11.2026): JATOS beendet einen neu geladenen Durchlauf (FAIL);
+// ab hier ist auch die Browser-Warnung beim Verlassen/Neuladen aktiv.
+const one_sitting_trial = {
+    type: jsPsychHtmlButtonResponse,
+    stimulus: `<div><h2 style="margin-top:0; margin-bottom:18px">Before you start</h2>
+        <p>Please complete the study in one sitting. It takes about 30–35 minutes.</p>
+        <p style="margin-bottom:24px">Do not reload this page or use your browser's back button, as this would end the study.</p></div>`,
+    choices: ['Next'],
+    data: { phase: 'one_sitting_info' }
+};
+
 let intro_timeline = [
     consent_trial, // Einwilligung zuerst
+    one_sitting_trial, // Hinweis: in einem Zug, nicht neu laden
     glasses_check_trial, // <--- Startbildschirm mit Brillen-Abfrage
     {
         // Text 1

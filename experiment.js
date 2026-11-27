@@ -11,7 +11,7 @@ if (!condition && conditionSource === 'jatos_failed') {
     document.body.innerHTML = `
         <main style="max-width: 650px; margin: 15vh auto; padding: 24px; font-family: sans-serif;">
             <h1>The study could not be started</h1>
-            <p>The study could not be prepared due to a connection problem. Please reload this page. If the problem persists, please return the study on Prolific and contact the study team.</p>
+            <p>The study could not be prepared due to a connection problem. Please return the study on Prolific. We apologise for the inconvenience.</p>
         </main>`;
     return;
 }
@@ -696,6 +696,11 @@ const outro_trial = {
         </ol>
         <p><strong>Why was this necessary?</strong> If participants had known these details in advance, this would have influenced how they work with the agent and how they evaluate it, and our research question could not have been answered. Withholding information in this way is a common procedure in psychological research. We apologise for any confusion it may have caused.</p>
         <p><strong>Why your data matter.</strong> Your responses help us understand how AI agents can be designed so that people stay in control and notice their errors.</p>
+        <!-- Optional feedback (27.11.2026): for all participants, before the withdrawal choice; discarded on withdrawal (nothing is uploaded). -->
+        <div style="margin: 22px 0; padding: 16px 20px; border: 1px solid #d5d9de; border-radius: 4px; background: #f7f8fa;">
+            <p style="margin: 0 0 10px 0;"><label for="debrief-feedback"><strong>Your feedback (optional).</strong> Was anything unclear, or do you have any comments or ideas about this study? Please do not include any personal information, such as your name.</label></p>
+            <textarea id="debrief-feedback" rows="4" maxlength="2000" style="display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; font-size: 15px; font-family: Arial, Helvetica, sans-serif; line-height: 1.5; color: #222222; background: #ffffff; border: 1px solid #98a2b3; border-radius: 3px; resize: vertical;"></textarea>
+        </div>
         <div style="margin: 22px 0; padding: 16px 20px; border: 1px solid #d5d9de; border-radius: 4px; background: #f7f8fa;">
             <p style="margin: 0 0 12px 0;"><strong>Your choice (optional).</strong> If you do not want your data to be used, please tick the box below. Otherwise, your data will be used for this research as planned. You can also withdraw later by sending us a message via Prolific within two weeks of your participation. Withdrawing does not affect your payment.</p>
             <label style="display: block; cursor: pointer;"><input type="checkbox" id="debrief-withdraw" style="width: 16px; height: 16px; vertical-align: -2px; margin-right: 10px;">I do <strong>not</strong> want my data to be used.</label>
@@ -721,7 +726,8 @@ const outro_trial = {
         box.addEventListener('change', toggle);
         document.getElementById('withdraw-cancel').addEventListener('click', () => { box.checked = false; toggle(); });
         document.getElementById('withdraw-yes').addEventListener('click', () => jsPsych.finishTrial({ withdrawn: true }));
-        finish.addEventListener('click', () => { if (!box.checked) jsPsych.finishTrial({ withdrawn: false }); });
+        const feedback = () => (document.getElementById('debrief-feedback')?.value || '').trim();
+        finish.addEventListener('click', () => { if (!box.checked) jsPsych.finishTrial({ withdrawn: false, participant_feedback: feedback() }); });
     },
     on_finish: data => {
         submitted = true;
@@ -732,21 +738,6 @@ const outro_trial = {
     }
 };
 timeline.push(outro_trial);
-
-// 6.6 Pilot feedback: only with feedback=1 in the study link (pilots), never in the main study.
-// Optional free text after the debriefing; skipped if the participant withdrew (nothing is saved then).
-if (isPilotFeedbackEnabled(search)) timeline.push({
-    timeline: [{
-        type: jsPsychSurveyText,
-        questions: [{ prompt: 'Was anything in this study unclear, confusing or not working as expected? We also welcome any other feedback you may have. (optional)',
-                      name: 'pilot_feedback', rows: 6, columns: 70, required: false }],
-        button_label: 'Next',
-        data: { phase: 'pilot_feedback' },
-        on_finish: data => { data.pilot_feedback = (data.response?.pilot_feedback || '').trim(); }
-    }],
-    progress_optional: true,
-    conditional_function: () => jsPsych.data.get().filter({ phase: 'submission' }).last(1).values()[0]?.data_use_consent === YES_NO_CODES.yes
-});
 
 loadAiResources(condition, { allowValidatedPartial: debugEnabled }).then(resources => {
     for (const { plan, symbols } of resources) {
