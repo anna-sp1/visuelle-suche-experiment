@@ -14,7 +14,7 @@ Eine Zeile je abgeschlossenem jsPsych-Trial, UTF-8, CSV mit doppelten Anfuehrung
 | agent_id | DA02 bei Standard; uppercase Teilnehmer-Agent-ID bei Customization, zuvor null. jsPsych addProperties ergaenzt auch vorhandene Zeilen. |
 | wearing_glasses | 1=benoetigt und traegt Sehhilfe; 0=benoetigt keine. Kein Yes/No-Surveyitem. |
 | record_index | 1-basierter Exportzeilenindex |
-| phase | manual_training, ai_practice, main_task; pre_perceptions, post_perceptions, final_perceptions, ai_perceptions, final_pattern_probe; pre_perceptions_intro, main_task_transition, post_task_intro, responsibility_scenario, final_questionnaire_intro, submission. Aeltere Einfuehrungsseiten haben ggf. keine phase. |
+| phase | one_sitting_info (Hinweis nach der Einwilligung, seit 19.11.2026), manual_training, ai_practice, main_task; pre_perceptions, post_perceptions, final_perceptions, ai_perceptions, final_pattern_probe; pre_perceptions_intro, main_task_transition, post_task_intro, responsibility_scenario, final_questionnaire_intro, submission. Aeltere Einfuehrungsseiten haben ggf. keine phase. |
 | scale | ownership, satisfaction, trust, responsibility, manipulation, attitude bei Skalen |
 | trial_index | Training 1-5, AI Practice 1-10, Main 1-30; sonst jsPsych-Index |
 | trial_type, internal_node_id, time_elapsed | jsPsych Pluginname, Timeline-Knoten-ID und kumulative Millisekunden (soweit vom Plugin geliefert) |
@@ -29,7 +29,7 @@ Eine Zeile je abgeschlossenem jsPsych-Trial, UTF-8, CSV mit doppelten Anfuehrung
 | preprocessing_seed | Fester Seed des generierten Plans |
 | miss_symbol_ids, false_alarm_symbol_ids, ai_marked_symbol_ids, error_symbol_ids | JSON-Listen konkreter IDs; nur diese mehrwertigen Zuordnungen bleiben JSON |
 | submitted | true auf der Abschlusszeile nach Submit |
-| pilot_feedback | Nur mit `feedback=1` im Link: optionaler Freitext nach dem Debriefing (Zeile mit phase `pilot_feedback`), leer wenn nichts eingegeben |
+| participant_feedback | Optionaler Freitext auf der Debriefing-Seite (Zeile mit phase `submission`, seit 27.11.2026), höchstens 2000 Zeichen, leer wenn nichts eingegeben. Bei Widerruf wird nichts gespeichert. Ältere Pilotdaten: `pilot_feedback` (eigene Seite, nur mit `feedback=1`). |
 
 ## Survey-Spalten
 

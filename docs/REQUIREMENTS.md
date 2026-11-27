@@ -32,6 +32,18 @@ In AI Practice und Main Task erscheint beim Final Verdict zusaetzlich die Anzahl
 
 Ein Rundencounter zeigt die aktuelle Trialnummer, klein und grau rechts ueber dem KI-Panel, nicht darin (Nutzerentscheidung 09.11.2026: das KI-Panel zeigt nur die Ausgabe des Agenten; moeglichst wenig Text, daher nur die Zahl). AI Practice (PrePO) zeigt `x/10`, Main Task (PostPO) zeigt `x/30`; beide Phasen zaehlen separat ab 1.
 
+## Nutzerentscheidungen 27.11.2026
+
+- Optionales Freitextfeld für alle Teilnehmenden auf der Debriefing-Seite, zwischen „Why your data matter“ und der Widerrufsbox: „Your feedback (optional). Was anything unclear, or do you have any comments or ideas about this study? Please do not include any personal information, such as your name.“ Ohne Platzhaltertext, höchstens 2000 Zeichen, gespeichert als `participant_feedback`. Bei Widerruf wird wie bisher nichts gespeichert.
+- Die eigene Pilot-Feedbackseite (`feedback=1`) entfällt, damit niemand zweimal gefragt wird.
+- Offen (Studienleitung): Hinweis ans Ethikbüro; Freitexte nicht ungeprüft in einen offenen Datensatz.
+
+## Nutzerentscheidungen 19.11.2026
+
+- Bibliotheken lokal in `lib/` statt von CDNs (keine IP-Weitergabe an Dritte); Build-Skripte packen die Dateien mit.
+- Eigene Seite „Before you start“ direkt nach der Einwilligung: in einem Zug bearbeiten (ca. 30–35 min), nicht neu laden, nicht Zurück-Knopf. Die Einwilligung selbst bleibt unverändert (Wortlaut im Ethikantrag).
+- Fehlermeldung bei Verbindungsproblem vor Studienbeginn verweist nicht mehr aufs Neuladen (JATOS würde den Durchlauf beenden), sondern nur auf die Rückgabe der Studie (keine Nachricht nötig).
+
 ## Nutzerentscheidungen 18.11.2026 (nach dem Start des internen Piloten)
 
 - Leichterer Einstieg in die Hauptaufgabe: Hauptdurchgang 1–4 verwenden die bisher ungenutzten Kalibrierungsbilder Pre 11, 13, 15, 16 (36/44/53/58 Symbole) statt 60/60/65/65. Misses/FAs der ersetzten Durchgänge bleiben, Urteile bleiben richtig (2× Pass, 2× Reject); erstes falsches Urteil weiterhin in Durchgang 6. Stimuli_log.xlsx (PostPO und Generator Settings, Zeilen 1–4) und `scripts/source_asset_mapping.json` angepasst; alte Archive bleiben erhalten. Durch die kumulierte Ausbalancierung ändert sich in High (v2/v4) zusätzlich die Fehlerauswahl in Hauptdurchgang 9.
@@ -178,7 +190,7 @@ Items, Bildzuordnungen, konkrete Darstellungen und genaue Texte dürfen nicht au
 - Agent-ID-Text (Nutzerentscheidung 08.11.2026): „First, give your AI agent an identification. Identifications must consist of 2 letters and 2 numbers (e.g. AI01).“
 - Standard-Preview (Nutzerentscheidung 05.11.2026): „DA02 was set up with a specific search order.“ ersetzt „has learned a specific search order based on defect-occurrence probabilities“, damit der Standard-Agent nicht kompetenter wirkt als der selbst konfigurierte (möglicher Confound mit Trust/Oversight).
 - Demo-Hinweis (Nutzerentscheidung 05.11.2026, geändert 08.11.2026): Das Bild-Etikett (`#preview-badge`) zeigt von Anfang an „Example component with more than 10 defects (correct verdict: Reject)“ (`PREVIEW_BADGE_TEXT`); das Beispielbild hat immer 14 Defekte. Kein Zurücksetzen mehr. Zweck: Teilnehmende sollen den roten Rahmen nicht als Fehler deuten. Bewusst im Etikett statt im Panel, weil das Panel sonst wächst und auf 1366×768-Bildschirmen knapp wird.
-- Pilot-Feedback (Nutzerentscheidung 05.11.2026): Mit `feedback=1` im Studienlink folgt nach dem Debriefing eine optionale Freitextseite („Was anything in this study unclear, confusing or not working as expected? We also welcome any other feedback you may have. (optional)“), gespeichert als `pilot_feedback`. Nur für Pilots; nicht bei zurückgezogener Einwilligung. Wird nicht ausgewertet, nur zur Verbesserung des Experiments.
+- Pilot-Feedback (Nutzerentscheidung 05.11.2026): Mit `feedback=1` im Studienlink folgt nach dem Debriefing eine optionale Freitextseite („Was anything in this study unclear, confusing or not working as expected? We also welcome any other feedback you may have. (optional)“), gespeichert als `pilot_feedback`. Nur für Pilots; nicht bei zurückgezogener Einwilligung. Wird nicht ausgewertet, nur zur Verbesserung des Experiments. **Ersetzt am 27.11.2026** durch das Feedbackfeld auf der Debriefing-Seite (siehe Nutzerentscheidungen 27.11.2026).
 - Apply übernimmt Einstellungen und startet die Preview erneut; mehrfach nutzbar. Proceed speichert aktuelle Einstellungen dauerhaft in Teilnehmerdaten und beendet den Trial.
 - Speichern: `agent_id` und je Dimension `custom_<dimension>_start`/`custom_<dimension>_order`, wobei Background als `background` benannt wird.
 - Preview auf echter Stimulusdatei, nicht interaktive Ringe; vorhandene Anfangsvorlage nicht paraphrasieren, während der Suche `... searching ...`, am Ende Final verdict. Danach Apply/Proceed erneut nutzbar.
