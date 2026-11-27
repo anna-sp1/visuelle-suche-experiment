@@ -105,7 +105,8 @@ for (const [version, customization, predictability] of [
         // No development loop/menu or admin configuration in normal runs.
         assert.ok(calls.timeline.every(node => !node.loop_function));
         assert.ok(calls.timeline[0].timeline[0].stimulus.includes('Declaration of consent')); // consent first
-        assert.ok(calls.timeline[0].timeline[1].stimulus.includes('glasses'));
+        assert.ok(calls.timeline[0].timeline[1].stimulus.includes('one sitting')); // 19.11.2026
+        assert.ok(calls.timeline[0].timeline[2].stimulus.includes('glasses'));
         assert.equal(calls.timeline[1].timeline.length, 5); // training retained
         assert.equal(calls.timeline[3].conditional_function(), !customization);
         assert.equal(calls.timeline[4].conditional_function(), customization);
