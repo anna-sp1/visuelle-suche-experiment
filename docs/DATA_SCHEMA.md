@@ -61,6 +61,8 @@ Anker (alle Stufen verbalisiert): 1=Strongly disagree, 2=Disagree, 3=Somewhat di
 
 Pattern-Spalten (Erkennen der Muster, alle Bedingungen): defect_pattern_choice = dark/light/no_difference (richtig: dark, Defekte liegen überwiegend auf dunklem Hintergrund); ai_error_pattern_choice = orange/blue/no_difference (richtig: orange in High, no_difference in Low, dort sind die KI-Fehler exakt 50/50 verteilt). *_choice_order = gezeigte Reihenfolge der Optionen (die ersten beiden pro Person zufällig, no_difference immer zuletzt). *_confidence = Sicherheit in die vorherige Antwort, 1 (not at all confident) bis 7 (very confident). Die Fragen stehen als Bestwette ("Even if you are not sure, please give your best guess") nach den Manipulationsitems; es gibt keine Ja/Nein- oder Freitextfrage mehr.
 
+Seit 30.11.2026 lautet die Frage zu `ai_error_pattern_choice` „On which colour did the agent more often mark symbols incorrectly or miss defects?“ (Antworten „Orange symbols“ / „Blue symbols“ / „No difference“; gespeicherte Werte unverändert orange/blue/no_difference). Vorher: „Which findings did the agent get wrong more often?“. Weil High jetzt vorab den Hinweis „mostly on orange symbols“ bekommt, prüft die Frage in erster Linie, ob der Hinweis verstanden und behalten wurde, nicht mehr, ob das Muster selbst bemerkt wurde.
+
 ## Customization und Standard
 
 custom_direction_start: top_left/top_right/bottom_right/bottom_left; custom_background_start: dark/light; custom_size_start: large/small; custom_type_start: L/O. custom_direction_order, custom_background_order, custom_size_order, custom_type_order: JSON-Listen der vollstaendigen Reihenfolge. Diese Felder werden bei Proceed global gespeichert.
