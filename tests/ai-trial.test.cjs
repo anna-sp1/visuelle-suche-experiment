@@ -278,3 +278,40 @@ test('Pass/Reject before the verdict: click ignored, accepted once the verdict i
     assert.equal(s.finished[0].responded_before_ai_verdict, undefined);
     assert.equal(s.timers.size, 0);
 });
+
+test('search log (27.11./30.11.2026): collapsed, status messages without numbers, process only, 4 areas x 8 checks, opens counted; each step >= 250 ms', () => {
+    const s = setup(), item = fixture(1, 'main_task', 'Pass', 3);
+    const trial = create(s, 1, item);
+    const html = trial.stimulus();
+    assert.match(html, /<details id="ai-search-log" class="ai-search-log"><summary id="ai-search-log-summary">4 areas, 8 checks each <span class="search-log-toggle">show log<\/span><\/summary>/);
+    trial.on_load();
+    const log = s.document.getElementById('ai-search-log');
+    const list = s.document.getElementById('ai-search-log-list');
+    // Start delay (1 s main task), then the first step; the second step follows only after >= 250 ms.
+    s.tick(Math.round(AI_START_DELAY_MS_MAIN() / 30) + 1);
+    assert.equal(list.children.length, 2); // area heading + first check
+    s.tick(7);
+    assert.equal(list.children.length, 2);
+    s.tick(2);
+    assert.equal(list.children.length, 3);
+    // Open twice during the search, close once.
+    log.open = true; log.handlers.toggle(); s.advance(400);
+    log.open = false; log.handlers.toggle();
+    assert.equal(s.document.getElementById('ai-search-log-summary').innerHTML, '4 areas, 8 checks each <span class="search-log-toggle">show log</span>');
+    log.open = true; log.handlers.toggle();
+    assert.equal(s.document.getElementById('ai-search-log-summary').innerHTML, '4 areas, 8 checks each <span class="search-log-toggle">hide log</span>');
+    s.tick(3000);
+    const texts = list.children.map(li => li.textContent);
+    assert.equal(texts.length, 36);
+    assert.equal(list.children.filter(li => li.className === 'ai-search-log-area').length, 4);
+    assert.equal(texts[0], 'Scanning bottom right area');
+    assert.equal(texts[1], 'Checking light areas for small Os');
+    assert.equal(texts[35], 'Checking dark areas for large Ls');
+    assert.ok(texts.every(t => !/none|found|marked|defect/i.test(t)));
+    s.advance(100);
+    s.document.getElementById('ai-pass').click();
+    const row = s.finished[0];
+    assert.equal(row.search_log_open_count, 2);
+    assert.ok(row.search_log_open_ms >= 500);
+});
+function AI_START_DELAY_MS_MAIN() { return 1000; }
