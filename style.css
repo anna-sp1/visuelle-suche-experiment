@@ -903,3 +903,52 @@ html body #dir-grid.dir-busy { opacity: 1 !important; }
 #jspsych-content:not(:has(.experiment-container, .cfg-layout, .glasses-screen, .consent-screen, .doc-page)) #jspsych-html-button-response-stimulus p {
     max-width: 68ch;
 }
+
+/* 27. Search log in the agent panel (27.11.2026): collapsed by default, process only, scrolls inside itself */
+#jspsych-content .ai-search-log { margin-top: 10px; border-top: 1px solid #d5dbe3; padding-top: 6px; text-align: left; }
+#jspsych-content .ai-search-log summary { cursor: pointer; font-size: 12.5px !important; color: #475569; list-style: none; user-select: none; text-align: left; white-space: nowrap; }
+#jspsych-content .ai-search-log summary::-webkit-details-marker { display: none; }
+#jspsych-content .ai-search-log summary::before { content: "\25B8\00a0\00a0"; color: #64748b; }
+#jspsych-content .ai-search-log[open] summary::before { content: "\25BE\00a0\00a0"; }
+#jspsych-content .ai-search-log summary:focus-visible { outline: 2px solid #256c59; outline-offset: 2px; border-radius: 3px; }
+#jspsych-content .ai-search-log ol { list-style: none; margin: 6px 0 0 0; padding: 4px 0; max-height: 132px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; text-align: left; }
+#jspsych-content .ai-search-log li { display: block !important; margin: 0 !important; padding: 0 4px 0 6px !important; font-size: 11.5px !important; line-height: 1.5 !important; color: #334155; text-align: left !important; white-space: nowrap; }
+#jspsych-content .ai-search-log li.ai-search-log-area { font-weight: 700; color: #0f172a; background: #f1f5f9; }
+#jspsych-content .ai-search-log ol { max-height: 150px; margin-left: -12px !important; margin-right: -12px !important; }
+
+/* 28. Konfigurationsseite (30.11.2026, Variante C): rechte Spalte so hoch wie das Bild; der umrahmte Block scrollt in sich,
+   die Fußzeile (Demo speed, Apply/Preview, Proceed) bleibt unten sichtbar. Suchprotokoll unter der Kopfzeile (Variante B). */
+@media (min-width: 901px) {
+    /* ersetzt die vertikale Zentrierung aus Abschnitt 21 */
+    #jspsych-content .cfg-layout { align-items: stretch; grid-template-rows: auto minmax(0, 1fr) !important; grid-template-areas: 'img instr' 'img board' !important;
+        height: min(calc((min(1180px, 100vw - 40px) - 480px) / 1.25), calc(100vh - 110px)); }
+    #jspsych-content .cfg-layout > #preview-image-wrapper { align-self: start; }
+    #jspsych-content .cfg-board { overflow-y: auto; min-height: 0; display: flex; flex-direction: column; }
+    #jspsych-content .cfg-board > * { flex-shrink: 0; }
+    #jspsych-content .cfg-board .cfg-foot { position: sticky; bottom: 0; z-index: 2; margin-top: auto; }
+}
+#jspsych-content .cfg-head { flex-wrap: wrap; }
+#jspsych-content .cfg-search-log { flex: 0 0 100%; margin-top: 4px; border-top: 1px solid #cbd5e1; }
+#jspsych-content .cfg-search-log summary { display: block; text-align: left !important; }
+#jspsych-content .cfg-search-log ol { margin-left: 0 !important; margin-right: 0 !important; max-height: 120px; }
+
+/* 29. Scroll-Hinweise (30.11.2026): Scrollbalken immer sichtbar (auch bei macOS-Overlay-Scrollbalken) und Schatten am Rand,
+   solange in diese Richtung noch Inhalt verborgen ist (Klassen more-above / more-below aus attachScrollCues). */
+#jspsych-content .cfg-board::-webkit-scrollbar,
+#jspsych-content .ai-search-log ol::-webkit-scrollbar { width: 8px; }
+#jspsych-content .cfg-board::-webkit-scrollbar-track,
+#jspsych-content .ai-search-log ol::-webkit-scrollbar-track { background: #eef2f6; border-radius: 4px; }
+#jspsych-content .cfg-board::-webkit-scrollbar-thumb,
+#jspsych-content .ai-search-log ol::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; border: 1px solid #eef2f6; }
+/* daisyUI setzt scrollbar-color global (vererbt); in Chrome deaktiviert das die ::-webkit-scrollbar-Gestaltung, daher hier zurücksetzen. */
+#jspsych-content .cfg-board, #jspsych-content .ai-search-log ol { scrollbar-color: auto; scrollbar-width: auto; }
+#jspsych-content .ai-search-log ol { overflow-y: scroll !important; overflow-x: hidden !important; transition: box-shadow .15s; }
+#jspsych-content .ai-search-log ol.more-above { box-shadow: inset 0 10px 8px -8px rgba(15, 23, 42, .35); }
+#jspsych-content .ai-search-log ol.more-below { box-shadow: inset 0 -10px 8px -8px rgba(15, 23, 42, .35); }
+#jspsych-content .ai-search-log ol.more-above.more-below { box-shadow: inset 0 10px 8px -8px rgba(15, 23, 42, .35), inset 0 -10px 8px -8px rgba(15, 23, 42, .35); }
+#jspsych-content .cfg-board .cfg-foot { transition: box-shadow .15s; }
+#jspsych-content .cfg-board.more-below .cfg-foot { box-shadow: 0 -10px 10px -6px rgba(15, 23, 42, .30); }
+@supports (-moz-appearance: none) {
+    #jspsych-content .cfg-board, #jspsych-content .ai-search-log ol { scrollbar-width: thin; scrollbar-color: #94a3b8 #eef2f6; }
+}
+#jspsych-content .search-log-toggle { margin-left: 8px; color: #8a94a6; }   /* mittleres Grau, nicht Grün (Grün = Pass) */

@@ -134,3 +134,35 @@ function setLeaveWarning(on) {
     else window.removeEventListener('beforeunload', leaveWarningHandler);
     leaveWarningActive = on;
 }
+
+// Search log (user decisions 27.11. and 30.11.2026): status messages in plain language, without line numbers, that describe the
+// process only, never results (no 'none'/'found', no number of marks or symbols). Not anthropomorphic: no first
+// person, no reasons. 4 areas x 8 checks = 32 checks + 4 area lines = 36 lines. Used in the AI trials and the demo.
+// Returns HTML: the show/hide part is styled separately (30.11.2026).
+function searchLogSummary(open) {
+    return `4 areas, 8 checks each <span class="search-log-toggle">${open ? 'hide' : 'show'} log</span>`;
+}
+const SEARCH_LOG_LINE_NUMBERS = false;   // 30.11.2026: no line numbers (less 'code-like')
+function searchLogNumber(n) {
+    return SEARCH_LOG_LINE_NUMBERS ? `${String(n).padStart(2, '0')} ` : '';
+}
+function searchLogAreaText(n, step) {
+    return `${searchLogNumber(n)}Scanning ${step.direction.replaceAll('_', ' ')} area`;
+}
+function searchLogStepText(n, step) {
+    return `${searchLogNumber(n)}Checking ${step.background} areas for ${step.size} ${step.type}s`;
+}
+
+// Scroll cues (30.11.2026): marks a scrollable box with 'more-above' / 'more-below' while content is hidden in that
+// direction, so the CSS can show an edge shadow. Used for the configuration board and the search log lists.
+function attachScrollCues(el) {
+    if (!el || !el.classList || typeof el.classList.toggle !== 'function' || typeof el.addEventListener !== 'function') return;
+    const update = () => {
+        el.classList.toggle('more-above', el.scrollTop > 1);
+        el.classList.toggle('more-below', el.scrollTop + el.clientHeight < el.scrollHeight - 1);
+    };
+    el.addEventListener('scroll', update, { passive: true });
+    if (typeof ResizeObserver === 'function') new ResizeObserver(update).observe(el);
+    if (typeof MutationObserver === 'function') new MutationObserver(update).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['open', 'hidden'] });
+    update();
+}

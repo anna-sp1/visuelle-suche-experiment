@@ -35,6 +35,10 @@ const AI_START_DELAY_MS = Object.freeze({ ai_practice: 1500, main_task: 1000 });
 // Each search area stays active for at least this long (also areas without findings), in all phases and the demo,
 // so the order of the areas can be followed.
 const SEARCH_AREA_MIN_MS = 600;
+// User decision 27.11.2026: every search step stays visible for at least this long (also steps without a ring), so
+// the current step and the search log can be followed. In the main task this equals the ring interval (250 ms), so the
+// pacing does not reveal where the agent marked something.
+const SEARCH_STEP_MIN_MS = 250;
 let participantCustomization = null;
 
 // Probanden-ID und Dateiname

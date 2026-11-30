@@ -41,6 +41,7 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
     const groundTruth = validateAiTrialInput(plan, symbols, condition);
     let active = false, interval, image, startTime, animationDuration, ready = false;
     let agentId, searchOrder;
+    let logOpenCount = 0, logOpenMs = 0, logOpenedAt = null;
     function cleanup() { active = false; clearInterval(interval); }
     return {
         type: jsPsychHtmlButtonResponse,
@@ -62,6 +63,8 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
                         <div id="ai-search-status"><span class="ai-thinking" style="visibility:hidden">Searching</span></div>
                         <div id="ai-search-step"></div>
                         <div id="ai-agent-verdict" class="ai-agent-verdict" aria-live="polite"></div>
+                        <!-- Search log (27.11.2026): process only (areas and checks in the active order), no results; collapsed at the start of every round. -->
+                        <details id="ai-search-log" class="ai-search-log"><summary id="ai-search-log-summary">${searchLogSummary(false)}</summary><ol id="ai-search-log-list"></ol></details>
                     </div>
                     <!-- Criteria sit with the participant's own buttons, not in the agent's panel. -->
                     <div class="decision-panel">
@@ -93,6 +96,7 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
             function respond(verdict) {
                 if (!active || !ready) return;
                 const rt = performance.now() - startTime;
+                if (logOpenedAt !== null) { logOpenMs += performance.now() - logOpenedAt; logOpenedAt = null; }
                 cleanup();
                 pass.disabled = reject.disabled = true;
                 jsPsych.finishTrial({
@@ -105,6 +109,7 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
                     agreement_with_agent: verdict === plan.agent_verdict.toLowerCase(),
                     response_correct: verdict === groundTruth, rt,
                     search_animation_duration_ms: animationDuration,
+                    search_log_open_count: logOpenCount, search_log_open_ms: Math.round(logOpenMs),
                     miss_symbol_ids: JSON.stringify(plan.miss_symbol_ids),
                     false_alarm_symbol_ids: JSON.stringify(plan.false_alarm_symbol_ids),
                     ai_marked_symbol_ids: JSON.stringify(plan.ai_marked_symbol_ids),
@@ -112,6 +117,19 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
                     preprocessing_seed: plan.seed
                 });
             }
+            logOpenCount = 0; logOpenMs = 0; logOpenedAt = null;
+            const log = document.getElementById('ai-search-log');
+            const logSummary = document.getElementById('ai-search-log-summary');
+            const logList = document.getElementById('ai-search-log-list');
+            attachScrollCues(logList);
+            let logArea = null, logLine = 0;
+            // Counts how often the log is opened and how long it stays open (until the response).
+            log.addEventListener('toggle', () => {
+                if (!active) return;
+                if (log.open) { logOpenCount++; logOpenedAt = performance.now(); }
+                else if (logOpenedAt !== null) { logOpenMs += performance.now() - logOpenedAt; logOpenedAt = null; }
+                logSummary.innerHTML = searchLogSummary(log.open);
+            });
             pass.addEventListener('click', () => respond('pass'));
             reject.addEventListener('click', () => respond('reject'));
             function start() {
@@ -166,7 +184,19 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
                     let drawn = 0;
                     plan.ai_marked_symbol_ids.forEach(id => { if (!shown.has(id) && matchesStep(byId.get(id), step)) { draw(id); drawn++; } });
                     // Ring-paced: a step that revealed a ring is held for ringMs, empty steps pass after one tick.
-                    hold = searchHoldTicks(drawn, ringMs);
+                    // Each step stays visible for at least SEARCH_STEP_MIN_MS (27.11.2026).
+                    hold = Math.max(searchHoldTicks(drawn, ringMs), Math.max(1, Math.round(SEARCH_STEP_MIN_MS / SEARCH_TICK_MS)));
+                    if (logArea !== step.direction) {
+                        logArea = step.direction;
+                        const heading = document.createElement('li');
+                        heading.className = 'ai-search-log-area';
+                        heading.textContent = searchLogAreaText(++logLine, step);
+                        logList.appendChild(heading);
+                    }
+                    const entry = document.createElement('li');
+                    entry.textContent = searchLogStepText(++logLine, step);
+                    logList.appendChild(entry);
+                    logList.scrollTop = logList.scrollHeight;
                 }, SEARCH_TICK_MS);
                 function finish() {
                     if (!active) return;

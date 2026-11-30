@@ -107,6 +107,16 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
     const image = document.getElementById('preview-image');
     const status = document.getElementById('status-text');
     let active = true, busy = false, generation = 0, interval;
+    // Search log (30.11.2026): same process-only log as in the AI trials, below the status; filled anew on every Preview.
+    const searchLog = document.createElement('details');
+    searchLog.className = 'ai-search-log cfg-search-log';
+    searchLog.hidden = true;
+    searchLog.innerHTML = `<summary>${searchLogSummary(false)}</summary><ol></ol>`;
+    status.insertAdjacentElement('afterend', searchLog);
+    const searchLogList = searchLog.querySelector('ol');
+    attachScrollCues(searchLogList);
+    attachScrollCues(document.querySelector('.cfg-board'));
+    searchLog.addEventListener('toggle', () => { searchLog.querySelector('summary').innerHTML = searchLogSummary(searchLog.open); });
 
     function dirComplete() { return !dirGrid || dirOrder.length === CUSTOMIZATION_DIMENSIONS.direction.length; }
     function selectsComplete() { return selectors.every(({ key, value }) => value.length === CUSTOMIZATION_DIMENSIONS[key].length); }
@@ -215,7 +225,9 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
             const rendered = new Set();
             const truth = value => value === true || value === 'True' || value === 'true' || value === 1;
             const marked = rows.filter(row => truth(row.bekommt_kreis));
-            let index = 0, hold = 0;
+            let index = 0, hold = 0, logArea = null, logLine = 0;
+            searchLogList.innerHTML = '';
+            searchLog.hidden = false;
             const pacer = createAreaPacer(SEARCH_AREA_MIN_MS);
             const board = document.querySelector('.cfg-board');
             // Board cells of the direction grid can be lit by direction.
@@ -247,7 +259,18 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
                     if (direction === step.direction && (truth(row.bg_dark) ? 'dark' : 'light') === step.background &&
                         (truth(row.is_small) ? 'small' : 'large') === step.size && row.shape === step.type) { draw(row); drawn++; }
                 });
-                hold = searchHoldTicks(drawn, ringMs);
+                hold = Math.max(searchHoldTicks(drawn, ringMs), Math.max(1, Math.round(SEARCH_STEP_MIN_MS / SEARCH_TICK_MS)));
+                if (logArea !== step.direction) {
+                    logArea = step.direction;
+                    const heading = document.createElement('li');
+                    heading.className = 'ai-search-log-area';
+                    heading.textContent = searchLogAreaText(++logLine, step);
+                    searchLogList.appendChild(heading);
+                }
+                const entry = document.createElement('li');
+                entry.textContent = searchLogStepText(++logLine, step);
+                searchLogList.appendChild(entry);
+                searchLogList.scrollTop = searchLogList.scrollHeight;
             }, SEARCH_TICK_MS);
             function finish() {
                 if (!current()) return;
