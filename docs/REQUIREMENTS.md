@@ -32,11 +32,21 @@ In AI Practice und Main Task erscheint beim Final Verdict zusaetzlich die Anzahl
 
 Ein Rundencounter zeigt die aktuelle Trialnummer, klein und grau rechts ueber dem KI-Panel, nicht darin (Nutzerentscheidung 09.11.2026: das KI-Panel zeigt nur die Ausgabe des Agenten; moeglichst wenig Text, daher nur die Zahl). AI Practice (PrePO) zeigt `x/10`, Main Task (PostPO) zeigt `x/30`; beide Phasen zaehlen separat ab 1.
 
+## Nutzerentscheidungen 30.11.2026
+
+- Wortlaut des Suchprotokolls (ersetzt V3 vom 27.11.): Statusmeldungen in Klartext ohne Zeilennummern, nicht vermenschlicht (keine Ich-Form, keine Begründungen): `Scanning top left area` je Bereich (fett), `Checking dark areas for large Os` je Schritt. Gleiche Schrift wie die Statuszeile (keine Schreibmaschinenschrift). Kopfzeile „4 areas, 8 checks each  show log / hide log“, der Schalter in mittlerem Grau (nicht Grün, weil Grün für Pass steht). Begründung: Für Laien soll das Protokoll ungefähr so lesbar sein wie ein Systemprotokoll für geschulte Prüfer; Verben und Präpositionen bilden die Konjunktion der Merkmale korrekt ab. Hilfsfunktionen in functions.js (`searchLogSummary`, `searchLogAreaText`, `searchLogStepText`).
+- Suchprotokoll auch in der Demo (Konfigurationsseite Customization und Vorschauseite Standard): unter der Kopfzeile über volle Breite, erscheint mit der ersten Demo, wird bei jeder Demo neu gefüllt. Öffnen wird in der Demo nicht gespeichert. Auch in der Demo bleibt jeder Schritt mindestens 250 ms sichtbar (die Geschwindigkeitswahl wirkt weiter auf die Ringschritte).
+- Scroll-Hinweise: Scrollbalken an Board und Protokoll-Liste immer sichtbar (auch bei macOS-Overlay-Scrollbalken), Randschatten oben/unten, solange Inhalt verborgen ist (`attachScrollCues` in functions.js). Die Protokoll-Liste hat immer einen Scrollbalken.
+- Layout der Konfigurations-/Vorschauseite (Variante C): rechte Spalte (Instruktion + Board) so hoch wie das Bild und oben bündig; das umrahmte Board scrollt in sich, die Fußzeile mit Demo speed, Apply/Preview und Proceed bleibt sichtbar. Ersetzt die vertikale Zentrierung aus style.css Abschnitt 21.
+
 ## Nutzerentscheidungen 27.11.2026
 
 - Optionales Freitextfeld für alle Teilnehmenden auf der Debriefing-Seite, zwischen „Why your data matter“ und der Widerrufsbox: „Your feedback (optional). Was anything unclear, or do you have any comments or ideas about this study? Please do not include any personal information, such as your name.“ Ohne Platzhaltertext, höchstens 2000 Zeichen, gespeichert als `participant_feedback`. Bei Widerruf wird wie bisher nichts gespeichert.
 - Die eigene Pilot-Feedbackseite (`feedback=1`) entfällt, damit niemand zweimal gefragt wird.
 - Offen (Studienleitung): Hinweis ans Ethikbüro; Freitexte nicht ungeprüft in einen offenen Datensatz.
+- Suchanimation langsamer (Variante 1a): Jeder der 32 Suchschritte bleibt mindestens `SEARCH_STEP_MIN_MS` = 250 ms sichtbar, auch ohne Ring. In der Hauptaufgabe entspricht das dem Ringtempo (250 ms), das Tempo verrät also nicht, wo markiert wurde; in der Kalibrierung bleiben Ringschritte 400 ms. Geschätzte Animationsdauer: Kalibrierung ca. 10,8 s, Hauptaufgabe ca. 9,0 s pro Durchgang (vorher 5,7 / 4,2 s), über 40 Durchgänge ca. +3,3 min im ungünstigsten Fall.
+- Suchprotokoll im Agent-Panel: aufklappbar (`<details>`), in jedem Durchgang zugeklappt. Kopfzeile „4 areas, 8 checks each · show log“ / „· hide log“. Inhalt: nummerierte Zeilen in der aktiven Suchreihenfolge (36 Zeilen); Wortlaut seit 30.11.2026 siehe dort. Nur der Prozess, keine Ergebnisse: kein „none/found“, keine Zahl markierter Defekte, keine Gesamtzahl an Symbolen. Gespeichert pro Durchgang: `search_log_open_count`, `search_log_open_ms`.
+- Einstellungskarte und Defekt-Beispielbilder: vorerst nicht umgesetzt.
 
 ## Nutzerentscheidungen 19.11.2026
 
@@ -71,7 +81,7 @@ Ein Rundencounter zeigt die aktuelle Trialnummer, klein und grau rechts ueber de
 - KI-Übung (Kalibrierung) enthält bewusst Markierungsfehler, aber keine falschen KI-Urteile.
 - Marker: „The Task“ sagt „During practice, you can click…“; Seite „Practice“ ergänzt „Marking the defects as you find them can help you notice your own search order.“; vor der KI-Übung: „From now on, <Agent> searches the images and marks the defects it finds. The rings show its markings.“ Kein Klick-Hinweis.
 - Knopf vor der KI-Übung „Start“ (groß).
-- Suche ringgekoppelt (`SEARCH_TICK_MS` 30, `SEARCH_RING_MS` ai_practice 400 / main_task 250): Ein Schritt mit Ring wird gehalten, leere Schritte laufen in einem Tick durch. Demo „normal“ = 400 ms pro Ring (slow 700, fast 150).
+- Suche ringgekoppelt (`SEARCH_TICK_MS` 30, `SEARCH_RING_MS` ai_practice 400 / main_task 250): Ein Schritt mit Ring wird gehalten, leere Schritte laufen in einem Tick durch (seit 27.11.2026: jeder Schritt mindestens `SEARCH_STEP_MIN_MS` = 250 ms, siehe Nutzerentscheidungen 27.11.2026). Demo „normal“ = 400 ms pro Ring (slow 700, fast 150).
 - Suchbereiche: ganz leichte graue Trennlinien der vier Bildviertel auf dem Vorschaubild (beide Bedingungen) und in der Kalibrierung; aktiver Bereich mit weißem Rahmen, in der Hauptaufgabe nur angedeutet; nach dem Final verdict weg. Keine eigene Agentenfarbe; Name im KI-Panel als dunkle Box wie auf dem Board.
 - Demo auf Konfigurations-/Standard-Seite: die Felder der Suchreihenfolge, nach denen gerade gesucht wird, leuchten im Board auf. Im KI-Panel der Kalibrierung bleibt der „thought process“ (keine Zusammenfassung der Suchreihenfolge).
 - Debriefing: „The other participants worked with a pre-set agent and could not change any settings.“; „The scenario at the end, in which an engineer raised concerns about one of your classifications, was the same for everyone.“
