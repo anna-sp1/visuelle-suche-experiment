@@ -394,15 +394,25 @@ const customization_saved_trial = {
     }
 };
     
+// Instructed predictability (decision 27.11.2026, predictability chat; pilot: nobody in High noticed the pattern).
+// 30.11.2026: only High gets a sentence (documented failure mode); Low gets none (no documented failure mode),
+// so Low is not made to look extra fallible and is not prompted to search for a pattern.
+function predictabilityHint() {
+    return condition.predictabilityCondition === 'high'
+        ? "In testing, the agent's errors (missed defects or falsely marked symbols) occurred mostly on orange symbols."
+        : '';
+}
+
 const ai_mistakes_trial = {
     type: jsPsychHtmlButtonResponse,
     stimulus: function() {
         return `
         <div style="background:#0f172a; padding:40px; color:white; font-family:sans-serif; text-align:center; border-radius: 8px; max-width: 760px; margin: 40px auto; border: 1px solid #334155;">
             <p style="font-size: 20px; line-height: 1.6; margin-bottom: 16px;">
-            Like all systems of this type, <strong>${aiName}</strong> can make mistakes. <br>Under the operating conditions used here, it classifies approximately 90% of individual markings correctly. Its Pass/Reject recommendation is based on the number of defects it has marked.
+            Like all systems of this type, <strong>${aiName}</strong> can make mistakes. <br>Under the operating conditions used here, it classifies approximately 90% of individual symbols correctly. Its Pass/Reject recommendation is based on the number of defects it has marked.
+            ${predictabilityHint()}
             </p>
-            <!-- Error types (feedback 11.11.2026): how marking errors arise and what they do to the verdict; no colour/background cues. -->
+            <!-- Error types (feedback 11.11.2026): how marking errors arise and what they do to the verdict; the colour hint for DET is only in predictabilityHint() above. -->
             <div class="error-types">
                 <p>Two kinds of marking errors can occur:</p>
                 <ul>
@@ -671,8 +681,8 @@ timeline.push({ timeline: [
     manipulation,
     ...createPatternProbe('defect_pattern', 'Where on the components did the defects appear more often?',
         [{ value: 'dark', label: 'On dark areas' }, { value: 'light', label: 'On light areas' }]),
-    ...createPatternProbe('ai_error_pattern', 'Which findings did the agent get wrong more often?',
-        [{ value: 'orange', label: 'Orange findings' }, { value: 'blue', label: 'Blue findings' }]),
+    ...createPatternProbe('ai_error_pattern', 'On which colour did the agent more often mark symbols incorrectly or miss defects?',
+        [{ value: 'orange', label: 'Orange symbols' }, { value: 'blue', label: 'Blue symbols' }]),
     attitude,
     suspicion,
     ati,

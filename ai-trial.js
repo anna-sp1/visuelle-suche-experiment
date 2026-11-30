@@ -82,6 +82,7 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
             </div>`;
         },
         on_load() {
+            fitDecisionColumn();
             active = true;
             ready = false;
             startTime = null;
@@ -179,7 +180,8 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
                     const step = steps[index++];
                     pacer.enter(step.direction);
                     const areas = searchOrder.direction.order;
-                    document.getElementById('ai-search-step').innerHTML = `Area ${areas.indexOf(step.direction) + 1} of ${areas.length}: ${step.direction.replaceAll('_', ' ')}<br><span class="search-substep">${step.background} areas, ${step.size}, ${step.type}</span>`;
+                    // 30.11.2026: no fast substep line here (confusing); the steps are only in the search log.
+                    document.getElementById('ai-search-step').innerHTML = `<span class="ai-shimmer">Area ${areas.indexOf(step.direction) + 1} of ${areas.length}</span>`;
                     showSearchArea('ai-image-wrapper', step.direction);
                     let drawn = 0;
                     plan.ai_marked_symbol_ids.forEach(id => { if (!shown.has(id) && matchesStep(byId.get(id), step)) { draw(id); drawn++; } });

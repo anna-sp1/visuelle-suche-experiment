@@ -42,7 +42,7 @@ const consent_trial = {
                     <p style="margin: 0;">This study is conducted by the German Aerospace Center (DLR), ${STUDY_INSTITUTE}. We investigate how people work together with an AI agent that assists them in a simulated visual inspection task. Some aspects of the study can only be explained in full at the end. You will receive a complete explanation after you have finished.</p>
                     <h2 style="${consentH2}">Procedure</h2>
                     <p style="margin: 0 0 10px 0;">You will practise the inspection task, get to know the agent, and then classify a series of images with its support. Afterwards, you will answer questions about your experience, including questions on hypothetical work scenarios, your attitudes towards technology and AI, and your age, gender and highest level of education.</p>
-                    <p style="margin: 0;">The study takes about 30–35 minutes. The visual task may be tiring but there is no time pressure, and you can take short breaks between task blocks. There are no known risks beyond those of regular computer use.</p>
+                    <p style="margin: 0;">The study takes about 35–45 minutes. The visual task may be tiring but there is no time pressure, and you can take short breaks between task blocks. There are no known risks beyond those of regular computer use.</p>
                     <h2 style="${consentH2}">Requirements and payment</h2>
                     <p style="margin: 0;">You must be at least 18 years old, have normal or corrected-to-normal vision, have no known colour vision deficiency, and use a desktop or laptop computer. You will receive ${PAYMENT_AMOUNT} via Prolific. Payment does not depend on your performance. If you end the study early, you are not eligible for payment.</p>
                 </div>
@@ -62,7 +62,7 @@ const consent_trial = {
             <h2 style="${consentH2}">Declaration of consent</h2>
             <ul style="margin: 0; padding-left: 22px;">
                 <li>I have read the information about the study and its procedure. I know that I can contact the research team with any questions.</li>
-                <li>I agree to take part in this study, which takes about 30–35 minutes.</li>
+                <li>I agree to take part in this study, which takes about 35–45 minutes.</li>
                 <li>I agree to the collection and processing of my data as described above. My data are recorded and analysed pseudonymously by the German Aerospace Center (DLR), using my Prolific ID and without my name. Only the research team can link my data to my Prolific ID.</li>
                 <li>Two weeks after data collection has ended, the Prolific IDs will be deleted from the data set. My data are then anonymous, and no one will be able to link them to me.</li>
                 <li>I can withdraw my consent at any time without any disadvantages and request the deletion of all my data by sending a message via Prolific. Once the Prolific IDs have been deleted, my data can no longer be identified and therefore can no longer be deleted.</li>
@@ -149,8 +149,8 @@ const glasses_check_trial = {
 // ab hier ist auch die Browser-Warnung beim Verlassen/Neuladen aktiv.
 const one_sitting_trial = {
     type: jsPsychHtmlButtonResponse,
-    stimulus: `<div><h2 style="margin-top:0; margin-bottom:18px">Before you start</h2>
-        <p>Please complete the study in one sitting. It takes about 30–35 minutes.</p>
+    stimulus: `<div><h2 class="before-start-title" style="margin-top:0;">Before you start</h2>
+        <p>Please complete the study in one sitting. It takes about 35–45 minutes.</p>
         <p style="margin-bottom:24px">Do not reload this page or use your browser's back button, as this would end the study.</p></div>`,
     choices: ['Next'],
     data: { phase: 'one_sitting_info' }
@@ -256,6 +256,7 @@ for (let t = 1; t <= ANZAHL_TRAINING_RUNDEN; t++) {
         },
         on_load: function() {
             active = true;
+            fitDecisionColumn();
             const imageWrapper = document.getElementById('image-wrapper');
             const image = document.getElementById('training-image');
             const passBtn = document.getElementById('btn-pass');

@@ -247,7 +247,7 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
                 const step = steps[index++];
                 pacer.enter(step.direction);
                 status.style.whiteSpace = 'pre-line';
-                status.innerHTML = `<span class="ai-thinking">Searching</span><br><span style="color:#64748b; font-size:15px;">Area ${settings.direction.order.indexOf(step.direction) + 1} of ${settings.direction.order.length}: ${step.direction.replaceAll('_', ' ')}<br><span class="search-substep">${step.background} areas, ${step.size}, ${step.type}</span></span>`;
+                status.innerHTML = `<span class="ai-thinking">Searching</span><br><span class="ai-shimmer" style="font-size:15px;">Area ${settings.direction.order.indexOf(step.direction) + 1} of ${settings.direction.order.length}</span>`;
                 showSearchArea('preview-image-wrapper', step.direction);
                 markSearchStep(board, step);
                 let drawn = 0;

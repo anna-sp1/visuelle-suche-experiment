@@ -513,6 +513,16 @@ body,
     -webkit-text-fill-color: transparent;
     animation: ai-shimmer 1.8s linear infinite;
 }
+.ai-shimmer {   /* 30.11.2026: 'Area x of 4' shimmers like 'Searching', without the dots */
+    font-style: italic;
+    color: #94a3b8;
+    background: linear-gradient(90deg, #94a3b8 0%, #94a3b8 35%, #e2e8f0 50%, #94a3b8 65%, #94a3b8 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: ai-shimmer 1.8s linear infinite;
+}
 .ai-thinking::after {
     content: '';
     animation: ai-dots 1.2s steps(1, end) infinite;
@@ -521,7 +531,7 @@ body,
 @keyframes ai-dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
 #ai-search-step { color: #64748b; }
 @media (prefers-reduced-motion: reduce) {
-    .ai-thinking, .ai-thinking::after { animation: none; }
+    .ai-thinking, .ai-thinking::after, .ai-shimmer { animation: none; }
     .ai-thinking::after { content: '...'; }
 }
 
@@ -952,3 +962,32 @@ html body #dir-grid.dir-busy { opacity: 1 !important; }
     #jspsych-content .cfg-board, #jspsych-content .ai-search-log ol { scrollbar-width: thin; scrollbar-color: #94a3b8 #eef2f6; }
 }
 #jspsych-content .search-log-toggle { margin-left: 8px; color: #8a94a6; }   /* mittleres Grau, nicht Grün (Grün = Pass) */
+
+/* 30. Überschriften der Textseiten (30.11.2026): eine Leerzeile Abstand zum Text darunter (vorher klebte der Text an der Überschrift). */
+#jspsych-content .card[style*="background:#0f172a"] h2,
+#jspsych-content .card[style*="background: #0f172a"] h2,
+#jspsych-content .before-start-title { margin-bottom: 1.6rem !important; }
+
+/* 31. Pass/Reject immer sichtbar (30.11.2026), auf jeder Bildschirmgröße und auch bei aufgeklapptem Suchprotokoll.
+   Breite Fenster: rechte Spalte höchstens so hoch wie das Fenster und mitlaufend (sticky); wird es eng, scrollt nur
+   das Agent-Panel bzw. der Hinweistext im Training, Entscheidungsfeld und Rundenzähler schrumpfen nie.
+   Schmale Fenster (Spalte unter dem Bild): Entscheidungsfeld fest am unteren Fensterrand. */
+@media (min-width: 761px) {
+    #jspsych-content .experiment-container { align-items: flex-start; }
+    #jspsych-content .experiment-container > .right-column { position: sticky; top: 8px; }   /* max-height: fitDecisionColumn() */
+    #jspsych-content .right-column > .ki-panel { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+    #jspsych-content .right-column > .ai-round-counter,
+    #jspsych-content .right-column > .decision-panel:not(.training-panel) { flex-shrink: 0; }
+    #jspsych-content .right-column > .training-panel { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+    #jspsych-content .training-panel .button-container { position: sticky; bottom: -14px; background: #ffffff; padding: 8px 0 14px 0; margin-bottom: -14px; }
+}
+@media (max-width: 760px) {
+    #jspsych-content .experiment-container { padding-bottom: 240px; }
+    #jspsych-content .right-column > .decision-panel { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 50;
+        box-shadow: 0 -6px 18px rgba(15, 23, 42, .18); max-height: 45vh; overflow-y: auto; }
+}
+#jspsych-content .right-column > .ki-panel::-webkit-scrollbar,
+#jspsych-content .right-column > .training-panel::-webkit-scrollbar { width: 8px; }
+#jspsych-content .right-column > .ki-panel::-webkit-scrollbar-thumb,
+#jspsych-content .right-column > .training-panel::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+#jspsych-content .right-column > .ki-panel, #jspsych-content .right-column > .training-panel { scrollbar-color: auto; scrollbar-width: auto; }

@@ -166,3 +166,21 @@ function attachScrollCues(el) {
     if (typeof MutationObserver === 'function') new MutationObserver(update).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['open', 'hidden'] });
     update();
 }
+
+// Pass/Reject always visible (30.11.2026): on wide screens the right column (agent panel + decision panel) is limited
+// to the visible height below its top edge; the agent panel / training hints then scroll inside (see style.css 31).
+// One global listener; call fitDecisionColumn() in on_load of every trial with a right column.
+let fitDecisionColumnInstalled = false;
+function fitDecisionColumn() {
+    if (typeof window === 'undefined' || typeof document.querySelector !== 'function') return;
+    const col = document.querySelector('.experiment-container > .right-column');
+    if (col && col.style && typeof col.getBoundingClientRect === 'function') {
+        if (window.innerWidth <= 760) col.style.maxHeight = '';
+        else col.style.maxHeight = `${Math.max(240, window.innerHeight - Math.max(col.getBoundingClientRect().top, 8) - 8)}px`;
+    }
+    if (!fitDecisionColumnInstalled && typeof window.addEventListener === 'function') {
+        fitDecisionColumnInstalled = true;
+        window.addEventListener('resize', fitDecisionColumn);
+        window.addEventListener('scroll', fitDecisionColumn, { passive: true });
+    }
+}
