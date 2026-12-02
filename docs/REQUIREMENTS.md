@@ -32,6 +32,16 @@ In AI Practice und Main Task erscheint beim Final Verdict zusaetzlich die Anzahl
 
 Ein Rundencounter zeigt die aktuelle Trialnummer, klein und grau rechts ueber dem KI-Panel, nicht darin (Nutzerentscheidung 09.11.2026: das KI-Panel zeigt nur die Ausgabe des Agenten; moeglichst wenig Text, daher nur die Zahl). AI Practice (PrePO) zeigt `x/10`, Main Task (PostPO) zeigt `x/30`; beide Phasen zaehlen separat ab 1.
 
+## Nutzerentscheidungen 02.12.2026
+
+- Fehlererklärung auf der Seite vor der Kalibrierung (ersetzt den „In testing“-Hinweis vom 27./30.11.): direkt nach „Like all systems of this type, … can make mistakes.“ in beiden Bedingungen „Its errors result from technical limitations of its image analysis that cannot be fully eliminated“; Low endet mit „.“, High ergänzt „and mainly lead to errors on orange symbols (missed defects or falsely marked symbols).“ („orange“ in #C25E00, nicht fett). Kein „In testing“, weil das nahelegt, nur High sei getestet worden. Debriefing: „… including its errors and the stated reason for them, were fixed in advance …“. Ethikbüro informieren (vage technische Ursache = Teil der Täuschung).
+- Einstellungskarte des Agenten („Settings“): grau, aufklappbar mit Dreieck wie das Suchprotokoll, zugeklappt nur „Settings“. Zeilen mit Symbolen: Suchweg (S-Pfad) + 2×2-Raster mit den Reihenfolgenummern, Hintergrund (Halbkreis), Größe („Aa“), Defekttyp (Erkennungsrahmen). In der Aufgabe direkt unter dem Namen, über „Searching“, in jeder Runde zugeklappt, klappt als Overlay auf; Öffnen wird gespeichert (`settings_card_open_count`, `settings_card_open_ms`). Auf Konfigurations-/Standardseite unter dem Namen, von Anfang an da („–“ bis gewählt; Customization füllt sich live; Standard zeigt die Voreinstellung), klappt dort im Fluss auf.
+- Dieselben Symbole schwarz in eigener Spalte vor den Zeilenbeschriftungen der Konfiguration (Search direction, Background characteristic, Letter size, Letter type).
+- Suchprotokoll auf Konfigurations-/Standardseite von Anfang an da („No search run yet.“).
+- Proceed erst nach einer vollständigen Demo mit den aktuellen Einstellungen (Customization: Apply; Standard: Preview); jede Änderung erfordert eine neue Demo. Anleitungstext: „… (as often as you like). After a demo, click Proceed once you are ready …“.
+- KI-Optik: „Searching“ / „Area x of 4“ im Verlauf violett–pink (#6d28d9 → #c026d3 → #db2777; keine DET- oder Pass/Reject-Farben), dünner Verlaufsrahmen um Agent-Panel bzw. Konfigurationskasten, Namensschild dunkles Violett (#3b2a63). Panelfläche bleibt grau.
+- Agent-Panel ohne Scrollbalken auf allen Fenstergrößen: die offene Protokoll-Liste bekommt genau die Resthöhe (`fitAgentPanel()`), kompaktere Abstände bei Fensterhöhen ≤ 720 px. Geprüft bei 1920×950, 1366×768, 1366×650, 1280×600, 1024×600.
+
 ## Nutzerentscheidungen 30.11.2026
 
 - Dauerangabe überall „about 35–45 minutes“ (Einwilligung: Procedure und Erklärung; Seite „Before you start“). Grundlage: interner Pilot, 7 vollständige Durchläufe 26,6–40,4 min (Median 34,0; ein Ausreißer mit 519 min, Tab offen gelassen, nicht berücksichtigt), plus ca. +3 min durch die langsamere Suchanimation (mindestens 250 ms pro Schritt). Prolific-Zeitangabe, Bezahlung und Ethikantrag müssen dazu passen.
