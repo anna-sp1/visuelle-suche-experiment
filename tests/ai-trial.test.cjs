@@ -315,3 +315,50 @@ test('search log (27.11./30.11.2026): collapsed, status messages without numbers
     assert.ok(row.search_log_open_ms >= 500);
 });
 function AI_START_DELAY_MS_MAIN() { return 1000; }
+
+test('settings card (02.12.2026): collapsed "Settings" only, below the name, active search order, opens counted', () => {
+    const s = setup(), item = fixture(1, 'main_task', 'Pass', 3);
+    const trial = create(s, 1, item);
+    const html = trial.stimulus();
+    // Directly below the name, above the search status; collapsed (no "open"), summary is only "Settings".
+    assert.match(html, /<h3>[A-Z]{2}\d{2}<\/h3>\s*<!--[^>]*-->\s*<details id="ai-agent-card" class="agent-card"><summary>Settings<\/summary>/);
+    assert.ok(html.indexOf('ai-agent-card') < html.indexOf('ai-search-status'));
+    // Rows: grid with the order numbers at their positions (bottom_right, bottom_left, top_left, top_right), then firsts.
+    assert.match(html, /<span class="agent-card-grid"><span>3<\/span><span>4<\/span><span>2<\/span><span>1<\/span><\/span>/);
+    for (const text of ['Light first', 'Small first', 'O first']) assert.ok(html.includes(text), text);
+    trial.on_load();
+    const card = s.document.getElementById('ai-agent-card');
+    card.open = true; card.handlers.toggle(); s.advance(300);
+    card.open = false; card.handlers.toggle();
+    card.open = true; card.handlers.toggle(); s.advance(200);
+    s.tick(3000);
+    s.document.getElementById('ai-pass').click();
+    const row = s.finished[0];
+    assert.equal(row.settings_card_open_count, 2);
+    assert.ok(row.settings_card_open_ms >= 500);
+});
+
+test('settings card rows: dashes until a setting is chosen; same icons for the configuration labels', () => {
+    const s = setup();
+    const empty = vm.runInContext('agentCardRows({})', s.context);
+    assert.equal((empty.match(/class="agent-card-value">–</g) || []).length, 4);
+    const partial = vm.runInContext("agentCardRows({ direction: ['top_left', 'top_right'], background: 'dark' })", s.context);
+    assert.match(partial, /<span>1<\/span><span>2<\/span><span><\/span><span><\/span>/);
+    assert.ok(partial.includes('Dark first'));
+    for (const key of ['direction', 'background', 'size', 'type']) {
+        const label = vm.runInContext(`customizationLabelHtml('${key}')`, s.context);
+        assert.match(label, /^<span class="cfg-label-icon">/);
+        assert.ok(label.endsWith(vm.runInContext(`CUSTOMIZATION_LABELS.${key}`, s.context)));
+    }
+});
+
+test('error explanation (02.12.2026): same vague cause in both conditions, High adds orange; no "In testing"', () => {
+    const src = fs.readFileSync(path.join(__dirname, '..', 'experiment.js'), 'utf8');
+    const fn = src.slice(src.indexOf('function errorExplanation()'), src.indexOf('const ai_mistakes_trial'));
+    for (const [mode, expected] of [['low', /^Its errors result from technical limitations of its image analysis that cannot be fully eliminated\.$/],
+                                    ['high', /cannot be fully eliminated and mainly lead to errors on <span style="color:#C25E00;">orange<\/span> symbols \(missed defects or falsely marked symbols\)\.$/]]) {
+        const ctx = vm.createContext({ condition: { predictabilityCondition: mode } });
+        assert.match(vm.runInContext(`${fn}; errorExplanation()`, ctx), expected);
+    }
+    assert.ok(!/In testing/.test(fn));
+});
