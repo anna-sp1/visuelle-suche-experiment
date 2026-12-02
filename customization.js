@@ -107,11 +107,18 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
     const image = document.getElementById('preview-image');
     const status = document.getElementById('status-text');
     let active = true, busy = false, generation = 0, interval;
-    // Search log (30.11.2026): same process-only log as in the AI trials, below the status; filled anew on every Preview.
+    // Proceed only after a complete demo with the current settings (02.12.2026); changing a setting requires a new demo.
+    let demoedSettings = null;
+    // Settings card (02.12.2026): below the agent's name, above the status; present from the start (dashes until set),
+    // filled live in the customization condition, preset in the standard condition.
+    const name = document.querySelector('.cfg-head .cfg-name');
+    name.insertAdjacentHTML('afterend', agentCardHtml('cfg-agent-card', fixedSettings ? agentCardSettings(fixedSettings) : {}));
+    const card = document.getElementById('cfg-agent-card');
+    // Search log (30.11.2026): same process-only log as in the AI trials, below the status; present from the start
+    // (02.12.2026, empty until the first demo), filled anew on every demo.
     const searchLog = document.createElement('details');
     searchLog.className = 'ai-search-log cfg-search-log';
-    searchLog.hidden = true;
-    searchLog.innerHTML = `<summary>${searchLogSummary(false)}</summary><ol></ol>`;
+    searchLog.innerHTML = `<summary>${searchLogSummary(false)}</summary><ol><li class="ai-search-log-empty">No search run yet.</li></ol>`;
     status.insertAdjacentElement('afterend', searchLog);
     const searchLogList = searchLog.querySelector('ol');
     attachScrollCues(searchLogList);
@@ -130,7 +137,13 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
     function refreshButtons() {
         const blocked = busy || !dirComplete() || !selectsComplete();
         apply.disabled = blocked;
-        proceed.disabled = blocked;
+        proceed.disabled = blocked || demoedSettings === null || JSON.stringify(read()) !== demoedSettings;
+    }
+    function refreshCard() {
+        if (fixedSettings) return;
+        const first = ({ value }) => value[0];
+        card.querySelector('.agent-card-rows').innerHTML = agentCardRows({ direction: dirOrder,
+            ...Object.fromEntries(selectors.map(selector => [selector.key, first(selector)])) });
     }
     function renderDirection() {
         if (!dirGrid) return;
@@ -148,6 +161,7 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
     function showOrders() {
         renderDirection();
         refreshButtons();
+        refreshCard();
         selectors.forEach(({ key, pair, auto, value }) => {
             auto.textContent = value.length ? customizationValueLabel(value[1]) : '';
             // Slots carry their current value so they can light up during the demo.
@@ -189,7 +203,7 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
     proceed.addEventListener('click', () => {
         if (!active || busy) return;
         const settings = showOrders();
-        if (!settings) return;
+        if (!settings || demoedSettings !== JSON.stringify(settings)) return;
         if (!fixedSettings) applyCustomization(settings);
         const data = fixedSettings ? { agent_id: agentId } : customizationData(agentId, settings);
         jsPsych.data.addProperties(data);
@@ -288,6 +302,7 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
                 status.appendChild(verdictBox);
                 // The image label (PREVIEW_BADGE_TEXT) states from the start that this example should be rejected,
                 // so the red frame reads as the intended outcome, not as an error.
+                demoedSettings = JSON.stringify(settings);
                 setBusy(false);
             }
 

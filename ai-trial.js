@@ -42,6 +42,7 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
     let active = false, interval, image, startTime, animationDuration, ready = false;
     let agentId, searchOrder;
     let logOpenCount = 0, logOpenMs = 0, logOpenedAt = null;
+    let cardOpenCount = 0, cardOpenMs = 0, cardOpenedAt = null;
     function cleanup() { active = false; clearInterval(interval); }
     return {
         type: jsPsychHtmlButtonResponse,
@@ -60,6 +61,8 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
                     <!-- Round counter sits outside the agent panel, so the panel only shows the agent's own output. -->
                     <div class="ai-round-counter" aria-label="Round ${plan.trial_index} of ${plan.phase === 'ai_practice' ? 10 : 30}">${plan.trial_index}/${plan.phase === 'ai_practice' ? 10 : 30}</div>
                     <div class="ki-panel"><h3>${escapeAiHtml(agentId)}</h3>
+                        <!-- Settings card (02.12.2026): the agent's search settings, collapsed at the start of every round. -->
+                        ${agentCardHtml('ai-agent-card', agentCardSettings(searchOrder))}
                         <div id="ai-search-status"><span class="ai-thinking" style="visibility:hidden">Searching</span></div>
                         <div id="ai-search-step"></div>
                         <div id="ai-agent-verdict" class="ai-agent-verdict" aria-live="polite"></div>
@@ -98,6 +101,7 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
                 if (!active || !ready) return;
                 const rt = performance.now() - startTime;
                 if (logOpenedAt !== null) { logOpenMs += performance.now() - logOpenedAt; logOpenedAt = null; }
+                if (cardOpenedAt !== null) { cardOpenMs += performance.now() - cardOpenedAt; cardOpenedAt = null; }
                 cleanup();
                 pass.disabled = reject.disabled = true;
                 jsPsych.finishTrial({
@@ -111,6 +115,7 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
                     response_correct: verdict === groundTruth, rt,
                     search_animation_duration_ms: animationDuration,
                     search_log_open_count: logOpenCount, search_log_open_ms: Math.round(logOpenMs),
+                    settings_card_open_count: cardOpenCount, settings_card_open_ms: Math.round(cardOpenMs),
                     miss_symbol_ids: JSON.stringify(plan.miss_symbol_ids),
                     false_alarm_symbol_ids: JSON.stringify(plan.false_alarm_symbol_ids),
                     ai_marked_symbol_ids: JSON.stringify(plan.ai_marked_symbol_ids),
@@ -119,6 +124,14 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
                 });
             }
             logOpenCount = 0; logOpenMs = 0; logOpenedAt = null;
+            cardOpenCount = 0; cardOpenMs = 0; cardOpenedAt = null;
+            const card = document.getElementById('ai-agent-card');
+            card.addEventListener('toggle', () => {
+                if (!active) return;
+                if (card.open) { cardOpenCount++; cardOpenedAt = performance.now(); }
+                else if (cardOpenedAt !== null) { cardOpenMs += performance.now() - cardOpenedAt; cardOpenedAt = null; }
+                fitAgentPanel();
+            });
             const log = document.getElementById('ai-search-log');
             const logSummary = document.getElementById('ai-search-log-summary');
             const logList = document.getElementById('ai-search-log-list');
@@ -130,6 +143,7 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
                 if (log.open) { logOpenCount++; logOpenedAt = performance.now(); }
                 else if (logOpenedAt !== null) { logOpenMs += performance.now() - logOpenedAt; logOpenedAt = null; }
                 logSummary.innerHTML = searchLogSummary(log.open);
+                fitAgentPanel();
             });
             pass.addEventListener('click', () => respond('pass'));
             reject.addEventListener('click', () => respond('reject'));
@@ -214,6 +228,7 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
                     animationDuration = performance.now() - startTime;
                     ready = true;
                     pass.disabled = reject.disabled = false;
+                    fitAgentPanel();   // the verdict box adds height
                 }
             }
             image.addEventListener('load', start);

@@ -27,7 +27,7 @@ function createStandardPreparation(jsPsych, agentId) {
 
                 <div id="instructions-text" class="cfg-instructions">
                     <strong>${agentId}</strong> was set up with a specific search order.<span style="display:block; height:6px;"></span>
-                    Click <strong>Preview</strong> to run a demo (as often as you like), or <strong>Proceed</strong> once you are ready to practice the task with the agent.
+                    Click <strong>Preview</strong> to run a demo (as often as you like). After a demo, click <strong>Proceed</strong> once you are ready to practice the task with the agent.
                 </div>
 
                 <div class="cfg-board">
@@ -39,13 +39,13 @@ function createStandardPreparation(jsPsych, agentId) {
                         <div class="cfg-order-label">Search order</div>
                         <div class="cfg-rows">
                             <div id="row-s1" class="cfg-row">
-                                <strong>${CUSTOMIZATION_LABELS.direction}:</strong>
+                                <strong>${customizationLabelHtml('direction')}:</strong>
                                 ${staticDirectionGrid(settings.direction.order)}
                                 <output>${orderChips(settings.direction.order)}</output>
                             </div>
                             ${['background', 'size', 'type'].map((key, index) => `
                             <div id="row-s${index + 2}" class="cfg-row">
-                                <strong>${CUSTOMIZATION_LABELS[key]}:</strong>
+                                <strong>${customizationLabelHtml(key)}:</strong>
                                 ${staticOptionPair(key, settings[key].order)}
                                 <output></output>
                             </div>`).join('')}

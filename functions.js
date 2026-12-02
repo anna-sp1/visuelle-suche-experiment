@@ -178,9 +178,69 @@ function fitDecisionColumn() {
         if (window.innerWidth <= 760) col.style.maxHeight = '';
         else col.style.maxHeight = `${Math.max(240, window.innerHeight - Math.max(col.getBoundingClientRect().top, 8) - 8)}px`;
     }
+    fitAgentPanel();
     if (!fitDecisionColumnInstalled && typeof window.addEventListener === 'function') {
         fitDecisionColumnInstalled = true;
         window.addEventListener('resize', fitDecisionColumn);
         window.addEventListener('scroll', fitDecisionColumn, { passive: true });
     }
+}
+
+// Icon + label for the configuration rows (customization and standard screens), same icons as the settings card.
+const CUSTOMIZATION_ICON_KEYS = { direction: 'route', background: 'background', size: 'size', type: 'defect' };
+function customizationLabelHtml(key) {
+    return `<span class="cfg-label-icon">${AGENT_CARD_ICONS[CUSTOMIZATION_ICON_KEYS[key]]}</span>${CUSTOMIZATION_LABELS[key]}`;
+}
+
+// Agent settings card (02.12.2026): grey, collapsible, in the agent area directly below the name and above
+// "Searching". Collapsed it shows only "Settings". Rows: search order (route icon + 2x2 grid with the order numbers),
+// background, size (Aa), defect type. Empty rows show a dash until the setting is chosen (customization page).
+const AGENT_CARD_ICONS = {
+    route: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h11"/><path d="M17 16.5l3 2.5-3 2.5"/><circle cx="4" cy="5" r="1.6"/></svg>',
+    background: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" class="fill"/></svg>',
+    size: '<span class="agent-card-aa" aria-hidden="true">A<small>a</small></span>',
+    defect: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="2.5" class="fill"/></svg>',
+    chevron: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+};
+const AGENT_CARD_POSITIONS = { top_left: 0, top_right: 1, bottom_left: 2, bottom_right: 3 };
+function agentCardGrid(order) {
+    const cells = ['', '', '', ''];
+    (order || []).forEach((direction, i) => { if (direction in AGENT_CARD_POSITIONS) cells[AGENT_CARD_POSITIONS[direction]] = i + 1; });
+    return `<span class="agent-card-grid">${cells.map(n => `<span>${n}</span>`).join('')}</span>`;
+}
+// settings: { direction: [...order], background, size, type } with possibly missing values.
+function agentCardRows(settings = {}) {
+    const first = value => value ? `${value[0].toUpperCase()}${value.slice(1)} first` : '–';
+    const direction = settings.direction && settings.direction.length ? agentCardGrid(settings.direction) : '–';
+    return [['route', direction, 'Search order'], ['background', first(settings.background), 'Background'],
+            ['size', first(settings.size), 'Size'], ['defect', first(settings.type), 'Defect type']]
+        .map(([icon, value, label]) => `<span class="agent-card-icon" title="${label}">${AGENT_CARD_ICONS[icon]}</span><span class="agent-card-value">${value}</span>`).join('');
+}
+function agentCardHtml(id, settings) {
+    return `<details id="${id}" class="agent-card"><summary>Settings</summary><div class="agent-card-rows">${agentCardRows(settings)}</div></details>`;
+}
+// From a built search order ({ direction: { order }, ... }) to card settings.
+function agentCardSettings(searchOrder) {
+    return { direction: searchOrder.direction.order, background: searchOrder.background.order[0],
+             size: searchOrder.size.order[0], type: searchOrder.type.order[0] };
+}
+
+// No scrollbar in the agent panel (02.12.2026): the open search log list gets exactly the height that is left in the
+// panel (between 36 px and its CSS maximum), so the panel itself never needs to scroll; if even 36 px do not fit,
+// the search log is closed. The settings card opens as an overlay and takes no space, so it is left out of the
+// measurement. Pass/Reject stay visible in any case.
+function fitAgentPanel() {
+    if (typeof document.querySelector !== 'function') return;
+    const panel = document.querySelector('.right-column > .ki-panel');
+    if (!panel || typeof panel.scrollHeight !== 'number') return;
+    const log = panel.querySelector('.ai-search-log'), list = log && log.querySelector('ol');
+    const overlay = panel.querySelector('.agent-card[open] .agent-card-rows');
+    if (overlay) overlay.style.display = 'none';
+    const spare = () => panel.clientHeight - panel.scrollHeight;
+    if (list) list.style.maxHeight = '';
+    if (log && log.open && list) {
+        list.style.maxHeight = `${Math.max(36, list.clientHeight + spare())}px`;
+        if (spare() < 0) log.open = false;
+    }
+    if (overlay) overlay.style.display = '';
 }

@@ -301,7 +301,7 @@ const customization_settings_trial = {
         function makeRow(id, dimension) {
             return `
             <div id="row-${id}" class="cfg-row">
-                <strong>${CUSTOMIZATION_LABELS[dimension]}:</strong>
+                <strong>${customizationLabelHtml(dimension)}:</strong>
                 ${orderSelectPair(dimension, id)}
                 <output id="order-${id}"></output>
             </div>`;
@@ -323,7 +323,7 @@ const customization_settings_trial = {
 
                 <div id="instructions-text" class="cfg-instructions">
                     Think about how you searched the images during the training. You can set <strong>${aiName}</strong>'s search order to match your own approach by choosing what it should search first in each category. For <em>${CUSTOMIZATION_LABELS.direction}</em>, click the four image areas in the order in which you search them.<span style="display:block; height:6px;"></span>
-                    Once all four categories are set, click <strong>Apply</strong> to run a demo with your settings (as often as you like), or <strong>Proceed</strong> once you are ready to practice the task with your agent.
+                    Once all four categories are set, click <strong>Apply</strong> to run a demo with your settings (as often as you like). After a demo, click <strong>Proceed</strong> once you are ready to practice the task with your agent.
                 </div>
 
                 <div class="cfg-board">
@@ -335,7 +335,7 @@ const customization_settings_trial = {
                         <div class="cfg-order-label">Search order</div>
                         <div class="cfg-rows">
                             <div id="row-1" class="cfg-row">
-                                <strong>${CUSTOMIZATION_LABELS.direction}:</strong>
+                                <strong>${customizationLabelHtml('direction')}:</strong>
                                 <div id="dir-grid" aria-label="Click the four image areas in the order you search them">
                                     <div class="dir-cell" data-q="top_left" role="button" tabindex="0" title="top left"></div>
                                     <div class="dir-cell" data-q="top_right" role="button" tabindex="0" title="top right"></div>
@@ -394,13 +394,15 @@ const customization_saved_trial = {
     }
 };
     
-// Instructed predictability (decision 27.11.2026, predictability chat; pilot: nobody in High noticed the pattern).
-// 30.11.2026: only High gets a sentence (documented failure mode); Low gets none (no documented failure mode),
-// so Low is not made to look extra fallible and is not prompted to search for a pattern.
-function predictabilityHint() {
+// Error explanation (02.12.2026): both conditions get the same vague technical cause right after the first sentence;
+// High adds that the errors mainly concern orange symbols (instructed predictability; pilot: nobody in High noticed
+// the pattern without a hint). No 'In testing' sentence (that would imply High was tested and Low was not).
+// 'orange' in a darker orange (#C25E00, readable on white; not bold), decision 02.12.2026.
+function errorExplanation() {
+    const base = 'Its errors result from technical limitations of its image analysis that cannot be fully eliminated';
     return condition.predictabilityCondition === 'high'
-        ? "In testing, the agent's errors (missed defects or falsely marked symbols) occurred mostly on orange symbols."
-        : '';
+        ? `${base} and mainly lead to errors on <span style="color:#C25E00;">orange</span> symbols (missed defects or falsely marked symbols).`
+        : `${base}.`;
 }
 
 const ai_mistakes_trial = {
@@ -409,10 +411,9 @@ const ai_mistakes_trial = {
         return `
         <div style="background:#0f172a; padding:40px; color:white; font-family:sans-serif; text-align:center; border-radius: 8px; max-width: 760px; margin: 40px auto; border: 1px solid #334155;">
             <p style="font-size: 20px; line-height: 1.6; margin-bottom: 16px;">
-            Like all systems of this type, <strong>${aiName}</strong> can make mistakes. <br>Under the operating conditions used here, it classifies approximately 90% of individual symbols correctly. Its Pass/Reject recommendation is based on the number of defects it has marked.
-            ${predictabilityHint()}
+            Like all systems of this type, <strong>${aiName}</strong> can make mistakes. ${errorExplanation()}<br>Under the operating conditions used here, it classifies approximately 90% of individual symbols correctly. Its Pass/Reject recommendation is based on the number of defects it has marked.
             </p>
-            <!-- Error types (feedback 11.11.2026): how marking errors arise and what they do to the verdict; the colour hint for DET is only in predictabilityHint() above. -->
+            <!-- Error types (feedback 11.11.2026): how marking errors arise and what they do to the verdict; the colour hint for DET is only in errorExplanation() above. -->
             <div class="error-types">
                 <p>Two kinds of marking errors can occur:</p>
                 <ul>
@@ -700,7 +701,7 @@ const outro_trial = {
         <p>To study this under controlled conditions, some information was simplified or withheld at the beginning:</p>
         <ol>
             <li>The task was not a real inspection of industrial components. The images were abstract, computer-generated patterns, and your decisions had no consequences outside this study.</li>
-            <li>The "AI agent" was not a real AI system. Its markings and recommendations, including its errors, were fixed in advance and were identical for all participants in the same study version.</li>
+            <li>The "AI agent" was not a real AI system. Its markings and recommendations, including its errors and the stated reason for them, were fixed in advance and were identical for all participants in the same study version.</li>
             <li>The settings that some participants could choose (name and search order) only changed how the agent's search was displayed, not how accurate it was. The other participants worked with a pre-set agent and could not change any settings. Both versions were intended.</li>
             <li>The scenario at the end, in which an engineer raised concerns about one of your classifications, was the same for everyone. It was not related to your actual performance and was not an evaluation of your work. Your results do not allow any conclusions about your perception, concentration or judgement.</li>
         </ol>
