@@ -26,10 +26,13 @@ Eine Zeile je abgeschlossenem jsPsych-Trial, UTF-8, CSV mit doppelten Anfuehrung
 | agent_verdict | Pass/Reject exakt aus Trialplan |
 | agreement_with_agent, response_correct | Boolean: Uebereinstimmung bzw. Richtigkeit gegen echte L/O-Defekte (>10 reject) |
 | search_animation_duration_ms | Gemessene Dauer der KI-Suchanimation |
-| search_log_open_count | Seit 27.11.2026: wie oft das Suchprotokoll im Agent-Panel in diesem Durchgang geöffnet wurde (0 = nie). Startet in jedem Durchgang zugeklappt |
+| search_log_open_count | Seit 27.11.2026: wie oft das Suchprotokoll im Agent-Panel in diesem Durchgang geöffnet wurde (0 = nie). Startet in jedem Durchgang zugeklappt; seit 03.12.2026 über die Zeile „Area x of 4 · show log“ |
 | settings_card_open_count | Seit 02.12.2026: wie oft die Einstellungskarte im Agent-Panel in diesem Durchgang geöffnet wurde (startet zugeklappt) |
 | settings_card_open_ms | Seit 02.12.2026: wie lange die Einstellungskarte in diesem Durchgang insgesamt offen war, bis zur Antwort (ms) |
 | search_log_open_ms | Seit 27.11.2026: wie lange das Suchprotokoll in diesem Durchgang insgesamt offen war, bis zur Antwort (ms) |
+| is_fullscreen | Seit 03.12.2026: 1 = Seite war bei der Antwort im Vollbildmodus, 0 = nicht (z. B. mit Esc verlassen oder vom Browser abgelehnt) |
+| window_width | Seit 03.12.2026: Breite des Browserfensters (CSS-Pixel, `window.innerWidth`) bei der Antwort |
+| window_height | Seit 03.12.2026: Höhe des Browserfensters (CSS-Pixel, `window.innerHeight`) bei der Antwort; bestimmt, wie viel Platz das Agent-Panel hat |
 | preprocessing_seed | Fester Seed des generierten Plans |
 | miss_symbol_ids, false_alarm_symbol_ids, ai_marked_symbol_ids, error_symbol_ids | JSON-Listen konkreter IDs; nur diese mehrwertigen Zuordnungen bleiben JSON |
 | submitted | true auf der Abschlusszeile nach Submit |
