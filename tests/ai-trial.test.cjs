@@ -108,7 +108,8 @@ for (const version of [1, 2, 3, 4]) {
                 // Ring-paced search (11.11.2026): run until the search is complete.
                 s.tick(2000);
                 const panel = s.document.getElementById('ai-agent-verdict');
-                assert.equal(panel.textContent, `Final verdict: ${verdict.toUpperCase()}`);
+                assert.equal(panel.innerHTML, s.context.verdictHtml(verdict));
+                assert.match(panel.innerHTML, new RegExp(`Final verdict:.*${verdict.toUpperCase()}`));
                 assert.ok(panel.classList.contains(verdict === 'Pass' ? 'ai-verdict-pass' : 'ai-verdict-reject'));
                 // Both test verdicts have 10 rings. REJECT must never be recomputed as PASS.
                 const wrapper = s.document.getElementById('ai-image-wrapper');
@@ -272,18 +273,21 @@ test('Pass/Reject before the verdict: click ignored, accepted once the verdict i
     s.document.getElementById('ai-pass').click();
     assert.equal(s.finished.length, 0);
     s.tick(3000);
-    assert.ok(s.document.getElementById('ai-agent-verdict').textContent.startsWith('Final verdict'));
+    assert.match(s.document.getElementById('ai-agent-verdict').innerHTML, /Final verdict:/);
     s.document.getElementById('ai-pass').click();
     assert.equal(s.finished.length, 1);
     assert.equal(s.finished[0].responded_before_ai_verdict, undefined);
     assert.equal(s.timers.size, 0);
 });
 
-test('search log (27.11./30.11.2026): collapsed, status messages without numbers, process only, 4 areas x 8 checks, opens counted; each step >= 250 ms', () => {
+test('search log (27.11./30.11./03.12.2026): opened via the status line, collapsed, status messages without numbers, process only, 4 areas x 8 checks, opens counted; each step >= 250 ms', () => {
     const s = setup(), item = fixture(1, 'main_task', 'Pass', 3);
     const trial = create(s, 1, item);
     const html = trial.stimulus();
-    assert.match(html, /<details id="ai-search-log" class="ai-search-log"><summary id="ai-search-log-summary">4 areas, 8 checks each <span class="search-log-toggle">show log<\/span><\/summary>/);
+    // 03.12.2026: the status line ("Area x of 4" / "Search complete") is the summary of the log; verdict below the log.
+    assert.match(html, /<details id="ai-search-log" class="ai-search-log ai-step-log"><summary id="ai-search-step"><\/summary><ol id="ai-search-log-list"><\/ol><\/details>/);
+    assert.ok(html.indexOf('id="ai-agent-verdict"') > html.indexOf('id="ai-search-log"'));
+    assert.ok(!html.includes('4 areas, 8 checks each'));
     trial.on_load();
     const log = s.document.getElementById('ai-search-log');
     const list = s.document.getElementById('ai-search-log-list');
@@ -297,9 +301,8 @@ test('search log (27.11./30.11.2026): collapsed, status messages without numbers
     // Open twice during the search, close once.
     log.open = true; log.handlers.toggle(); s.advance(400);
     log.open = false; log.handlers.toggle();
-    assert.equal(s.document.getElementById('ai-search-log-summary').innerHTML, '4 areas, 8 checks each <span class="search-log-toggle">show log</span>');
+    assert.match(s.document.getElementById('ai-search-step').innerHTML, /Area 1 of 4/);
     log.open = true; log.handlers.toggle();
-    assert.equal(s.document.getElementById('ai-search-log-summary').innerHTML, '4 areas, 8 checks each <span class="search-log-toggle">hide log</span>');
     s.tick(3000);
     const texts = list.children.map(li => li.textContent);
     assert.equal(texts.length, 36);
@@ -308,6 +311,9 @@ test('search log (27.11./30.11.2026): collapsed, status messages without numbers
     assert.equal(texts[1], 'Checking light areas for small Os');
     assert.equal(texts[35], 'Checking dark areas for large Ls');
     assert.ok(texts.every(t => !/none|found|marked|defect/i.test(t)));
+    // 03.12.2026: after the search "Search complete" replaces "Searching"; the last area line stays as the log toggle.
+    assert.match(s.document.getElementById('ai-search-status').innerHTML, /Search complete/);
+    assert.match(s.document.getElementById('ai-search-step').innerHTML, /Area 4 of 4/);
     s.advance(100);
     s.document.getElementById('ai-pass').click();
     const row = s.finished[0];
@@ -316,12 +322,14 @@ test('search log (27.11./30.11.2026): collapsed, status messages without numbers
 });
 function AI_START_DELAY_MS_MAIN() { return 1000; }
 
-test('settings card (02.12.2026): collapsed "Settings" only, below the name, active search order, opens counted', () => {
+test('settings card (02./03.12.2026): collapsed "Settings" only, in the identity block with the name, active search order, opens counted', () => {
     const s = setup(), item = fixture(1, 'main_task', 'Pass', 3);
     const trial = create(s, 1, item);
     const html = trial.stimulus();
     // Directly below the name, above the search status; collapsed (no "open"), summary is only "Settings".
-    assert.match(html, /<h3>[A-Z]{2}\d{2}<\/h3>\s*<!--[^>]*-->\s*<details id="ai-agent-card" class="agent-card"><summary>Settings<\/summary>/);
+    // G1 (03.12.2026): name and card together in the identity block; summary = "Settings" + dropdown chevron.
+    assert.match(html, /<div class="agent-id"><h3>[A-Z]{2}\d{2}<\/h3>\s*<details id="ai-agent-card" class="agent-card compact"><summary><span>Settings<\/span><svg/);
+    assert.ok(html.indexOf('class="agent-activity"') > html.indexOf('ai-agent-card'));
     assert.ok(html.indexOf('ai-agent-card') < html.indexOf('ai-search-status'));
     // Rows: grid with the order numbers at their positions (bottom_right, bottom_left, top_left, top_right), then firsts.
     assert.match(html, /<span class="agent-card-grid"><span>3<\/span><span>4<\/span><span>2<\/span><span>1<\/span><\/span>/);
