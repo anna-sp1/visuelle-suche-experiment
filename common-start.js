@@ -151,9 +151,20 @@ const one_sitting_trial = {
     type: jsPsychHtmlButtonResponse,
     stimulus: `<div><h2 class="before-start-title" style="margin-top:0;">Before you start</h2>
         <p>Please complete the study in one sitting. It takes about 35–45 minutes.</p>
-        <p style="margin-bottom:24px">Do not reload this page or use your browser's back button, as this would end the study.</p></div>`,
+        <p>Do not reload this page or use your browser's back button, as this would end the study.</p>
+        <p style="margin-bottom:24px">When you click <strong>Next</strong>, the study switches to full-screen mode. Please stay in full-screen mode until the end.</p></div>`,
     choices: ['Next'],
-    data: { phase: 'one_sitting_info' }
+    data: { phase: 'one_sitting_info' },
+    // Full screen (03.12.2026): same window size for everyone as far as possible (no browser bars / taskbar).
+    // Requested in the capture phase of the click on Next, i.e. within the user gesture the browser requires.
+    on_load: function() {
+        const request = event => {
+            if (!event.target.closest || !event.target.closest('button')) return;
+            document.removeEventListener('click', request, true);
+            requestFullscreenSafe();
+        };
+        document.addEventListener('click', request, true);
+    }
 };
 
 let intro_timeline = [

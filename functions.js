@@ -171,12 +171,24 @@ function attachScrollCues(el) {
 // to the visible height below its top edge; the agent panel / training hints then scroll inside (see style.css 31).
 // One global listener; call fitDecisionColumn() in on_load of every trial with a right column.
 let fitDecisionColumnInstalled = false;
+const RIGHT_COLUMN_MAX_HEIGHT = 664;   // px; right column at 1366 x 768 (agent panel about 410 px)
 function fitDecisionColumn() {
     if (typeof window === 'undefined' || typeof document.querySelector !== 'function') return;
     const col = document.querySelector('.experiment-container > .right-column');
     if (col && col.style && typeof col.getBoundingClientRect === 'function') {
-        if (window.innerWidth <= 760) col.style.maxHeight = '';
-        else col.style.maxHeight = `${Math.max(240, window.innerHeight - Math.max(col.getBoundingClientRect().top, 8) - 8)}px`;
+        if (window.innerWidth <= 760) { col.style.maxHeight = ''; col.style.height = ''; }
+        else {
+            // 03.12.2026: fixed height = image height, at most the visible height. The agent panel fills the rest
+            // of the column, so Pass/Reject stay at the same place when the settings card or the search log opens.
+            const visible = window.innerHeight - Math.max(col.getBoundingClientRect().top, 8) - 8;
+            const image = col.parentNode && col.parentNode.firstElementChild;
+            const imageHeight = image && typeof image.getBoundingClientRect === 'function' ? image.getBoundingClientRect().height : 0;
+            // At most RIGHT_COLUMN_MAX_HEIGHT (03.12.2026): on large screens the agent panel keeps the size it has at
+            // about 1366 x 768 instead of stretching with the image.
+            const height = Math.max(320, Math.min(visible, imageHeight > 0 ? imageHeight : visible, RIGHT_COLUMN_MAX_HEIGHT));
+            col.style.height = `${height}px`;
+            col.style.maxHeight = `${height}px`;
+        }
     }
     fitAgentPanel();
     if (!fitDecisionColumnInstalled && typeof window.addEventListener === 'function') {
@@ -216,8 +228,9 @@ function agentCardRows(settings = {}) {
             ['size', first(settings.size), 'Size'], ['defect', first(settings.type), 'Defect type']]
         .map(([icon, value, label]) => `<span class="agent-card-icon" title="${label}">${AGENT_CARD_ICONS[icon]}</span><span class="agent-card-value">${value}</span>`).join('');
 }
+// settings === null: empty card (configuration screens before the first demo).
 function agentCardHtml(id, settings) {
-    return `<details id="${id}" class="agent-card"><summary>Settings</summary><div class="agent-card-rows">${agentCardRows(settings)}</div></details>`;
+    return `<details id="${id}" class="agent-card compact"><summary><span>Settings</span>${AGENT_CARD_ICONS.chevron}</summary><div class="agent-card-rows">${settings ? agentCardRows(settings) : ''}</div></details>`;
 }
 // From a built search order ({ direction: { order }, ... }) to card settings.
 function agentCardSettings(searchOrder) {
@@ -227,20 +240,52 @@ function agentCardSettings(searchOrder) {
 
 // No scrollbar in the agent panel (02.12.2026): the open search log list gets exactly the height that is left in the
 // panel (between 36 px and its CSS maximum), so the panel itself never needs to scroll; if even 36 px do not fit,
-// the search log is closed. The settings card opens as an overlay and takes no space, so it is left out of the
-// measurement. Pass/Reject stay visible in any case.
+// the search log is closed. Pass/Reject stay visible in any case.
 function fitAgentPanel() {
     if (typeof document.querySelector !== 'function') return;
     const panel = document.querySelector('.right-column > .ki-panel');
     if (!panel || typeof panel.scrollHeight !== 'number') return;
     const log = panel.querySelector('.ai-search-log'), list = log && log.querySelector('ol');
-    const overlay = panel.querySelector('.agent-card[open] .agent-card-rows');
-    if (overlay) overlay.style.display = 'none';
-    const spare = () => panel.clientHeight - panel.scrollHeight;
+    // 03.12.2026: settings card always in two columns (class compact in agentCardHtml), same layout on every screen size.
+    const activity = panel.querySelector('.agent-activity');
+    // Free height: the panel and, since the activity area is a flex child, its own overflow (03.12.2026).
+    const spare = () => Math.min(panel.clientHeight - panel.scrollHeight,
+        activity && typeof activity.scrollHeight === 'number' ? activity.clientHeight - activity.scrollHeight : Infinity);
+    // 03.12.2026: no spacing changes any more (former .tight): only the open search log adapts. It gets exactly the
+    // height left between the status lines and the verdict, so nothing else in the panel moves; if less than 36 px
+    // are left, the log closes again. Verdict and Pass/Reject never move.
+    const card = panel.querySelector('.agent-card'), rows = card && card.querySelector('.agent-card-rows');
     if (list) list.style.maxHeight = '';
+    if (rows && rows.style) { rows.style.maxHeight = ''; rows.style.overflowY = ''; }
+    // Very low windows only: an open settings card that does not fit scrolls inside the card instead of pushing the verdict.
+    if (card && card.open && rows && spare() < 0) {
+        rows.style.maxHeight = `${Math.max(30, Math.floor(rows.clientHeight + spare()) - 1)}px`;
+        rows.style.overflowY = 'auto';
+    }
     if (log && log.open && list) {
-        list.style.maxHeight = `${Math.max(36, list.clientHeight + spare())}px`;
+        list.style.maxHeight = `${Math.max(36, Math.floor(list.clientHeight + spare()))}px`;
         if (spare() < 0) log.open = false;
     }
-    if (overlay) overlay.style.display = '';
+}
+
+// Final verdict box content (03.12.2026): small label, verdict word at full size.
+function verdictHtml(verdict) {
+    return `<span class="verdict-label">Final verdict:</span> <span class="verdict-value">${String(verdict).toUpperCase()}</span>`;
+}
+
+// Full screen (03.12.2026): request once at the start (see one_sitting_trial); every AI trial records whether the page
+// was still in full screen and the window height, so differences in display size can be checked in the analysis.
+function requestFullscreenSafe() {
+    try {
+        const el = document.documentElement;
+        const request = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (!request) return;
+        const result = request.call(el);
+        if (result && typeof result.catch === 'function') result.catch(() => {});
+    } catch (e) { /* not supported or refused: the study continues in the normal window */ }
+}
+function displayStateData() {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return {};
+    return { is_fullscreen: (document.fullscreenElement || document.webkitFullscreenElement) ? 1 : 0,
+             window_width: window.innerWidth, window_height: window.innerHeight };
 }

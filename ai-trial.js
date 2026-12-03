@@ -60,14 +60,19 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
                 <div class="right-column">
                     <!-- Round counter sits outside the agent panel, so the panel only shows the agent's own output. -->
                     <div class="ai-round-counter" aria-label="Round ${plan.trial_index} of ${plan.phase === 'ai_practice' ? 10 : 30}">${plan.trial_index}/${plan.phase === 'ai_practice' ? 10 : 30}</div>
-                    <div class="ki-panel"><h3>${escapeAiHtml(agentId)}</h3>
-                        <!-- Settings card (02.12.2026): the agent's search settings, collapsed at the start of every round. -->
-                        ${agentCardHtml('ai-agent-card', agentCardSettings(searchOrder))}
+                    <div class="ki-panel">
+                        <!-- Identity (what the agent IS): name + settings card, collapsed at the start of every round (02.12.2026). -->
+                        <div class="agent-id"><h3>${escapeAiHtml(agentId)}</h3>
+                        ${agentCardHtml('ai-agent-card', agentCardSettings(searchOrder))}</div>
+                        <!-- Activity (what the agent DOES): search status, verdict, search log. -->
+                        <div class="agent-activity">
                         <div id="ai-search-status"><span class="ai-thinking" style="visibility:hidden">Searching</span></div>
-                        <div id="ai-search-step"></div>
+                        <!-- Search log (27.11.2026, 03.12.2026): the "Area x of 4" / "Search complete" line itself opens the log
+                             (process only, no results); collapsed at the start of every round. -->
+                        <details id="ai-search-log" class="ai-search-log ai-step-log"><summary id="ai-search-step"></summary><ol id="ai-search-log-list"></ol></details>
+                        <!-- Final verdict at the bottom of the panel (03.12.2026). -->
                         <div id="ai-agent-verdict" class="ai-agent-verdict" aria-live="polite"></div>
-                        <!-- Search log (27.11.2026): process only (areas and checks in the active order), no results; collapsed at the start of every round. -->
-                        <details id="ai-search-log" class="ai-search-log"><summary id="ai-search-log-summary">${searchLogSummary(false)}</summary><ol id="ai-search-log-list"></ol></details>
+                        </div>
                     </div>
                     <!-- Criteria sit with the participant's own buttons, not in the agent's panel. -->
                     <div class="decision-panel">
@@ -120,7 +125,8 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
                     false_alarm_symbol_ids: JSON.stringify(plan.false_alarm_symbol_ids),
                     ai_marked_symbol_ids: JSON.stringify(plan.ai_marked_symbol_ids),
                     error_symbol_ids: JSON.stringify(plan.error_symbol_ids),
-                    preprocessing_seed: plan.seed
+                    preprocessing_seed: plan.seed,
+                    ...displayStateData()
                 });
             }
             logOpenCount = 0; logOpenMs = 0; logOpenedAt = null;
@@ -128,22 +134,34 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
             const card = document.getElementById('ai-agent-card');
             card.addEventListener('toggle', () => {
                 if (!active) return;
-                if (card.open) { cardOpenCount++; cardOpenedAt = performance.now(); }
+                // Only one of settings card and search log is open at a time (space in the panel, 02.12.2026).
+                if (card.open) { cardOpenCount++; cardOpenedAt = performance.now(); if (log.open) log.open = false; }
                 else if (cardOpenedAt !== null) { cardOpenMs += performance.now() - cardOpenedAt; cardOpenedAt = null; }
                 fitAgentPanel();
             });
             const log = document.getElementById('ai-search-log');
-            const logSummary = document.getElementById('ai-search-log-summary');
             const logList = document.getElementById('ai-search-log-list');
             attachScrollCues(logList);
             let logArea = null, logLine = 0;
             // Counts how often the log is opened and how long it stays open (until the response).
             log.addEventListener('toggle', () => {
                 if (!active) return;
-                if (log.open) { logOpenCount++; logOpenedAt = performance.now(); }
+                if (log.open) { logOpenCount++; logOpenedAt = performance.now(); if (card.open) card.open = false; }
                 else if (logOpenedAt !== null) { logOpenMs += performance.now() - logOpenedAt; logOpenedAt = null; }
-                logSummary.innerHTML = searchLogSummary(log.open);
                 fitAgentPanel();
+            });
+            // 03.12.2026: open/close card and log in the click itself (not only in the later 'toggle' event), so the
+            // log gets its height before the next paint and does not flash over the verdict for one frame.
+            [[card, log], [log, card]].forEach(([own, other]) => {
+                const summary = own.querySelector?.('summary');
+                summary?.addEventListener('click', event => {
+                    if (!active) return;
+                    event.preventDefault();
+                    const opening = !own.open;
+                    if (opening && other.open) other.open = false;
+                    own.open = opening;
+                    fitAgentPanel();
+                });
             });
             pass.addEventListener('click', () => respond('pass'));
             reject.addEventListener('click', () => respond('reject'));
@@ -220,11 +238,13 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
                     // Safety net: any planned ring not matched by a step is shown at the end.
                     plan.ai_marked_symbol_ids.forEach(id => { if (!shown.has(id)) draw(id); });
                     // After the search: short completion note instead of the last search step.
-                    document.getElementById('ai-search-step').innerHTML = '&#10003; Search complete';
+                    // 03.12.2026: "Search complete" replaces "Searching"; the last area line stays below it and keeps opening the log.
+                    const areaCount = searchOrder.direction.order.length;
+                    document.getElementById('ai-search-step').innerHTML = `<span class="ai-step-done">Area ${areaCount} of ${areaCount}</span>`;
                     const recommendation = document.getElementById('ai-agent-verdict');
-                    recommendation.textContent = `Final verdict: ${plan.agent_verdict.toUpperCase()}`;
+                    recommendation.innerHTML = verdictHtml(plan.agent_verdict);
                     recommendation.classList.add(plan.agent_verdict === 'Pass' ? 'ai-verdict-pass' : 'ai-verdict-reject');
-                    status.textContent = '';
+                    status.innerHTML = '<span class="ai-done">Search complete</span>';
                     animationDuration = performance.now() - startTime;
                     ready = true;
                     pass.disabled = reject.disabled = false;

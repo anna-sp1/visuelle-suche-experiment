@@ -109,21 +109,44 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
     let active = true, busy = false, generation = 0, interval;
     // Proceed only after a complete demo with the current settings (02.12.2026); changing a setting requires a new demo.
     let demoedSettings = null;
-    // Settings card (02.12.2026): below the agent's name, above the status; present from the start (dashes until set),
-    // filled live in the customization condition, preset in the standard condition.
+    // Settings card (02.12.2026): below the agent's name, above the status; present from the start but empty; it shows
+    // the settings the agent runs with, so it is filled on each Apply (customization) / Preview (standard).
     const name = document.querySelector('.cfg-head .cfg-name');
-    name.insertAdjacentHTML('afterend', agentCardHtml('cfg-agent-card', fixedSettings ? agentCardSettings(fixedSettings) : {}));
+    const identity = document.createElement('div');
+    identity.className = 'agent-id';
+    name.parentNode.insertBefore(identity, name);
+    identity.appendChild(name);
+    identity.insertAdjacentHTML('beforeend', agentCardHtml('cfg-agent-card', null));
     const card = document.getElementById('cfg-agent-card');
-    // Search log (30.11.2026): same process-only log as in the AI trials, below the status; present from the start
-    // (02.12.2026, empty until the first demo), filled anew on every demo.
+    // Customization (03.12.2026): before the first Apply the open card says so instead of being empty, so participants
+    // do not learn that the card is simply empty.
+    if (!fixedSettings) card.querySelector('.agent-card-rows').innerHTML = '<span class="agent-card-empty">Nothing configured yet</span>';
+    // Standard (03.12.2026): the agent is already set up, so the card shows its settings from the start.
+    else fillCard(fixedSettings);
+    // Search log (30.11.2026, 03.12.2026): as in the AI trials, the "Area x of 4" / "Search complete" line opens the log;
+    // it appears with the first demo and is filled anew on every demo. The verdict sits below it.
     const searchLog = document.createElement('details');
-    searchLog.className = 'ai-search-log cfg-search-log';
-    searchLog.innerHTML = `<summary>${searchLogSummary(false)}</summary><ol><li class="ai-search-log-empty">No search run yet.</li></ol>`;
+    searchLog.className = 'ai-search-log ai-step-log cfg-search-log';
+    searchLog.innerHTML = '<summary></summary><ol></ol>';
     status.insertAdjacentElement('afterend', searchLog);
+    const searchLogStep = searchLog.querySelector('summary');
     const searchLogList = searchLog.querySelector('ol');
+    const verdictSlot = document.createElement('div');
+    verdictSlot.className = 'cfg-verdict-slot';
+    searchLog.insertAdjacentElement('afterend', verdictSlot);
     attachScrollCues(searchLogList);
     attachScrollCues(document.querySelector('.cfg-board'));
-    searchLog.addEventListener('toggle', () => { searchLog.querySelector('summary').innerHTML = searchLogSummary(searchLog.open); });
+    // 03.12.2026: keep the page where it is first centred. Opening the card or the log makes the board longer; the page
+    // then grows downwards only, so the instruction and the image do not move (style.css 36: --cfg-top).
+    const content = document.getElementById('jspsych-content');
+    if (content && content.style && typeof content.getBoundingClientRect === 'function' && window.innerWidth > 900) {
+        const wrap = content.parentNode;
+        // Space the page would have above it if centred (the anchoring CSS is already active, so compute it).
+        const cs = getComputedStyle(wrap);
+        const inner = wrap.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+        const offset = (inner - content.getBoundingClientRect().height) / 2;
+        content.style.setProperty('--cfg-top', `${Math.max(0, Math.round(offset))}px`);
+    }
 
     function dirComplete() { return !dirGrid || dirOrder.length === CUSTOMIZATION_DIMENSIONS.direction.length; }
     function selectsComplete() { return selectors.every(({ key, value }) => value.length === CUSTOMIZATION_DIMENSIONS[key].length); }
@@ -139,11 +162,8 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
         apply.disabled = blocked;
         proceed.disabled = blocked || demoedSettings === null || JSON.stringify(read()) !== demoedSettings;
     }
-    function refreshCard() {
-        if (fixedSettings) return;
-        const first = ({ value }) => value[0];
-        card.querySelector('.agent-card-rows').innerHTML = agentCardRows({ direction: dirOrder,
-            ...Object.fromEntries(selectors.map(selector => [selector.key, first(selector)])) });
+    function fillCard(settings) {
+        card.querySelector('.agent-card-rows').innerHTML = agentCardRows(agentCardSettings(settings));
     }
     function renderDirection() {
         if (!dirGrid) return;
@@ -161,7 +181,6 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
     function showOrders() {
         renderDirection();
         refreshButtons();
-        refreshCard();
         selectors.forEach(({ key, pair, auto, value }) => {
             auto.textContent = value.length ? customizationValueLabel(value[1]) : '';
             // Slots carry their current value so they can light up during the demo.
@@ -216,6 +235,7 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
         const settings = showOrders();
         if (!settings) return;
         if (!fixedSettings) applyCustomization(settings);
+        fillCard(settings);
         const token = ++generation;
         setBusy(true);
         clearInterval(interval);
@@ -241,7 +261,8 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
             const marked = rows.filter(row => truth(row.bekommt_kreis));
             let index = 0, hold = 0, logArea = null, logLine = 0;
             searchLogList.innerHTML = '';
-            searchLog.hidden = false;
+            searchLogStep.innerHTML = '';
+            verdictSlot.innerHTML = '';
             const pacer = createAreaPacer(SEARCH_AREA_MIN_MS);
             const board = document.querySelector('.cfg-board');
             // Board cells of the direction grid can be lit by direction.
@@ -261,7 +282,8 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
                 const step = steps[index++];
                 pacer.enter(step.direction);
                 status.style.whiteSpace = 'pre-line';
-                status.innerHTML = `<span class="ai-thinking">Searching</span><br><span class="ai-shimmer" style="font-size:15px;">Area ${settings.direction.order.indexOf(step.direction) + 1} of ${settings.direction.order.length}</span>`;
+                status.innerHTML = '<span class="ai-thinking">Searching</span>';
+                searchLogStep.innerHTML = `<span class="ai-shimmer">Area ${settings.direction.order.indexOf(step.direction) + 1} of ${settings.direction.order.length}</span>`;
                 showSearchArea('preview-image-wrapper', step.direction);
                 markSearchStep(board, step);
                 let drawn = 0;
@@ -295,11 +317,14 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
                 marked.filter(row => !rendered.has(row)).forEach(draw);
                 const verdict = rendered.size > 10 ? 'reject' : 'pass';
                 wrapper.classList.add(`preview-${verdict}`);
-                status.innerHTML = '<span style="color:#64748b; font-size:15px;">&#10003; Search complete</span>';
+                // 03.12.2026: "Search complete" replaces "Searching"; the last area line stays below it and keeps opening the log.
+                status.innerHTML = '<span class="ai-done">Search complete</span>';
+                const areaCount = settings.direction.order.length;
+                searchLogStep.innerHTML = `<span class="ai-step-done">Area ${areaCount} of ${areaCount}</span>`;
                 const verdictBox = document.createElement('div');
                 verdictBox.className = `ai-agent-verdict ai-verdict-${verdict}`;
-                verdictBox.textContent = `Final verdict: ${verdict.toUpperCase()}`;
-                status.appendChild(verdictBox);
+                verdictBox.innerHTML = verdictHtml(verdict);
+                verdictSlot.appendChild(verdictBox);
                 // The image label (PREVIEW_BADGE_TEXT) states from the start that this example should be rejected,
                 // so the red frame reads as the intended outcome, not as an error.
                 demoedSettings = JSON.stringify(settings);

@@ -996,12 +996,15 @@ html body #dir-grid.dir-busy { opacity: 1 !important; }
    Orange/Blau, keine Pass/Reject-Farben Grün/Rot), dünner Verlaufsrahmen um den KI-Bereich, graue Einstellungskarte,
    Agent-Panel ohne Scrollbalken (fitAgentPanel). */
 :root { --ai-grad-1: #6d28d9; --ai-grad-2: #c026d3; --ai-grad-3: #db2777; }
+/* Nur background-image ersetzen: ein !important-Shorthand würde background-position festsetzen und die Schimmer-Animation stoppen. */
 #jspsych-content .ai-thinking, #jspsych-content .ai-shimmer {
-    background: linear-gradient(90deg, var(--ai-grad-1), var(--ai-grad-2), var(--ai-grad-3), var(--ai-grad-2), var(--ai-grad-1)) !important;
-    background-size: 200% 100% !important; -webkit-background-clip: text !important; background-clip: text !important;
-    -webkit-text-fill-color: transparent !important; color: transparent !important;
+    background-image: linear-gradient(90deg, var(--ai-grad-1) 0%, var(--ai-grad-2) 30%, #e879f9 50%, var(--ai-grad-3) 70%, var(--ai-grad-1) 100%);
+    background-size: 200% 100%; color: var(--ai-grad-2);
 }
-#jspsych-content .ai-thinking::after { color: var(--ai-grad-2); -webkit-text-fill-color: var(--ai-grad-2); }
+/* „Search complete“: derselbe Verlauf, ruhig (keine Animation). */
+#jspsych-content .ai-done { font-style: italic; color: var(--ai-grad-2);
+    background-image: linear-gradient(90deg, var(--ai-grad-1), var(--ai-grad-2), var(--ai-grad-3));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 #jspsych-content .right-column > .ki-panel {
     border: 1.5px solid transparent !important;
     background: linear-gradient(#e3e8ee, #e3e8ee) padding-box,
@@ -1013,15 +1016,13 @@ html body #dir-grid.dir-busy { opacity: 1 !important; }
                 linear-gradient(120deg, var(--ai-grad-1), var(--ai-grad-2), var(--ai-grad-3)) border-box !important;
 }
 @media (min-width: 761px) {
-    #jspsych-content .right-column > .ki-panel { overflow: visible !important; padding: 20px 24px !important; }
+    #jspsych-content .right-column > .ki-panel { overflow: hidden !important; padding: 20px 24px !important; }
 }
 #jspsych-content .agent-card { background: #d6dde6; border: 1px solid #c3ccd8; border-radius: 10px; padding: 6px 12px;
     color: #1e293b; text-align: left; margin: 8px 0 8px 0; }
 #jspsych-content .cfg-head .agent-card { flex: 0 0 100%; margin: 4px 0 6px 0; box-sizing: border-box; }
 #jspsych-content .agent-card summary { list-style: none; cursor: pointer; display: block; width: 100%; box-sizing: border-box; text-align: left !important;
     font-size: 12.5px; font-weight: 600; color: #475569; user-select: none; }
-#jspsych-content .agent-card summary::before { content: "\25B8\00a0\00a0"; color: #64748b; font-weight: 400; }   /* same marker as the search log */
-#jspsych-content .agent-card[open] summary::before { content: "\25BE\00a0\00a0"; }
 #jspsych-content .agent-card summary::-webkit-details-marker { display: none; }
 #jspsych-content .agent-card-chevron svg { width: 14px; height: 14px; stroke: #64748b; fill: none; stroke-width: 2; transition: transform .15s; display: block; }
 #jspsych-content .agent-card[open] .agent-card-chevron svg { transform: rotate(180deg); }
@@ -1035,7 +1036,6 @@ html body #dir-grid.dir-busy { opacity: 1 !important; }
 #jspsych-content .agent-card-grid { display: inline-grid; grid-template-columns: 16px 16px; gap: 2px; vertical-align: middle; }
 #jspsych-content .agent-card-grid span { width: 16px; height: 12px; border-radius: 3px; background: #eef2f6; font-size: 9.5px; line-height: 12px;
     text-align: center; color: #334155; font-weight: 700; }
-#jspsych-content .ai-search-log li.ai-search-log-empty { color: #94a3b8; font-style: italic; }
 /* Kleine Fensterhöhen (02.12.2026): kompaktere rechte Spalte, damit Agent-Panel und Pass/Reject ohne Scrollen passen. */
 @media (min-width: 761px) and (max-height: 720px) {
     #jspsych-content .experiment-container > .right-column { gap: 10px !important; }
@@ -1046,15 +1046,10 @@ html body #dir-grid.dir-busy { opacity: 1 !important; }
     #jspsych-content .right-column > .decision-panel { padding: 12px 14px !important; }
     #jspsych-content .right-column > .decision-panel .decision-criteria { margin-bottom: 8px !important; }
 }
-/* In der Aufgabe klappt die Einstellungskarte als Overlay auf (auf den Konfigurationsseiten inline, damit sie die Bedienelemente nicht verdeckt) (über Status/Urteil, mit Schatten): sie braucht keinen
-   Platz im Panel, daher passt sie auf jeder Bildschirmgröße, ohne dass das Panel scrollt (02.12.2026). */
-#jspsych-content .right-column > .ki-panel { position: relative; }
-#jspsych-content .right-column > .ki-panel .agent-card { position: relative; }
-#jspsych-content .right-column > .ki-panel .agent-card[open] { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-#jspsych-content .right-column > .ki-panel .agent-card[open] .agent-card-rows {
-    position: absolute; left: -1px; right: -1px; top: 100%; z-index: 6; margin-top: 0;
-    background: #d6dde6; border: 1px solid #c3ccd8; border-top: none; border-radius: 0 0 10px 10px;
-    padding: 4px 12px 9px 12px; box-shadow: 0 10px 18px rgba(15, 23, 42, .18); }
+/* Einstellungskarte aufgeklappt (02.12.2026, 2. Fassung): kompakt in zwei Spalten im Fluss, kein Overlay mehr
+   (das Overlay verdeckte „show log“, das Protokoll ließ sich bei offener Karte nicht öffnen). */
+#jspsych-content .agent-card.compact .agent-card-rows { grid-template-columns: 20px max-content 34px max-content !important; gap: 4px 6px !important; justify-content: start; }
+#jspsych-content .agent-card.compact .agent-card-rows > .agent-card-icon:nth-child(4n+3) { justify-content: flex-end; }
 /* Symbole vor den Zeilen der Konfiguration (02.12.2026), dieselben wie auf der Einstellungskarte. */
 #jspsych-content .cfg-row > strong { display: flex !important; align-items: center; gap: 8px; }   /* Symbol als eigene Spalte vor dem Text */
 #jspsych-content .cfg-board .cfg-rows .cfg-row { grid-template-columns: 140px auto minmax(0, 1fr) !important; }
@@ -1062,3 +1057,126 @@ html body #dir-grid.dir-busy { opacity: 1 !important; }
 #jspsych-content .cfg-label-icon svg { width: 17px; height: 17px; stroke: #111827; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 #jspsych-content .cfg-label-icon svg .fill { fill: #111827; }
 #jspsych-content .cfg-label-icon .agent-card-aa { color: #111827; font-size: 14px; }
+
+/* 33. Scrollbalken (02.12.2026): überall ausgeblendet, nur in den aufklappbaren Karten (Protokoll-Liste) sichtbar.
+   Scrollen bleibt möglich; der Schatten über der Fußzeile zeigt im Konfigurationskasten weiterhin, dass unten mehr kommt. */
+#jspsych-content .cfg-board, #jspsych-content .right-column, #jspsych-content .right-column > .ki-panel,
+#jspsych-content .right-column > .training-panel, #jspsych-content .right-column > .decision-panel {
+    scrollbar-width: none !important; -ms-overflow-style: none; }
+#jspsych-content .cfg-board::-webkit-scrollbar, #jspsych-content .right-column::-webkit-scrollbar,
+#jspsych-content .right-column > .ki-panel::-webkit-scrollbar, #jspsych-content .right-column > .training-panel::-webkit-scrollbar,
+#jspsych-content .right-column > .decision-panel::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+/* Karten ohne Inhalt (vor der ersten Demo): nur die Schaltfläche, aufgeklappt nichts darunter. */
+#jspsych-content .agent-card-rows:empty, #jspsych-content .ai-search-log ol:empty { display: none !important; }
+/* Statuszeile auf Konfigurations-/Standardseite wie in der Aufgabe zentriert (02.12.2026). */
+#jspsych-content #status-text { text-align: center !important; }
+@media (min-width: 761px) and (max-height: 720px) {
+    #jspsych-content .right-column > .ki-panel .agent-card { padding: 5px 10px; }
+    #jspsych-content .right-column > .ki-panel .agent-card-rows { gap: 3px 6px !important; margin-top: 4px; }
+    #jspsych-content .right-column > .ki-panel .ai-agent-verdict { font-size: 16px !important; }
+}
+@media (min-width: 761px) and (max-height: 640px) {
+    #jspsych-content .right-column > .ki-panel { padding: 10px 16px !important; }
+    #jspsych-content .right-column > .ki-panel .agent-card { margin: 4px 0 4px 0; }
+}
+
+/* 34. Identität vs. Aktivität (03.12.2026, Variante G1): Name + Einstellungen als ein grauer Block („was der Agent IST“),
+   darunter durch eine Linie getrennt Status, Urteil und Protokoll („was er TUT“). „Settings“ mit klassischem
+   Dropdown-Pfeil, Wort und Pfeil als Einheit zentriert (anders als das ▸ des Protokolls). */
+#jspsych-content .agent-id { background: #d6dde6; border: 1px solid #c3ccd8; border-radius: 10px; padding: 10px 12px 6px; margin: 0 0 10px;
+    display: flex; flex-direction: column; align-items: center; box-sizing: border-box; }
+#jspsych-content .cfg-head .agent-id { flex: 0 0 100%; margin: 0 0 6px; }
+#jspsych-content .agent-id h3, #jspsych-content .agent-id .cfg-name { margin: 0 0 4px !important; }
+#jspsych-content .agent-id .agent-card { background: transparent !important; border: none !important; margin: 0 !important; padding: 2px 2px !important; width: 100%; box-sizing: border-box; flex: none !important; }
+#jspsych-content .agent-card summary { display: flex !important; justify-content: center; align-items: center; gap: 5px; text-align: center !important; }
+#jspsych-content .agent-card summary > svg { width: 13px; height: 13px; stroke: #475569; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; display: inline-block; }
+#jspsych-content .agent-card[open] summary > svg { transform: rotate(180deg); }
+#jspsych-content .agent-card .agent-card-rows { justify-content: start; }
+#jspsych-content .agent-activity { border-top: 1px solid #c3ccd8; padding-top: 8px; }
+/* Pass/Reject an fester Stelle (03.12.2026): die rechte Spalte hat eine feste Höhe (fitDecisionColumn), das Agent-Panel füllt den Rest. */
+@media (min-width: 761px) {
+    #jspsych-content .right-column > .ki-panel { flex: 1 1 auto !important; min-height: 0; }
+}
+/* Konfigurations-/Standardseite (03.12.2026, Weg 1): keine feste Höhe, der Kasten wächst, nur die Seite scrollt; das Bild läuft mit. */
+@media (min-width: 901px) {
+    #jspsych-content .cfg-layout { height: auto !important; }
+    #jspsych-content .cfg-board { overflow: visible !important; }
+    #jspsych-content .cfg-board .cfg-foot { position: static !important; margin-top: 0 !important; }
+    #jspsych-content .cfg-layout > #preview-image-wrapper { position: sticky; top: 12px; }
+}
+/* Wenig Platz (fitAgentPanel setzt .tight): engere Abstände im Agent-Panel. */
+#jspsych-content .right-column > .ki-panel.tight { padding: 8px 14px !important; }
+#jspsych-content .right-column > .ki-panel.tight .agent-id { padding: 6px 8px 3px; margin-bottom: 6px; }
+#jspsych-content .right-column > .ki-panel.tight .agent-id h3 { padding-top: 3px !important; padding-bottom: 3px !important; }
+#jspsych-content .right-column > .ki-panel.tight .agent-activity { padding-top: 4px; }
+#jspsych-content .right-column > .ki-panel.tight #ai-search-status, #jspsych-content .right-column > .ki-panel.tight #ai-search-step { margin: 0 !important; }
+#jspsych-content .right-column > .ki-panel .ai-agent-verdict:empty { display: none !important; }
+
+/* 35. Protokoll an der Statuszeile (03.12.2026): „Area x of 4“ bzw. „Search complete“ ist selbst der Schalter für das
+   Suchprotokoll (▸/▾ wie bisher); die eigene Zeile „4 areas, 8 checks each“ entfällt. Endurteil unten im Panel. */
+#jspsych-content .ai-step-log { margin: 0 !important; padding: 0 !important; border-top: none !important; text-align: center; }
+#jspsych-content .ai-step-log:has(> summary:empty) { display: none; }
+#jspsych-content .ai-step-log > summary { display: block; text-align: center !important; font-size: 13px !important; white-space: nowrap; }
+#jspsych-content .ai-step-log > summary::before { content: "\25B8\00a0"; color: #94a3b8; font-style: normal; }
+#jspsych-content .ai-step-log[open] > summary::before { content: "\25BE\00a0"; }
+#jspsych-content .ai-step-log > ol { margin-top: 6px !important; }
+#jspsych-content .right-column > .ki-panel { display: flex; flex-direction: column; }
+#jspsych-content .right-column > .ki-panel .agent-activity { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+#jspsych-content .right-column > .ki-panel .agent-activity > .ai-agent-verdict { margin-top: auto !important; }
+#jspsych-content .cfg-search-log.ai-step-log > summary { font-size: 15px !important; }
+#jspsych-content .cfg-verdict-slot { flex: 0 0 100%; text-align: center; }
+#jspsych-content .cfg-verdict-slot:empty { display: none; }
+#jspsych-content #status-text:empty { display: none !important; }
+/* Nach der Suche (03.12.2026): „✓ Search complete“ ersetzt „Searching“, darunter bleibt die letzte Bereichszeile
+   („Area 4 of 4“) stehen, ruhig im selben Verlauf, und öffnet weiterhin das Protokoll. */
+#jspsych-content .ai-step-done { font-style: italic; color: var(--ai-grad-2);
+    background-image: linear-gradient(90deg, var(--ai-grad-1), var(--ai-grad-2), var(--ai-grad-3));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; opacity: .75; }
+/* Linksbündig (03.12.2026, Variante B): Statuszeile und Bereichszeile beginnen an derselben Kante (das ▸ steht auf Höhe von „Searching“). */
+#jspsych-content #ai-search-status, #jspsych-content #status-text,
+#jspsych-content .ai-step-log, #jspsych-content .ai-step-log > summary { text-align: left !important; }
+/* Konfigurationsseite: Status-, Bereichs- und Urteilszeile dichter zusammen (wie im Agent-Panel der Aufgabe). */
+#jspsych-content .cfg-head { row-gap: 4px; }
+#jspsych-content .cfg-search-log.ai-step-log > summary { line-height: 1.35 !important; }
+#jspsych-content .ai-thinking { text-align: left !important; }
+/* „show log“ / „hide log“ (03.12.2026): in der Bereichszeile, mittleres Grau, halbtransparent, nicht kursiv. */
+#jspsych-content .ai-step-log > summary::after { content: "show log"; margin-left: 10px; color: #8a94a6; opacity: .75; font-style: normal; font-size: 12px; }
+#jspsych-content .ai-step-log[open] > summary::after { content: "hide log"; }
+#jspsych-content .cfg-search-log.ai-step-log > summary::after { font-size: 13px; }
+/* Endurteil (03.12.2026): „Final verdict:“ kleiner in eigener Zeile, PASS/REJECT in bisheriger Größe; das Feld ändert
+   seine Größe nicht, wenn Karte oder Protokoll aufgeklappt sind (kein .tight-Verkleinern mehr). */
+#jspsych-content .ai-agent-verdict .verdict-label { display: block; font-size: max(12px, .6em); font-weight: 600; line-height: 1.2; }
+#jspsych-content .ai-agent-verdict .verdict-value { display: block; line-height: 1.15; }
+#jspsych-content .cfg-verdict-slot .ai-agent-verdict .verdict-label, #jspsych-content .cfg-verdict-slot .ai-agent-verdict .verdict-value { display: inline; }
+#jspsych-content .right-column > .ki-panel .agent-activity > .ai-step-log[open] { margin-bottom: 8px !important; }
+/* Konfigurations-/Standardseite (03.12.2026): Einstellungen in der Karte zentriert. */
+#jspsych-content .cfg-head .agent-card.compact .agent-card-rows { justify-content: center !important; }
+/* Endurteil ab 700 px Fensterhöhe in voller Größe (03.12.2026; mit Vollbild z. B. auch bei 1280 × 720). */
+@media (min-width: 761px) and (min-height: 700px) {
+    #jspsych-content .right-column > .ki-panel .ai-agent-verdict { font-size: 24px !important; padding: 12px !important; }
+}
+/* Einstellungskarte: Scrollbalken nur, falls sie in sehr niedrigen Fenstern intern scrollen muss. */
+#jspsych-content .agent-card-rows { scrollbar-width: thin; }
+/* Customization vor dem ersten Apply (03.12.2026): Hinweis statt leerer Karte. */
+#jspsych-content .agent-card-rows .agent-card-empty { grid-column: 1 / -1; justify-self: center; color: #64748b; font-style: italic; font-size: 13px; padding: 2px 0; }
+
+/* 36. Konfigurationsseite (03.12.2026): Instruktion über dem Bild (linke Spalte), rechts nur das Board; das Bild steht fest
+   unter der Instruktion und bewegt sich beim Aufklappen nicht. Auswahlfelder passen in die Zeile (vorher 14 px zu breit). */
+@media (min-width: 901px) {
+    #jspsych-content .cfg-layout { --cfg-img-w: min(100%, calc((100vh - 230px) * 1.25));
+        grid-template-columns: minmax(0, 1fr) 460px !important; grid-template-rows: auto 1fr !important;
+        grid-template-areas: 'instr board' 'img board' !important; align-items: start !important; row-gap: 12px !important; }
+    #jspsych-content .cfg-layout > .cfg-instructions { justify-self: end; width: var(--cfg-img-w); box-sizing: border-box; margin: 0 !important; align-self: end; }
+    #jspsych-content .cfg-layout > #preview-image-wrapper { width: var(--cfg-img-w) !important; justify-self: end; align-self: start !important; }
+}
+#jspsych-content .cfg-board .cfg-rows .cfg-row { grid-template-columns: 116px auto minmax(0, 1fr) !important; }
+#jspsych-content .cfg-board .cfg-rows .cfg-row > .sel-pair { grid-column: 2 / -1; min-width: 0; }
+#jspsych-content .cfg-board .cfg-rows .cfg-row > output:empty { display: none !important; }
+#jspsych-content .cfg-board .cfg-rows .cfg-row select.ord-select,
+#jspsych-content .cfg-board .ord-select-static { width: 102px !important; }
+#jspsych-content .cfg-board .cfg-rows .cfg-row select.ord-select { padding-left: 7px !important; padding-right: 22px !important; background-position: calc(100% - 10px) 50%, calc(100% - 5px) 50% !important; }
+@media (min-width: 901px) {
+    html:has(.cfg-layout) { scrollbar-gutter: stable; }
+    .jspsych-content-wrapper:has(.cfg-layout) { align-items: flex-start; }
+    .jspsych-content-wrapper:has(.cfg-layout) > #jspsych-content { margin-top: var(--cfg-top, 0px) !important; margin-bottom: 24px !important; }
+}
