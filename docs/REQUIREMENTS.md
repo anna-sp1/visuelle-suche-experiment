@@ -34,7 +34,9 @@ Ein Rundencounter zeigt die aktuelle Trialnummer, klein und grau rechts ueber de
 
 ## Nutzerentscheidungen 08.12.2026
 
-- Hauptaufgabe: Trials mit Targets außerhalb 7–14 bzw. schwachem Dunkel-Muster neu generiert: Trial 5 (13 statt 18 Targets), Trial 28 (8 statt 3 Targets, .80), Trial 27 (gleiche Zahlen, .80 statt .50; vorher 54 % der Targets auf dunklem Grund). Misses/FAs und KI-Urteile unverändert, weiterhin 10 falsche Urteile (Trials 6, 7, 12, 13, 15, 17, 22, 24, 26, 29). Trials 24–26, 29, 30 behalten .50 (vertretbar, Anteil auf dunkel 67–83 %). Details: scripts/README.md.
+- Hauptaufgabe: Trials mit Targets außerhalb 7–14 bzw. schwachem Dunkel-Muster neu generiert: Trial 5 (13 statt 18 Targets), Trial 28 (8 statt 3 Targets, .80), Trial 27 (gleiche Zahlen, .80 statt .50; vorher 54 % der Targets auf dunklem Grund). Misses/FAs und KI-Urteile unverändert, weiterhin 10 falsche Urteile (Trials 6, 7, 12, 13, 15, 17, 22, 24, 26, 29). Trials 24, 25, 29, 30 behalten .50 (vertretbar, Anteil auf dunkel 67–83 %). Details: scripts/README.md.
+- Trial 26 neu generiert (abends): 12 statt 15 Targets, 3 Misses/1 FA statt 6/1, Urteil bleibt falsch (Pass), .80. Grund: falsches Urteil näher an der Schwelle, weniger grobe KI-Fehler (4 statt 7). Damit 63 statt 66 KI-Fehler in der Hauptaufgabe; Ground-Truth-Balance 15 Pass / 15 Reject unverändert, mittlere Targetzahl 10,73.
+- Stimuli_log, PostPO: drei beschreibende Formelspalten I–K (Abstand zur Schwelle |C − 10,5|, KI-Fehler G + H, KI-Fehler pro Symbol J / B) für die Diskussion der Schwierigkeitsstruktur; vom Build geprüft, nicht verwendet.
 
 ## Nutzerentscheidungen 04.12.2026
 

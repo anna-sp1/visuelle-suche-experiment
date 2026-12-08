@@ -23,6 +23,11 @@ HEADERS = {
     "PrePO": ["Trial", "Total n of Symbols", "N of Targets", "N of Symbols identified by agent", "Agent's verdict", "N of Misses", "N of FAs"],
     "PostPO": ["Trial", "Total n of Symbols", "N of Targets", "N of Symbols marked by agent (Hits + FAs)", "N of Targets marked by agent (Hits)", "Agent's verdict (based on D)", "N of Misses", "N of FAs"],
 }
+# Descriptive formula columns that follow the selection columns (08.12.2026). They are checked
+# against the source counts but never used to build trials.
+DERIVED_HEADERS = {
+    "PostPO": ["Distance to threshold |C \u2212 10.5|", "Agent errors (G + H = Misses + FAs)", "Agent errors per symbol (J / B)"],
+}
 
 
 class SourceError(ValueError):
@@ -88,7 +93,7 @@ def integer(value, location):
 def selected_rows(workbook, sheet, count):
     rows = workbook[sheet]
     header = rows[1]
-    expected = {f"{chr(65 + i)}1": value for i, value in enumerate(HEADERS[sheet])}
+    expected = {f"{chr(65 + i)}1": value for i, value in enumerate(HEADERS[sheet] + DERIVED_HEADERS.get(sheet, []))}
     require(header == expected, f"Changed headers/selection columns in {sheet}; explicit source mapping must be reviewed.")
     trials = [(number, cells) for number, cells in sorted(rows.items())
               if type(cells.get(f"A{number}")) is int]
@@ -98,6 +103,12 @@ def selected_rows(workbook, sheet, count):
         require(cells[f"A{number}"] == index, f"Nonsequential {sheet} trial IDs")
         for column in range(len(HEADERS[sheet])):
             require(f"{chr(65 + column)}{number}" in cells, f"Missing {sheet}!{chr(65 + column)}{number}")
+        if DERIVED_HEADERS.get(sheet):
+            total, targets, misses, fas = (cells[f"{c}{number}"] for c in "BCGH")
+            derived = (abs(targets - 10.5), misses + fas, (misses + fas) / total)
+            found = tuple(cells.get(f"{c}{number}") for c in "IJK")
+            require(all(isinstance(v, (int, float)) and abs(v - d) < 1e-9 for v, d in zip(found, derived)),
+                    f"Derived columns I-K inconsistent in {sheet} row {number}: {found} vs {derived}")
     return used
 
 
@@ -202,11 +213,12 @@ def build(root=ROOT, mapping=None):
     # Preserve generator settings, notes and timing cells verbatim for source auditing.
     outputs["data/generated/source_cells.json"] = encoded(workbook)
     outputs["data/generated/build_manifest.json"] = encoded(manifest)
-    mapping_lines.extend(["", "## Replaced Main Trials 5, 27, 28 (08.12.2026)", "",
+    mapping_lines.extend(["", "## Replaced Main Trials 5, 26, 27, 28 (08.12.2026)", "",
         "Main Trial 5 -> Post_PO_Images/visual_search_data_PostPO_5_v2.zip (generator archive (60)): 70 symbols, 13 targets (7 L, 6 O) instead of 18; 2 misses, 0 false alarms, Agent Verdict: Reject.",
+        "Main Trial 26 -> Post_PO_Images/visual_search_data_PostPO_26_v2.zip (generator archive (63)): 100 symbols, 12 targets (6 L, 6 O) instead of 15, Add. Target on Dark Prob. .80; 3 misses, 1 false alarm (before 6/1), Agent Verdict: Pass (wrong, closer to the threshold).",
         "Main Trial 27 -> Post_PO_Images/visual_search_data_PostPO_27_v2.zip (generator archive (62)): same counts (100 symbols, 13 targets), Add. Target on Dark Prob. .80 instead of .50.",
         "Main Trial 28 -> Post_PO_Images/visual_search_data_PostPO_28_v2.zip (generator archive (61)): 100 symbols, 8 targets (4 L, 4 O) instead of 3, Add. Target on Dark Prob. .80; 2 misses, 1 false alarm, Agent Verdict: Pass.",
-        "Earlier archives (visual_search_data_PostPO_5.zip, _27.zip, _28.zip and the original (54)) are retained. The condition build validates the full assignment separately."])
+        "Earlier archives (visual_search_data_PostPO_5.zip, _26.zip, _27.zip, _28.zip and the original (54)) are retained. The condition build validates the full assignment separately."])
     outputs["docs/SOURCE_MAPPING.md"] = ("\n".join(mapping_lines) + "\n").encode("utf-8")
     return outputs
 

@@ -556,15 +556,15 @@
     "image_path": "data/generated/assets/main_task_026/stimulus.jpg",
     "symbol_table_path": "data/generated/assets/main_task_026/symbols.csv",
     "specified_total_symbols": 100,
-    "specified_targets": 15,
-    "specified_misses": 6,
+    "specified_targets": 12,
+    "specified_misses": 3,
     "specified_false_alarms": 1,
     "agent_verdict": "Pass",
     "source": {
       "workbook": "Stimuli_log.xlsx",
       "sheet": "PostPO",
       "row": 27,
-      "asset": "Post_PO_Images/visual_search_data_PostPO_26.zip",
+      "asset": "Post_PO_Images/visual_search_data_PostPO_26_v2.zip",
       "generator_settings_row": 43
     },
     "asset_status": "supplied_source",

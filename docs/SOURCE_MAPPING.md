@@ -50,15 +50,16 @@ ZIP assignment is explicitly recorded in scripts/source_asset_mapping.json; repe
 | PostPO / 24 | 23 | Post_PO_Images/visual_search_data_PostPO_23.zip | data/generated/assets/main_task_023/stimulus.jpg | data/generated/assets/main_task_023/symbols.csv | 0 | 2 | Pass |
 | PostPO / 25 | 24 | Post_PO_Images/visual_search_data_PostPO_24.zip | data/generated/assets/main_task_024/stimulus.jpg | data/generated/assets/main_task_024/symbols.csv | 2 | 0 | Pass |
 | PostPO / 26 | 25 | Post_PO_Images/visual_search_data_PostPO_25.zip | data/generated/assets/main_task_025/stimulus.jpg | data/generated/assets/main_task_025/symbols.csv | 1 | 0 | Pass |
-| PostPO / 27 | 26 | Post_PO_Images/visual_search_data_PostPO_26.zip | data/generated/assets/main_task_026/stimulus.jpg | data/generated/assets/main_task_026/symbols.csv | 6 | 1 | Pass |
+| PostPO / 27 | 26 | Post_PO_Images/visual_search_data_PostPO_26_v2.zip | data/generated/assets/main_task_026/stimulus.jpg | data/generated/assets/main_task_026/symbols.csv | 3 | 1 | Pass |
 | PostPO / 28 | 27 | Post_PO_Images/visual_search_data_PostPO_27_v2.zip | data/generated/assets/main_task_027/stimulus.jpg | data/generated/assets/main_task_027/symbols.csv | 0 | 0 | Reject |
 | PostPO / 29 | 28 | Post_PO_Images/visual_search_data_PostPO_28_v2.zip | data/generated/assets/main_task_028/stimulus.jpg | data/generated/assets/main_task_028/symbols.csv | 2 | 1 | Pass |
 | PostPO / 30 | 29 | Post_PO_Images/visual_search_data_PostPO_29.zip | data/generated/assets/main_task_029/stimulus.jpg | data/generated/assets/main_task_029/symbols.csv | 0 | 1 | Reject |
 | PostPO / 31 | 30 | Post_PO_Images/visual_search_data_PostPO_30.zip | data/generated/assets/main_task_030/stimulus.jpg | data/generated/assets/main_task_030/symbols.csv | 1 | 2 | Pass |
 
-## Replaced Main Trials 5, 27, 28 (08.12.2026)
+## Replaced Main Trials 5, 26, 27, 28 (08.12.2026)
 
 Main Trial 5 -> Post_PO_Images/visual_search_data_PostPO_5_v2.zip (generator archive (60)): 70 symbols, 13 targets (7 L, 6 O) instead of 18; 2 misses, 0 false alarms, Agent Verdict: Reject.
+Main Trial 26 -> Post_PO_Images/visual_search_data_PostPO_26_v2.zip (generator archive (63)): 100 symbols, 12 targets (6 L, 6 O) instead of 15, Add. Target on Dark Prob. .80; 3 misses, 1 false alarm (before 6/1), Agent Verdict: Pass (wrong, closer to the threshold).
 Main Trial 27 -> Post_PO_Images/visual_search_data_PostPO_27_v2.zip (generator archive (62)): same counts (100 symbols, 13 targets), Add. Target on Dark Prob. .80 instead of .50.
 Main Trial 28 -> Post_PO_Images/visual_search_data_PostPO_28_v2.zip (generator archive (61)): 100 symbols, 8 targets (4 L, 4 O) instead of 3, Add. Target on Dark Prob. .80; 2 misses, 1 false alarm, Agent Verdict: Pass.
-Earlier archives (visual_search_data_PostPO_5.zip, _27.zip, _28.zip and the original (54)) are retained. The condition build validates the full assignment separately.
+Earlier archives (visual_search_data_PostPO_5.zip, _26.zip, _27.zip, _28.zip and the original (54)) are retained. The condition build validates the full assignment separately.

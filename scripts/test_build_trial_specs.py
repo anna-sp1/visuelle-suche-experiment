@@ -26,8 +26,8 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(main[23]["source"]["asset"], "Post_PO_Images/visual_search_data_PostPO_24.zip")
         # 18.11.2026: main trials 1-4 use the unused calibration archives Pre 11, 13, 15, 16 (easier start).
         easy = {1: (11, 20), 2: (13, 22), 3: (15, 24), 4: (16, 25)}
-        # 08.12.2026: main trials 5, 27, 28 use newly generated archives (60), (62), (61).
-        regenerated = {5: (60, 70, 13), 27: (62, 100, 13), 28: (61, 100, 8)}
+        # 08.12.2026: main trials 5, 26, 27, 28 use newly generated archives (60), (63), (62), (61).
+        regenerated = {5: (60, 70, 13), 26: (63, 100, 12), 27: (62, 100, 13), 28: (61, 100, 8)}
         for index, spec in enumerate(main, 1):
             if index in regenerated:
                 counter, total, targets = regenerated[index]

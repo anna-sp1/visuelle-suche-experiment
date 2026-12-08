@@ -1,7 +1,7 @@
 {
   "workbook": "Stimuli_log.xlsx",
-  "workbook_sha256": "ed394d68611a511ee309d58b77fd4a46a570a7ee1ddd0224c1efb33c9f7dc475",
-  "mapping_sha256": "90286cfe6105f0ec43d6495b45b346fc68ad858c41be1a8e3d7473c1b4d81f48",
+  "workbook_sha256": "2ecb64712dec386fc6cffc6d49a2944f218e3b1f6edc1aeb3f947c75c6b85c59",
+  "mapping_sha256": "5edbaaf168654afc4354e7eb103ddffe82d11d195aaad2ea0b642f1f9dccfa83",
   "assets": [
     {
       "source": "Training_Images/visual_search_data_training_1.zip",
@@ -244,10 +244,10 @@
       "table_sha256": "951914e64a9c8ca58888dcc5ae69b08d7c21bca37c94fa8fc86ef09cffe37961"
     },
     {
-      "source": "Post_PO_Images/visual_search_data_PostPO_26.zip",
-      "source_sha256": "4ccb95be2102f15cff9659906c1d8a4a9ddd569cc2f2753b0204563211d444fc",
-      "image_sha256": "f0adbfd987c4ed0297f39fe6a9b76403f563c875ddae9a888848ee5251898a5c",
-      "table_sha256": "f4d77bd3590928b90c4e34ed63d6aa45bd297630926b820e71e0ed64765882fb"
+      "source": "Post_PO_Images/visual_search_data_PostPO_26_v2.zip",
+      "source_sha256": "21d37c39e9707bd83692d6106215677588ca4ca8b748a8b83ad5635535f974f6",
+      "image_sha256": "9a69430f6b8267df7aeeccba90a8c4fb9331ea21de2523a32393140108e29994",
+      "table_sha256": "de96a4a2afd0e5114704432e8f67de48ba2fe3ba79c6034ea68eaa3ff3bc028c"
     },
     {
       "source": "Post_PO_Images/visual_search_data_PostPO_27_v2.zip",
