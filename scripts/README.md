@@ -1,6 +1,8 @@
 # Trial-Spezifikationen bauen
 
-## Aktueller Stand: leichtere Main-Trials 1–4, korrigierter Main-Trial 28, neues Trainingsbild 5
+## Aktueller Stand: leichtere Main-Trials 1–4, neu generierte Main-Trials 5, 27, 28, neues Trainingsbild 5
+
+Main-Trials 5, 27, 28 (08.12.2026): neu generierte Archive der Nutzerin, `Post_PO_Images/visual_search_data(60)`, `(62)`, `(61).zip`, als bytegleiche Kopien `visual_search_data_PostPO_5_v2.zip`, `_27_v2.zip`, `_28_v2.zip`. Anlass: Targetzahlen außerhalb 7–14 (Trial 5: 18, Trial 28: 3) und „Add. Target on Dark Prob.“ .50 statt .80 (Trial 27: nur 54 % der Targets auf dunklem Grund; 26 bewusst belassen). Trial 5: 70 Symbole, 13 Targets (7 L, 6 O), 2 Misses/0 FAs, Reject. Trial 27: unverändert 100/13, 0/0, Reject, nun .80. Trial 28: 100 Symbole, 8 Targets (4 L, 4 O), 2 Misses/1 FA, Pass, .80. Stimuli_log.xlsx direkt im OOXML geändert (PostPO C/D/E Zeilen 6 und 29, Generator Settings I/Q und gecachte L-Werte Zeilen 22 und 45, F44/F45 = .80, gecachte Mittelwerte/SD in PostPO Zeilen 63/64). Die alten Archive bleiben erhalten. Der Predictability-Build ordnet wegen der kumulativen Balancierung auch in Main 29 (High/Low) und 30 (Low) andere, gleichwertige Fehlersymbole zu; Anzahlen, Urteile und Farbregeln bleiben gleich.
 
 Main-Trials 1–4 (18.11.2026): bytegleiche Kopien der bisher ungenutzten Kalibrierungsarchive Pre 11, 13, 15, 16 (`PrePO_Images/visual_search_data(20)`, `(22)`, `(24)`, `(25).zip`) als `Post_PO_Images/visual_search_data_PostPO_<n>_easy_Pre<k>.zip`. Stimuli_log.xlsx: PostPO und Generator Settings Zeilen 1–4 entsprechend (Symbole/Ziele aus den Pre-Zeilen, Misses/FAs der ersetzten Trials). Die Datei wurde direkt im OOXML geändert, damit Formatierung und gecachte Formelwerte erhalten bleiben. Die alten Archive `visual_search_data_PostPO_1`–`_4.zip` bleiben erhalten. Neu gebaute `main_task_001`–`004/symbols.csv` mit LF gespeichert (wie die übrigen im Repository).
 

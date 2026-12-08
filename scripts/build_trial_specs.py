@@ -202,10 +202,11 @@ def build(root=ROOT, mapping=None):
     # Preserve generator settings, notes and timing cells verbatim for source auditing.
     outputs["data/generated/source_cells.json"] = encoded(workbook)
     outputs["data/generated/build_manifest.json"] = encoded(manifest)
-    mapping_lines.extend(["", "## Corrected Main Trial 28", "",
-        "Main Trial 28 -> Post_PO_Images/visual_search_data_PostPO_28.zip, supplied by the user; original visual_search_data(54).zip is retained.",
-        "Excel: 100 symbols, 3 targets, 2 misses, 1 false alarm, Agent Verdict: Pass.",
-        "The corrected CSV has two orange targets and one blue target. The condition build validates the full assignment separately."])
+    mapping_lines.extend(["", "## Replaced Main Trials 5, 27, 28 (08.12.2026)", "",
+        "Main Trial 5 -> Post_PO_Images/visual_search_data_PostPO_5_v2.zip (generator archive (60)): 70 symbols, 13 targets (7 L, 6 O) instead of 18; 2 misses, 0 false alarms, Agent Verdict: Reject.",
+        "Main Trial 27 -> Post_PO_Images/visual_search_data_PostPO_27_v2.zip (generator archive (62)): same counts (100 symbols, 13 targets), Add. Target on Dark Prob. .80 instead of .50.",
+        "Main Trial 28 -> Post_PO_Images/visual_search_data_PostPO_28_v2.zip (generator archive (61)): 100 symbols, 8 targets (4 L, 4 O) instead of 3, Add. Target on Dark Prob. .80; 2 misses, 1 false alarm, Agent Verdict: Pass.",
+        "Earlier archives (visual_search_data_PostPO_5.zip, _27.zip, _28.zip and the original (54)) are retained. The condition build validates the full assignment separately."])
     outputs["docs/SOURCE_MAPPING.md"] = ("\n".join(mapping_lines) + "\n").encode("utf-8")
     return outputs
 

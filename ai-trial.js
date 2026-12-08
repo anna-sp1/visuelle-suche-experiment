@@ -77,8 +77,8 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
                     <!-- Criteria sit with the participant's own buttons, not in the agent's panel. -->
                     <div class="decision-panel">
                         <p class="decision-criteria">
-                            <b><i style="color:#2e7d5b;">Pass</i></b>: 10 or less defects<br>
-                            <b><i style="color:#c0392b;">Reject</i></b>: more than 10 defects
+                            ${PASS_WORD}: 10 or less defects<br>
+                            ${REJECT_WORD}: more than 10 defects
                             <span class="criteria-note">Defects are <b>L</b>s and <b>O</b>s.</span>
                         </p>
                         <div class="button-container">
@@ -213,7 +213,7 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
                     pacer.enter(step.direction);
                     const areas = searchOrder.direction.order;
                     // 30.11.2026: no fast substep line here (confusing); the steps are only in the search log.
-                    document.getElementById('ai-search-step').innerHTML = `<span class="ai-shimmer">Area ${areas.indexOf(step.direction) + 1} of ${areas.length}</span>`;
+                    setShimmerText(document.getElementById('ai-search-step'), 'ai-shimmer', `Area ${areas.indexOf(step.direction) + 1} of ${areas.length}`);
                     showSearchArea('ai-image-wrapper', step.direction);
                     let drawn = 0;
                     plan.ai_marked_symbol_ids.forEach(id => { if (!shown.has(id) && matchesStep(byId.get(id), step)) { draw(id); drawn++; } });
@@ -244,7 +244,7 @@ function createAiTrial({ jsPsych, plan, symbols, condition, getAgentId, getSearc
                     const recommendation = document.getElementById('ai-agent-verdict');
                     recommendation.innerHTML = verdictHtml(plan.agent_verdict);
                     recommendation.classList.add(plan.agent_verdict === 'Pass' ? 'ai-verdict-pass' : 'ai-verdict-reject');
-                    status.innerHTML = '<span class="ai-done">Search complete</span>';
+                    status.innerHTML = SEARCH_DONE_HTML;
                     animationDuration = performance.now() - startTime;
                     ready = true;
                     pass.disabled = reject.disabled = false;

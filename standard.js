@@ -26,7 +26,8 @@ function createStandardPreparation(jsPsych, agentId) {
                 </div>
 
                 <div id="instructions-text" class="cfg-instructions">
-                    <strong>${agentId}</strong> was set up with a specific search order.<span style="display:block; height:6px;"></span>
+                    <h2 class="page-title">The Agent\u2019s Search Order</h2>
+                    <strong>${agentId}</strong> was set up with a specific search order that was defined during its development.<span style="display:block; height:6px;"></span>
                     Click <strong>Preview</strong> to run a demo (as often as you like). After a demo, click <strong>Proceed</strong> once you are ready to practice the task with the agent.
                 </div>
 

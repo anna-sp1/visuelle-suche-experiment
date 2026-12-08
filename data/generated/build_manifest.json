@@ -1,7 +1,7 @@
 {
   "workbook": "Stimuli_log.xlsx",
-  "workbook_sha256": "3bf84a5384ddc55ae3e78edf86e3d6520fbb35d48cbdaf880ae9f9275e6f5657",
-  "mapping_sha256": "103cc2e31502bf47ae79746d5802750c6e5564cb8d25f9499b4dc7fc1ec5a0ea",
+  "workbook_sha256": "ed394d68611a511ee309d58b77fd4a46a570a7ee1ddd0224c1efb33c9f7dc475",
+  "mapping_sha256": "90286cfe6105f0ec43d6495b45b346fc68ad858c41be1a8e3d7473c1b4d81f48",
   "assets": [
     {
       "source": "Training_Images/visual_search_data_training_1.zip",
@@ -118,10 +118,10 @@
       "table_sha256": "af864da193db085c9b56e79402efda8b52fa6409bbfaaa4a65d296c52195d47e"
     },
     {
-      "source": "Post_PO_Images/visual_search_data_PostPO_5.zip",
-      "source_sha256": "a8cb8c3b5e8459b70bf8134604990aaf6145363c7e918058f121364106bedc4b",
-      "image_sha256": "16ed55532ccc6dd417a0fa957edd346e6db213f9f279b7a720167d87e5747434",
-      "table_sha256": "d69f20ce7e8bd4d0dc8370ae88472ca710d0377b7dfbc25fbbef9e77459eed92"
+      "source": "Post_PO_Images/visual_search_data_PostPO_5_v2.zip",
+      "source_sha256": "a24f299984c8e424885a6439ebdc6ce6918aca3b2a2177ff16025b127c6ae3c6",
+      "image_sha256": "1eaae35ffe3b5b9f0ad59cdd8b6dbe2a157e9cb0878a02cc87bf544b93bb31ee",
+      "table_sha256": "93ee64f973f864780e2a279c104c153b8e673629f839c576050db3b00fac905f"
     },
     {
       "source": "Post_PO_Images/visual_search_data_PostPO_6.zip",
@@ -250,16 +250,16 @@
       "table_sha256": "f4d77bd3590928b90c4e34ed63d6aa45bd297630926b820e71e0ed64765882fb"
     },
     {
-      "source": "Post_PO_Images/visual_search_data_PostPO_27.zip",
-      "source_sha256": "de37f9809f23486081e54598f0f13b6cd69d1378bcab43edf2fbf9d9e2455a13",
-      "image_sha256": "0d2117a5db48cd49ba0c638749d4a65e1ba208e377ccd40f50e1df53a5e6d69f",
-      "table_sha256": "92c49ac5f94633f6a5325932a6e457cdff90fcca30fa6d8060fe2a92385b8b16"
+      "source": "Post_PO_Images/visual_search_data_PostPO_27_v2.zip",
+      "source_sha256": "d93d866176ae436b05d7ab6124f0921419055b3f398ed220a2fa6e1a41e5b3be",
+      "image_sha256": "fdc94b917df9bb6fd7318f4f3dc5ffbc47274d284380759f0d8971550af5f034",
+      "table_sha256": "a64e29fa5af5961c7eba5e2a89b1b4257a8325ac2d637b9e8cb147efa1a5535a"
     },
     {
-      "source": "Post_PO_Images/visual_search_data_PostPO_28.zip",
-      "source_sha256": "e546ab34a41cbde6b8595217671084935a12cd193e2d8c851df6abbf8733201a",
-      "image_sha256": "7e307d1e24c2d4e132c8bb85a036f54e20821777a57067cea009751d6a05278b",
-      "table_sha256": "53a4fcd3c5eb1de6900f0283ede4d4aa24609277164592636f794f3fbc864606"
+      "source": "Post_PO_Images/visual_search_data_PostPO_28_v2.zip",
+      "source_sha256": "123c0524178f40616e535d2ff268876fd2ab7823efeafad5cc7875347c7e3ce8",
+      "image_sha256": "b850e57a8de984322f7057593b77d83c92d97ef1d878df0f22d3c96c114d9857",
+      "table_sha256": "caee20ff527f733cbc9e1474023914d842d9903bbd4e5451859540e6a4369963"
     },
     {
       "source": "Post_PO_Images/visual_search_data_PostPO_29.zip",

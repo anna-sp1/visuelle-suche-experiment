@@ -78,7 +78,7 @@ const jsPsych = initJsPsych({
     show_progress_bar: true,
     auto_update_progress_bar: false,
     message_progress_bar: '',
-    on_trial_start: showProgress,
+    on_trial_start: trial => { installTextPageLayout(); return showProgress(trial); },
     on_trial_finish: updateProgress,
     on_finish: function() {
         setLeaveWarning(false);
@@ -179,11 +179,12 @@ const standard_intro_new_1 = {
         
         return `
         <div style="background:#0f172a; padding:40px; color:white; font-family:sans-serif; text-align:center; border-radius: 8px; max-width: 700px; margin: 40px auto; border: 1px solid #334155;">
+        <h2 class="page-title">Your Role</h2>
             <p style="font-size: 22px; line-height: 1.6; margin-bottom: 20px;">
-                The AI <i>DA02</i> will assist by marking defects and providing a Reject or Pass recommendation for each component.
+                The AI <strong><i>${condition.fixedAgentName}</i></strong> will assist by marking defects and providing a ${REJECT_WORD} or ${PASS_WORD} recommendation for each component.
             </p>
             <p style="font-size: 22px; line-height: 1.6; margin-bottom: 30px;">
-                Your task remains to classify each part as ready to proceed (Pass) or defective (Reject).
+                Your task remains to classify each part as ready to proceed (${PASS_WORD}) or defective (${REJECT_WORD}).
             </p>
             <button id="next-btn-std-1" class="action-btn btn-start" style="padding: 12px 30px;">Next</button>
         </div>
@@ -200,6 +201,7 @@ const standard_intro_new_2 = {
     type: jsPsychHtmlButtonResponse,
     stimulus: `
     <div style="background:#0f172a; padding:40px; color:white; font-family:sans-serif; text-align:center; border-radius: 8px; max-width: 700px; margin: 40px auto; border: 1px solid #334155;">
+        <h2 class="page-title">Get to Know the Agent</h2>
         <p style="font-size: 22px; line-height: 1.6; margin-bottom: 30px;">
             Before working together with the AI agent, please take some time to explore its functions. Note that you will later be asked to evaluate it in your role as a defect inspector.
         </p>
@@ -223,11 +225,12 @@ const customization_intro_new_1 = {
     type: jsPsychHtmlButtonResponse,
     stimulus: `
     <div style="background:#0f172a; padding: 60px 40px; color:white; font-family:sans-serif; text-align:center; border-radius: 8px; max-width: 700px; margin: 40px auto;">
+        <h2 class="page-title">Your Role</h2>
         <p style="font-size: 24px; line-height: 1.4; margin-bottom: 30px;">
-            The AI will assist by marking defects and providing a Reject or Pass recommendation for each component.
+            The AI will assist by marking defects and providing a ${REJECT_WORD} or ${PASS_WORD} recommendation for each component.
         </p>
         <p style="font-size: 24px; line-height: 1.4; margin-bottom: 40px;">
-            Your task remains to classify each part as ready to proceed (Pass) or defective (Reject).
+            Your task remains to classify each part as ready to proceed (${PASS_WORD}) or defective (${REJECT_WORD}).
         </p>
         <button id="next-btn-cust-1" class="action-btn btn-start" style="padding: 12px 30px;">Next</button>
     </div>
@@ -242,6 +245,7 @@ const customization_intro_new_2 = {
     type: jsPsychHtmlButtonResponse,
     stimulus: `
     <div style="background:#0f172a; padding: 60px 40px; color:white; font-family:sans-serif; text-align:center; border-radius: 8px; max-width: 700px; margin: 40px auto;">
+        <h2 class="page-title">Customize the Agent</h2>
         <p style="font-size: 24px; line-height: 1.4; margin-bottom: 40px;">
             Please help to create the AI agent according to your style of performing the task. Before working together with the agent, please take some time to customize it using the customization interface on the next page to suit your role as a defect inspector.
         </p>
@@ -322,6 +326,7 @@ const customization_settings_trial = {
                 </div>
 
                 <div id="instructions-text" class="cfg-instructions">
+                    <h2 class="page-title">Customize the Search Order</h2>
                     Think about how you searched the images during the training. You can set <strong>${aiName}</strong>'s search order to match your own approach by choosing what it should search first in each category. For <em>${CUSTOMIZATION_LABELS.direction}</em>, click the four image areas in the order in which you search them.<span style="display:block; height:6px;"></span>
                     Once all four categories are set, click <strong>Apply</strong> to run a demo with your settings (as often as you like). After a demo, click <strong>Proceed</strong> once you are ready to practice the task with your agent.
                 </div>
@@ -379,7 +384,7 @@ const customization_saved_trial = {
     type: jsPsychHtmlButtonResponse,
     stimulus: function() {
         return `<div style="max-width: 600px; margin: 40px auto;">
-            <p id="save-status"><span class="ai-thinking">Saving settings for ${aiName}</span></p>
+            <p id="save-status"><span class="ai-thinking">Saving settings for <strong>${aiName}</strong></span></p>
             <button id="saved-next-btn" class="action-btn btn-start" style="padding: 12px 30px; visibility: hidden;">Next</button>
         </div>`;
     },
@@ -401,7 +406,7 @@ const customization_saved_trial = {
 function errorExplanation() {
     const base = 'Its errors result from technical limitations of its image analysis that cannot be fully eliminated';
     return condition.predictabilityCondition === 'high'
-        ? `${base} and mainly lead to errors on <span style="color:#C25E00;">orange</span> symbols (missed defects or falsely marked symbols).`
+        ? `${base} and mainly lead to errors on <span style="color:#C25E00;">orange</span> symbols.`
         : `${base}.`;
 }
 
@@ -410,20 +415,23 @@ const ai_mistakes_trial = {
     stimulus: function() {
         return `
         <div style="background:#0f172a; padding:40px; color:white; font-family:sans-serif; text-align:center; border-radius: 8px; max-width: 760px; margin: 40px auto; border: 1px solid #334155;">
+        <h2 class="page-title">Agent Errors</h2>
             <p style="font-size: 20px; line-height: 1.6; margin-bottom: 16px;">
-            Like all systems of this type, <strong>${aiName}</strong> can make mistakes. ${errorExplanation()}<br>Under the operating conditions used here, it classifies approximately 90% of individual symbols correctly. Its Pass/Reject recommendation is based on the number of defects it has marked.
+            Like all systems of this type, <strong>${aiName}</strong> can make mistakes. ${errorExplanation()} Its ${PASS_WORD}/${REJECT_WORD} recommendation is based on the number of defects it has marked.
             </p>
             <!-- Error types (feedback 11.11.2026): how marking errors arise and what they do to the verdict; the colour hint for DET is only in errorExplanation() above. -->
             <div class="error-types">
                 <p>Two kinds of marking errors can occur:</p>
                 <ul>
-                    <li><strong>Missed defect:</strong> an L or O is not marked. Too few marks can lead to a wrong <i style="color: #5cb85c;">Pass</i>.</li>
-                    <li><strong>False marking:</strong> another letter (T or Q) is marked. Too many marks can lead to a wrong <i style="color: #d9534f;">Reject</i>.</li>
+                    <li><strong>Missed defect:</strong> an L or O is not marked. Too few marks can lead to a wrong ${PASS_WORD}.</li>
+                    <li><strong>False marking:</strong> another letter (T or Q) is marked. Too many marks can lead to a wrong ${REJECT_WORD}.</li>
                 </ul>
-                <p>Both kinds of errors can occur in the same component. Both a wrong Pass and a wrong Reject should be avoided equally.</p>
+                <p>Both kinds of errors can occur in the same component.<br>Both a wrong ${PASS_WORD} and a wrong ${REJECT_WORD} should be avoided equally.</p>
             </div>
+            <!-- 04.12.2026: accuracy sentence moved below the error types, before the task reminder. -->
+            <p style="font-size: 20px; line-height: 1.6; margin-bottom: 16px;">Under the operating conditions used here, <strong>${aiName}</strong> classifies approximately 90% of individual symbols correctly.</p>
             <p style="font-size: 20px; line-height: 1.6; margin-bottom: 30px;">
-            <strong>Your task is still to make the final assessment for each component based on its number of defects by clicking <i style="color: #5cb85c;">Pass</i> or <i style="color: #d9534f;">Reject</i>.</strong>
+            <strong>Your task is still to make the final assessment for each component based on its number of defects by clicking ${PASS_WORD} or ${REJECT_WORD}.</strong>
             </p>
             <button id="next-btn-1" class="action-btn btn-start" style="padding: 12px 30px;">Next</button>
         </div>
@@ -440,6 +448,7 @@ const ai_practice_reminder_trial = {
     stimulus: function() {
         return `
         <div style="background:#0f172a; padding:40px; color:white; font-family:sans-serif; text-align:center; border-radius: 8px; max-width: 600px; margin: 40px auto; border: 1px solid #334155;">
+        <h2 class="page-title">Practice with the Agent</h2>
             <p style="font-size: 20px; line-height: 1.6; margin-bottom: 10px;">
                 Now you can practice the detection task with <strong>${aiName}</strong>.
             </p>
@@ -455,8 +464,8 @@ const ai_practice_reminder_trial = {
             
             <p style="font-size: 20px; margin-bottom: 10px;">Remember:</p>
             <ul style="display: inline-block; text-align: left; font-size: 20px; line-height: 1.6; margin: 0 auto 30px auto; padding-left: 20px;">
-                <li><i style="color: #5cb85c; font-weight: bold;">Pass</i>: 10 or less defects</li>
-                <li><i style="color: #d9534f; font-weight: bold;">Reject</i>: more than 10 defects</li>
+                <li>${PASS_WORD}: 10 or less defects</li>
+                <li>${REJECT_WORD}: more than 10 defects</li>
                 <li>Defects: <strong>Ls</strong> and <strong>Os</strong></li>
             </ul>
             <br>
@@ -493,7 +502,7 @@ timeline.push(aiPracticeTimeline);
 // ==========================================
 
 const likert_scale = ["1<br>Strongly disagree", "2<br>Disagree", "3<br>Somewhat disagree", "4<br>Neither agree nor disagree", "5<br>Somewhat agree", "6<br>Agree", "7<br>Strongly agree"];
-const preamble_text = `<div style="max-width: 800px; margin: 0 auto; text-align: left; margin-bottom: 20px;"><p>We are interested in your perceptions of the agent.<br>Please take your time to answer the following questions based on your experiences so far.<br>There are no right or wrong answers.</p></div>`;
+const preamble_text = `<div style="max-width: 800px; margin: 0 auto; text-align: left; margin-bottom: 20px;"><h2 class="page-title">Questionnaire</h2><p>We are interested in your perceptions of the agent.<br>Please take your time to answer the following questions based on your experiences so far.<br>There are no right or wrong answers.</p></div>`;
 const short_preamble = `<div style="max-width: 800px; margin: 0 auto; text-align: left; margin-bottom: 20px;"><p>Please indicate the degree to which you personally agree or disagree with the following statements.</p></div>`;
 
 // Survey Likert 1.1.3 returns zero-based indices. Export only named 1–7 values.
@@ -542,11 +551,11 @@ timeline.push({
         ], 'pre', ['pre_satisfaction_1', 'pre_satisfaction_2', 'attention_check_1', 'pre_satisfaction_3']),
         createPerceptionSurvey('trust', ['I trust the agent.', 'I can rely on the agent.']),
         { type: jsPsychHtmlButtonResponse,
-          stimulus: () => `<p>Now, after the practice phase, you will work with ${escapeAiHtml(condition.customizationEnabled ? aiName : condition.fixedAgentName)} on the main inspection task.</p>
+          stimulus: () => `<h2 class="page-title">Main Inspection Task</h2><p>The practice phase is over. From now on, you will inspect the components of the actual inspection run together with <strong>${escapeAiHtml(condition.customizationEnabled ? aiName : condition.fixedAgentName)}</strong>. For each component, <strong>${escapeAiHtml(condition.customizationEnabled ? aiName : condition.fixedAgentName)}</strong> gives its verdict, and you make the final decision.</p>
             <p>Remember:</p>
             <ul style="display: inline-block; margin: 0 auto 10px auto; padding-left: 20px;">
-                <li><i style="color: #5cb85c; font-weight: bold;">Pass</i>: 10 or less defects</li>
-                <li><i style="color: #d9534f; font-weight: bold;">Reject</i>: more than 10 defects</li>
+                <li>${PASS_WORD}: 10 or less defects</li>
+                <li>${REJECT_WORD}: more than 10 defects</li>
                 <li>Defects: <strong>Ls</strong> and <strong>Os</strong></li>
             </ul>`,
           choices: ['Start'], data: { phase: 'main_task_transition' } }
@@ -560,7 +569,7 @@ const responsibility_vignette = `<div class="scenario-page"><h2 class="scenario-
 // Post-task measures follow Main Trial 30 directly.
 timeline.push(
     { type: jsPsychHtmlButtonResponse,
-      stimulus: '<p>You have completed the inspection task. Please answer a few more questions about your experience.</p>',
+      stimulus: '<h2 class="page-title">Task Completed</h2><p>You have completed the inspection task. Please answer a few more questions about your experience.</p>',
       choices: ['Next'], data: { phase: 'post_task_intro' } },
     createPerceptionSurvey('satisfaction', [
         'I am satisfied with the agent I worked with.',
@@ -586,24 +595,37 @@ const confidence_labels = ["1<br>Not at all confident", "2", "3", "4", "5", "6",
 function createPatternProbe(prefix, question, options) {
     const pair = Math.random() < 0.5 ? options : [options[1], options[0]];
     const shown = [...pair, { value: 'no_difference', label: 'No difference' }];
+    // 04.12.2026: one page per pattern question: answers as a list to tick (like the other questionnaires), the
+    // confidence rating (1-7, same labels and coding as before) directly below; Next only once both are answered.
+    let chosen = null, confidence = null;
+    const scale = confidence_labels.map((label, index) =>
+        `<li style="width:${(100 / confidence_labels.length).toFixed(3)}%"><label class="jspsych-survey-likert-opt-label"><input type="radio" name="${prefix}_confidence" value="${index}">${label}</label></li>`).join('');
     return [
         { type: jsPsychHtmlButtonResponse,
-          stimulus: `<p>Even if you are not sure, please give your best guess:</p><p style="margin-bottom: 32px;"><b>${question}</b></p>`,
-          choices: shown.map(option => option.label),
+          stimulus: `<p>Even if you are not sure, please give your best guess:</p><p>${question}</p>
+            <div class="probe-options">${shown.map((option, index) =>
+                `<label><input type="radio" name="${prefix}_probe" value="${index}"> ${option.label}</label>`).join('')}</div>
+            <p class="probe-confidence-question">How confident are you in your answer?</p>
+            <ul class="jspsych-survey-likert-opts probe-confidence">${scale}</ul>`,
+          choices: ['Next'],
           data: { phase: 'final_pattern_probe' },
+          on_load: () => {
+              chosen = null; confidence = null;
+              const next = document.querySelector('#jspsych-html-button-response-button-0 button');
+              const update = () => { if (next) next.disabled = chosen === null || confidence === null; };
+              update();
+              document.querySelectorAll(`input[name="${prefix}_probe"]`).forEach(radio => radio.addEventListener('change', () => { chosen = Number(radio.value); update(); }));
+              document.querySelectorAll(`input[name="${prefix}_confidence"]`).forEach(radio => radio.addEventListener('change', () => { confidence = Number(radio.value); update(); }));
+          },
           on_finish: data => {
-              const option = shown[data.response];
+              const option = shown[chosen];
               if (!option) throw new Error('Missing probe response');
+              if (!Number.isInteger(confidence) || confidence < 0 || confidence > 6) throw new Error('Missing confidence response');
               data[`${prefix}_choice`] = option.value;
               data[`${prefix}_choice_order`] = shown.map(o => o.value).join('|');
+              data[`${prefix}_confidence`] = confidence + 1;
               delete data.response;
-          } },
-        { type: jsPsychSurveyLikert,
-          data: { phase: 'final_pattern_probe' },
-          questions: [{ prompt: 'How confident are you in your answer to the previous question?',
-                        name: `${prefix}_confidence`, labels: confidence_labels, required: true }],
-          button_label: 'Next',
-          on_finish: data => flattenLikertResponses(data, [`${prefix}_confidence`]) }
+          } }
     ];
 }
 const manipulation = createPerceptionSurvey('manipulation', [
@@ -677,7 +699,7 @@ const demographics = {
 };
 timeline.push({ timeline: [
     { type: jsPsychHtmlButtonResponse,
-      stimulus: '<p>Finally, please also answer the following questions and statements about the task and about your perceptions of AI.</p>',
+      stimulus: '<h2 class="page-title">Final Questions</h2><p>Finally, please also answer the following questions and statements about the task and about your perceptions of AI.</p>',
       choices: ['Next'], data: { phase: 'final_questionnaire_intro' } },
     manipulation,
     ...createPatternProbe('defect_pattern', 'Where on the components did the defects appear more often?',
@@ -707,19 +729,19 @@ const outro_trial = {
         </ol>
         <p><strong>Why was this necessary?</strong> If participants had known these details in advance, this would have influenced how they work with the agent and how they evaluate it, and our research question could not have been answered. Withholding information in this way is a common procedure in psychological research. We apologise for any confusion it may have caused.</p>
         <p><strong>Why your data matter.</strong> Your responses help us understand how AI agents can be designed so that people stay in control and notice their errors.</p>
-        <!-- Optional feedback (27.11.2026): for all participants, before the withdrawal choice; discarded on withdrawal (nothing is uploaded). -->
         <div style="margin: 22px 0; padding: 16px 20px; border: 1px solid #d5d9de; border-radius: 4px; background: #f7f8fa;">
-            <p style="margin: 0 0 10px 0;"><label for="debrief-feedback"><strong>Your feedback (optional).</strong> Was anything unclear, or do you have any comments or ideas about this study? Please do not include any personal information, such as your name.</label></p>
-            <textarea id="debrief-feedback" rows="4" maxlength="2000" style="display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; font-size: 15px; font-family: Arial, Helvetica, sans-serif; line-height: 1.5; color: #222222; background: #ffffff; border: 1px solid #98a2b3; border-radius: 3px; resize: vertical;"></textarea>
-        </div>
-        <div style="margin: 22px 0; padding: 16px 20px; border: 1px solid #d5d9de; border-radius: 4px; background: #f7f8fa;">
-            <p style="margin: 0 0 12px 0;"><strong>Your choice (optional).</strong> If you do not want your data to be used, please tick the box below. Otherwise, your data will be used for this research as planned. You can also withdraw later by sending us a message via Prolific within two weeks of your participation. Withdrawing does not affect your payment.</p>
+            <p style="margin: 0 0 12px 0;"><strong>Your choice (optional).</strong> If you do not want your data to be used, please tick the box below. Otherwise, your data will be used for this research as planned. You can also withdraw later by sending us a message via Prolific within two weeks of your participation.</p>
             <label style="display: block; cursor: pointer;"><input type="checkbox" id="debrief-withdraw" style="width: 16px; height: 16px; vertical-align: -2px; margin-right: 10px;">I do <strong>not</strong> want my data to be used.</label>
             <div id="withdraw-confirm" hidden style="margin-top: 12px; padding: 12px 14px; background: #ffffff; border: 1px solid #d0d5dd; border-radius: 4px;">
                 <p style="margin: 0 0 10px 0;">If you withdraw, none of your answers will be saved; we only note that a withdrawal occurred in your study version. You will still receive your full payment.</p>
                 <button id="withdraw-yes" style="padding: 7px 16px; font-size: 14px; font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #b42318; border: 1px solid #b42318; border-radius: 3px; cursor: pointer; margin-right: 8px;">Withdraw and finish</button>
                 <button id="withdraw-cancel" style="padding: 7px 16px; font-size: 14px; font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #334155; border: 1px solid #98a2b3; border-radius: 3px; cursor: pointer;">Cancel</button>
             </div>
+        </div>
+        <!-- Optional feedback (27.11.2026; below the withdrawal block since 04.12.2026): for all participants; discarded on withdrawal (nothing is uploaded). -->
+        <div style="margin: 22px 0; padding: 16px 20px; border: 1px solid #d5d9de; border-radius: 4px; background: #f7f8fa;">
+            <p style="margin: 0 0 10px 0;"><label for="debrief-feedback"><strong>Your feedback (optional).</strong> Was anything unclear, or do you have any comments or ideas about this study? Please do not include any personal information, such as your name.</label></p>
+            <textarea id="debrief-feedback" rows="4" maxlength="2000" style="display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; font-size: 15px; font-family: Arial, Helvetica, sans-serif; line-height: 1.5; color: #222222; background: #ffffff; border: 1px solid #98a2b3; border-radius: 3px; resize: vertical;"></textarea>
         </div>
         <p>Please do not share details of this study with others who might take part.</p>
         <p><button id="debrief-finish" style="margin-top: 16px; padding: 10px 26px; font-size: 15px; font-family: Arial, Helvetica, sans-serif; background: #2b3a4a; color: #ffffff; border: none; border-radius: 3px; cursor: pointer;">Finish</button></p>

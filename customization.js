@@ -282,8 +282,8 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
                 const step = steps[index++];
                 pacer.enter(step.direction);
                 status.style.whiteSpace = 'pre-line';
-                status.innerHTML = '<span class="ai-thinking">Searching</span>';
-                searchLogStep.innerHTML = `<span class="ai-shimmer">Area ${settings.direction.order.indexOf(step.direction) + 1} of ${settings.direction.order.length}</span>`;
+                setShimmerText(status, 'ai-thinking', 'Searching');
+                setShimmerText(searchLogStep, 'ai-shimmer', `Area ${settings.direction.order.indexOf(step.direction) + 1} of ${settings.direction.order.length}`);
                 showSearchArea('preview-image-wrapper', step.direction);
                 markSearchStep(board, step);
                 let drawn = 0;
@@ -318,7 +318,7 @@ function mountSearchPreview(jsPsych, agentId, fixedSettings = null) {
                 const verdict = rendered.size > 10 ? 'reject' : 'pass';
                 wrapper.classList.add(`preview-${verdict}`);
                 // 03.12.2026: "Search complete" replaces "Searching"; the last area line stays below it and keeps opening the log.
-                status.innerHTML = '<span class="ai-done">Search complete</span>';
+                status.innerHTML = SEARCH_DONE_HTML;
                 const areaCount = settings.direction.order.length;
                 searchLogStep.innerHTML = `<span class="ai-step-done">Area ${areaCount} of ${areaCount}</span>`;
                 const verdictBox = document.createElement('div');

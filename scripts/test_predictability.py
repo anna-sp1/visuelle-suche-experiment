@@ -102,7 +102,8 @@ class PredictabilityTests(unittest.TestCase):
                 self.assertEqual(low, pred.allocate(trials, "low", pred.DEFAULT_SEED))
                 trial28 = trials[10 + 27]
                 self.assertEqual(trial28["specified_misses"], 2)
-                self.assertEqual(sum(s["color"] == "orange" and s["shape"] in ("L", "O") for s in trial28["symbols"]), 2)
+                # 08.12.2026: regenerated trial 28 (archive (61)) has 8 targets, 4 of them orange (before: corrected archive, 2 orange).
+                self.assertEqual(sum(s["color"] == "orange" and s["shape"] in ("L", "O") for s in trial28["symbols"]), 4)
                 high = pred.allocate(trials, "high", pred.DEFAULT_SEED)
                 pred.validate_plan(high, trials)
                 self.assertTrue(json.loads(pred.build_plans(outputs)['data/generated/conditions/validation_status.json'])['experiment_start_allowed'])

@@ -321,20 +321,21 @@ for (const version of [1, 2, 3, 4]) {
 test('identical beginning in every version, exact supplied task wording and button transition', () => {
     const baseline = setup(1);
     const html = baseline.timeline.slice(0, 3).flatMap(node => node.timeline.map(trial => trial.stimulus));
-    assert.equal(html.length, 12); // consent screen first, then the one-sitting note (19.11.2026)
+    assert.equal(html.length, 13); // consent, one-sitting note (19.11.2026), glasses, read-carefully note (04.12.2026)
     for (const version of [2, 3, 4]) {
         assert.equal(JSON.stringify(setup(version).timeline.slice(0, 3).flatMap(node => node.timeline.map(trial => trial.stimulus))), JSON.stringify(html));
     }
     assert.match(html[0], /Declaration of consent/);
     assert.match(html[1], /one sitting/);
     assert.match(html[2], /glasses or contacts/);
-    assert.match(html[3], /Context/);
-    const task = html[4].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ');
+    assert.match(html[3], /Please read all instructions carefully/);
+    assert.match(html[4], /Context/);
+    const task = html[5].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ');
     assert.ok(task.includes('An L or an O is a defect. Ignore all other letters.'));
     assert.ok(task.includes('Orange and blue letters as well as large and small ones are equally important.'));
     assert.ok(task.includes('Flag a component as Reject if it contains more than 10 defects. Otherwise, flag it as Pass.'));
-    assert.match(html[5], /Next, you will practice the task/);
-    assert.match(html[11], /You have finished the practice\./);
+    assert.match(html[6], /Next, you will practice the task/);
+    assert.match(html[12], /You have finished the practice\./);
     baseline.timeline[2].timeline[0].on_load();
     assert.equal(baseline.finished.length, 0);
     baseline.document.getElementById('next-btn-practice-done').click();
@@ -623,12 +624,12 @@ for (const version of [3, 4]) {
     }
 }
 
-test('debriefing: optional feedback field before the withdrawal box, saved on Finish, no separate pilot page', () => {
+test('debriefing: optional feedback field below the withdrawal box, saved on Finish, no separate pilot page', () => {
     const s = setup(1);
     const outro = s.timeline.at(-1);
     assert.equal(outro.data.phase, 'submission');
     const html = outro.stimulus;
-    assert.ok(html.indexOf('id="debrief-feedback"') > 0 && html.indexOf('id="debrief-feedback"') < html.indexOf('id="debrief-withdraw"'));
+    assert.ok(html.indexOf('id="debrief-feedback"') > html.indexOf('id="debrief-withdraw"')); // below the withdrawal block since 04.12.2026
     assert.ok(!/placeholder=/.test(html));
     assert.ok(html.includes('maxlength="2000"'));
     assert.ok(!s.timeline.some(node => node.timeline?.[0]?.data?.phase === 'pilot_feedback'));

@@ -590,17 +590,17 @@ body,
 
 /* 11. Dezente Trennlinien ueber, zwischen und unter den Items aller Frageboegen
    (jsPsych-Likert hat keinen Container pro Item: Aussage = label, Skala = ul) */
-#jspsych-content #jspsych-survey-likert-form > ul.jspsych-survey-likert-opts,
-#jspsych-content #jspsych-survey-likert-form > ul.jspsych-survey-likert-opts:last-of-type {
+#jspsych-content #jspsych-survey-likert-form ul.jspsych-survey-likert-opts,
+#jspsych-content #jspsych-survey-likert-form ul.jspsych-survey-likert-opts:last-of-type {
     border-bottom: 1px solid rgba(100, 116, 139, 0.22) !important;
     padding-bottom: 1.25rem !important;
     margin-bottom: 0 !important;
 }
-#jspsych-content #jspsych-survey-likert-form > label.jspsych-survey-likert-statement {
+#jspsych-content #jspsych-survey-likert-form label.jspsych-survey-likert-statement {
     padding-top: 1.25rem !important;
     margin-top: 0 !important;
 }
-#jspsych-content #jspsych-survey-likert-form > label.jspsych-survey-likert-statement:first-of-type {
+#jspsych-content #jspsych-survey-likert-form label.jspsych-survey-likert-statement:first-of-type {
     border-top: 1px solid rgba(100, 116, 139, 0.22) !important;
 }
 #jspsych-content .jspsych-survey-text-question {
@@ -671,11 +671,11 @@ body,
 
 /* 14. Kompaktere Seiten, damit moeglichst wenig gescrollt werden muss */
 #jspsych-content .card { margin-top: 12px !important; margin-bottom: 12px !important; padding: 28px 32px !important; }
-#jspsych-content #jspsych-survey-likert-form > label.jspsych-survey-likert-statement {
+#jspsych-content #jspsych-survey-likert-form label.jspsych-survey-likert-statement {
     padding-top: .8rem !important; margin-bottom: 6px !important; font-size: 18px !important;
 }
-#jspsych-content #jspsych-survey-likert-form > ul.jspsych-survey-likert-opts,
-#jspsych-content #jspsych-survey-likert-form > ul.jspsych-survey-likert-opts:last-of-type { padding-bottom: .8rem !important; }
+#jspsych-content #jspsych-survey-likert-form ul.jspsych-survey-likert-opts,
+#jspsych-content #jspsych-survey-likert-form ul.jspsych-survey-likert-opts:last-of-type { padding-bottom: .8rem !important; }
 #jspsych-content .jspsych-survey-likert-opt-label { font-size: 14px !important; line-height: 1.2 !important; }
 #jspsych-content:has(#jspsych-survey-likert-form),
 #jspsych-content:has(#jspsych-survey-text-form) { margin: .75rem auto !important; padding: 1.25rem 2rem !important; }
@@ -1180,3 +1180,161 @@ html body #dir-grid.dir-busy { opacity: 1 !important; }
     .jspsych-content-wrapper:has(.cfg-layout) { align-items: flex-start; }
     .jspsych-content-wrapper:has(.cfg-layout) > #jspsych-content { margin-top: var(--cfg-top, 0px) !important; margin-bottom: 24px !important; }
 }
+
+/* ===================================================================================================
+   37. Einheitliche Typografie (04.12.2026): eine Schrift für das ganze Experiment (Inter, lokal eingebunden,
+   damit sie auf allen Rechnern gleich aussieht), einheitliche Größen auf allen Textseiten.
+   =================================================================================================== */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/InterVariable.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: italic; font-weight: 100 900; font-display: swap; src: url("fonts/InterVariable-Italic.woff2") format("woff2"); }
+:root { --font-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --text: #172033;
+        --pass: #1e7d46; --reject: #a32935; }
+html body, html body #jspsych-content, html body #jspsych-content *,
+html body #jspsych-content .doc-page, html body #jspsych-content .doc-page * { font-family: var(--font-base) !important; }
+/* Pass/Reject in Texten: immer dieselben Farben (Grün #1e7d46 = Variante A, 04.12.2026), fett kursiv. */
+#jspsych-content .verdict-word { font-weight: 700 !important; font-style: italic !important; }
+#jspsych-content .verdict-word-pass { color: var(--pass) !important; }
+#jspsych-content .verdict-word-reject { color: var(--reject) !important; }
+
+/* ===================================================================================================
+   38. Textseiten (04.12.2026, nach dem Vorbild von SoSci Survey): weiße Box fester Breite an fester Stelle,
+   „Next“ außerhalb der Box unten rechts. Die Box hat eine Mindesthöhe, die den längsten Instruktionstext fasst,
+   daher steht der Button auf allen Textseiten an derselben Stelle. Klassen setzt normalizeTextPage() (functions.js).
+   =================================================================================================== */
+.jspsych-content-wrapper:has(> #jspsych-content.text-page) { align-items: flex-start !important; }
+html body #jspsych-content.text-page { width: min(760px, calc(100vw - 48px)) !important; max-width: none !important;
+    margin: 0 auto !important; padding: 36px 0 32px !important; box-sizing: border-box; align-self: flex-start !important;
+    background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; height: auto !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus { width: 100%; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card {
+    position: static !important; inset: auto !important; z-index: auto !important; height: auto !important;
+    display: block !important; width: 100% !important; max-width: none !important; margin: 0 !important;
+    min-height: var(--text-card-min-height, min(600px, calc(100vh - 160px))); box-sizing: border-box !important;
+    padding: 30px 36px !important; background: #ffffff !important; color: var(--text) !important;
+    border: 1px solid #dce4ed !important; border-radius: 12px !important; box-shadow: 0 8px 24px rgba(31, 49, 77, .06) !important;
+    text-align: left !important; font-size: 16px !important; line-height: 1.6 !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card * { text-align: left !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card :is(div, section) { max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;
+    padding-left: 0 !important; padding-right: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important;
+    position: static !important; width: auto !important; height: auto !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card :is(p, li, label):not(.jspsych-survey-likert-opt-label, .jspsych-survey-likert-opts li) { font-size: 16px !important; line-height: 1.6 !important; color: var(--text);
+    margin-top: 0 !important; margin-bottom: 12px !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card :is(ul, ol):not(.jspsych-survey-likert-opts) { display: block !important; margin: 0 0 12px 0 !important; padding-left: 22px !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card li:not(.jspsych-survey-likert-opts li) { margin-bottom: 4px !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card :is(h1, h2, h3) { font-size: 20px !important; font-weight: 600 !important; line-height: 1.3 !important;
+    color: var(--text) !important; margin: 0 0 16px 0 !important; text-align: left !important; letter-spacing: 0; }
+/* Fehlerarten-Kasten auf der Fehlerseite: dezent abgesetzt. */
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card .error-types { background: #f6f8fb !important; border: 1px solid #e2e8f0 !important; border-radius: 8px;
+    padding: 12px 16px !important; margin: 4px 0 14px 0 !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card .error-types p:last-child { margin-bottom: 0 !important; }
+/* Eingabefelder in Textseiten (Agentenname, Standard-Rückfrage). */
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card input[type="text"] { display: block; margin: 8px 0 12px 0 !important; text-align: left !important;
+    width: 200px !important; max-width: 100%; padding: 8px 10px !important; font-size: 16px !important; border: 1px solid #98a2b3 !important; border-radius: 6px; background: #fff !important; color: var(--text) !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card label:has(input[type="checkbox"]), html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card label:has(input[type="radio"]):not(.jspsych-survey-likert-opt-label) {
+    display: flex !important; align-items: center; gap: 10px; cursor: pointer; justify-content: flex-start !important; }
+/* Button-Leiste: außerhalb der Box, unten rechts. */
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-footer { display: flex; justify-content: flex-end; gap: 12px; margin-top: 18px; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-footer > * { margin: 0 !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-footer button { display: inline-flex !important; flex: 0 0 auto !important; width: auto !important; margin: 0 !important; min-width: 128px; height: 44px; padding: 0 24px !important; font-size: 16px !important; font-weight: 600 !important;
+    border-radius: 8px !important; background: #256c59 !important; border: 1px solid #256c59 !important; color: #fff !important; cursor: pointer; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-footer button:hover { background: #1b5949 !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-footer button:disabled { opacity: .45; cursor: not-allowed; }
+html body #jspsych-content.text-page #jspsych-html-button-response-btngroup:empty { display: none; }
+/* Fragebogenseiten (jsPsych-Skalen, Freitext): gleiche Schrift und Breite, „Next“ ebenfalls rechts. */
+html body #jspsych-content :is(#jspsych-survey-likert-form, #jspsych-survey-text-form) { width: min(760px, calc(100vw - 48px)); margin: 0 auto; }
+html body #jspsych-content :is(#jspsych-survey-likert-next, #jspsych-survey-text-next) { display: block !important; margin: 0 0 0 auto !important; min-width: 128px; height: 44px;
+    font-size: 16px !important; font-weight: 600 !important; border-radius: 8px !important; }
+html body #jspsych-content :is(.jspsych-survey-likert-preamble, .jspsych-survey-text-preamble) { width: min(760px, calc(100vw - 48px)); margin: 0 auto; text-align: left; }
+html body #jspsych-content :is(.jspsych-survey-likert-statement, .jspsych-survey-text-question p, .jspsych-survey-likert-preamble p) { font-size: 16px !important; line-height: 1.6 !important; }
+html body #jspsych-content .page-title { font-size: 20px !important; font-weight: 600 !important; color: var(--text) !important; margin: 0 0 14px 0 !important; text-align: left !important; }
+/* 10: Freitextfeld (Standard-Rückfragen) über die ganze Breite. */
+html body #jspsych-content #jspsych-survey-text-form { text-align: left; }
+html body #jspsych-content #jspsych-survey-text-form textarea { display: block; width: 100% !important; box-sizing: border-box; padding: 10px 12px; font-size: 16px;
+    line-height: 1.5; border: 1px solid #98a2b3 !important; border-radius: 6px; resize: vertical; }
+
+/* 8: Instruktion auf der Konfigurationsseite in einer weißen Box wie alle anderen Instruktionstexte. */
+#jspsych-content .cfg-layout > .cfg-instructions { background: #ffffff !important; border: 1px solid #dce4ed !important; border-radius: 12px !important;
+    padding: 16px 20px !important; box-shadow: 0 8px 24px rgba(31, 49, 77, .06); font-size: 15px !important; line-height: 1.55 !important; color: var(--text) !important; text-align: left !important; }
+#jspsych-content .cfg-layout > .cfg-instructions .page-title { font-size: 18px !important; margin-bottom: 8px !important; }
+
+/* 4: Ecken des Verlaufsrahmens: Kopfbereich des Konfigurationsboards ragte über die abgerundete Ecke (Lücke im Rahmen). */
+@media (min-width: 901px) { #jspsych-content .cfg-board { overflow: clip !important; } }
+
+/* 13: Schimmer läuft gleichmäßig durch das ganze Wort: ein heller Streifen wandert über den ruhigen KI-Verlauf
+   (vorher wanderte der Verlauf selbst und blieb optisch am Wortanfang hängen). */
+#jspsych-content .ai-thinking, #jspsych-content .ai-shimmer {
+    background-image: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 42%, rgba(255,255,255,.9) 50%, rgba(255,255,255,0) 58%, rgba(255,255,255,0) 100%),
+                      linear-gradient(90deg, var(--ai-grad-1), var(--ai-grad-2), var(--ai-grad-3)) !important;
+    background-size: 250% 100%, 100% 100% !important; background-repeat: no-repeat !important;
+    -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent !important;
+    animation-name: ai-sweep !important; animation-duration: 1.8s !important; animation-timing-function: linear !important; animation-iteration-count: infinite !important; }
+#jspsych-content .ai-thinking::after { -webkit-text-fill-color: var(--ai-grad-3); }
+@keyframes ai-sweep { from { background-position: 100% 0, 0 0; } to { background-position: 0% 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { #jspsych-content .ai-thinking, #jspsych-content .ai-shimmer { animation: none !important; } }
+
+/* 16: „Verdict submitted“ unter „Search complete“ in der Schrift des Suchprotokolls; Urteilsbox ohne Beschriftung. */
+#jspsych-content .ai-done { display: block; }
+#jspsych-content .ai-submitted { display: block; font-style: italic; font-size: 13px; line-height: 1.4; color: #64748b; -webkit-text-fill-color: #64748b; }
+#jspsych-content .ai-agent-verdict .verdict-value { display: block; line-height: 1.15; }
+/* Hüllen um die Textbox (z. B. Brillen-Abfrage, vorher bildschirmfüllend) werden neutralisiert. */
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card-wrap { position: static !important; inset: auto !important; z-index: auto !important; display: block !important;
+    width: 100% !important; height: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .glasses-card > div { align-items: flex-start !important; width: auto !important; margin: 16px 0 0 0 !important; gap: 12px !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .glasses-card label input { order: -1; margin: 0 !important; }
+#jspsych-content .ai-done, #jspsych-content .ai-submitted { text-align: left !important; }
+/* Fragebogenseiten oben verankert wie die Textseiten (gleiche Breite, gleiche obere Kante). */
+.jspsych-content-wrapper:has(#jspsych-survey-likert-form, #jspsych-survey-text-form) { align-items: flex-start !important; }
+html body #jspsych-content:has(#jspsych-survey-likert-form, #jspsych-survey-text-form) { align-self: flex-start !important; margin: 36px auto 32px !important;
+    width: min(760px, calc(100vw - 48px)) !important; max-width: none !important; }
+html body #jspsych-content :is(#jspsych-survey-likert-form, #jspsych-survey-text-form, .jspsych-survey-likert-preamble, .jspsych-survey-text-preamble) { width: 100%; }
+/* Fragen mit mehreren Antwortbuttons (Muster-Fragen, 04.12.2026): gleiche Box, Antworten als Auswahlfelder in der Box. */
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card.choice-card { min-height: 0 !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .choice-buttons { display: flex !important; flex-wrap: wrap; gap: 12px; margin-top: 20px; justify-content: flex-start; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .choice-buttons .jspsych-html-button-response-button { margin: 0 !important; display: block !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .choice-buttons button { display: inline-flex !important; width: auto !important; min-width: 170px; height: 44px; margin: 0 !important; padding: 0 20px !important;
+    font-size: 16px !important; font-weight: 600 !important; border-radius: 8px !important; background: #ffffff !important; color: #256c59 !important; border: 1.5px solid #256c59 !important; cursor: pointer; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .choice-buttons button:hover { background: #e9f3ef !important; }
+/* Muster-Fragen (04.12.2026): Antworten untereinander zum Ankreuzen. */
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .probe-options { display: flex !important; flex-direction: column; gap: 10px; margin-top: 8px !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .probe-options label { margin: 0 !important; }
+
+/* Konfidenzskala auf der Muster-Seite: wie die Fragebogenskalen (Kreise mittig über den Beschriftungen). */
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card p.probe-confidence-question.probe-confidence-question { margin-top: 44px !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card ul.probe-confidence { display: flex !important; padding: 0 !important; margin: 4px 0 0 0 !important; list-style: none; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card ul.probe-confidence li { margin: 0 !important; text-align: center !important; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card ul.probe-confidence label { display: block !important; text-align: center !important; font-size: 13px !important; line-height: 1.3 !important; color: #334155; cursor: pointer; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-card ul.probe-confidence input { display: block; margin: 0 auto 4px auto !important; }
+
+/* Fragebogenseiten (04.12.2026): Box mit derselben Mindesthöhe an derselben Stelle wie die Textseiten, Next außerhalb
+   unten rechts. Die Box bildet normalizeTextPage() innerhalb des Formulars (der Button bleibt im Formular). */
+html body #jspsych-content#jspsych-content.text-page { margin: 0 auto !important; padding: 36px 0 20px !important; background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+html body #jspsych-content.text-page.survey-page form { width: 100% !important; max-width: none !important; margin: 0 !important; }
+html body #jspsych-content.text-page.survey-page form > .text-card { box-sizing: border-box; min-height: var(--text-card-min-height, min(600px, calc(100vh - 160px)));
+    padding: 30px 36px !important; background: #ffffff !important; border: 1px solid #dce4ed !important; border-radius: 12px !important;
+    box-shadow: 0 8px 24px rgba(31, 49, 77, .06) !important; text-align: left; }
+html body #jspsych-content.text-page.survey-page form > .text-card .jspsych-survey-likert-preamble,
+html body #jspsych-content.text-page.survey-page form > .text-card .jspsych-survey-text-preamble { width: auto !important; margin: 0 0 6px 0 !important; }
+html body #jspsych-content.text-page.survey-page form > .text-card .jspsych-survey-likert-preamble > div { max-width: none !important; margin: 0 !important; }
+html body #jspsych-content.text-page.survey-page form > .text-footer { display: flex; justify-content: flex-end; margin-top: 18px; }
+html body #jspsych-content.text-page.survey-page form > .text-footer input[type="submit"] { margin: 0 !important; min-width: 128px; height: 44px; padding: 0 24px !important;
+    font-size: 16px !important; font-weight: 600 !important; border-radius: 8px !important; }
+/* Fragebögen etwas kompakter, damit Seiten mit bis zu drei Aussagen in die Box passen (Next an fester Stelle). */
+#jspsych-content #jspsych-survey-likert-form label.jspsych-survey-likert-statement { padding-top: .75rem !important; }
+#jspsych-content #jspsych-survey-likert-form ul.jspsych-survey-likert-opts, #jspsych-content #jspsych-survey-likert-form ul.jspsych-survey-likert-opts:last-of-type { padding-bottom: .75rem !important; }
+
+/* Kurze Fragebögen (1–2 Aussagen): mehr Luft über und unter der Instruktion, ohne vertikal zu zentrieren. */
+html body #jspsych-content.text-page.survey-page form > .text-card.few-items { padding-top: 84px !important; }
+html body #jspsych-content.text-page.survey-page form > .text-card.few-items .jspsych-survey-likert-preamble { margin-bottom: 48px !important; }
+
+/* 04.12.2026 (Nachtrag): Box so hoch wie ihr Text, vertikal mittig in einem festen Bereich; Next unter dem Bereich
+   bleibt an derselben Stelle. Ersetzt die feste Mindesthöhe der Box. */
+html body #jspsych-content.text-page .text-area { box-sizing: border-box; min-height: var(--text-area-height, min(600px, calc(100vh - 160px)));
+    display: flex !important; flex-direction: column; justify-content: center; }
+html body #jspsych-content.text-page #jspsych-html-button-response-stimulus .text-area > .text-card,
+html body #jspsych-content.text-page.survey-page form .text-area > .text-card { min-height: 0 !important; }
+html body #jspsych-content.text-page.survey-page form .text-area > .text-card { box-sizing: border-box; padding: 30px 36px !important; background: #ffffff !important;
+    border: 1px solid #dce4ed !important; border-radius: 12px !important; box-shadow: 0 8px 24px rgba(31, 49, 77, .06) !important; text-align: left; }
+html body #jspsych-content.text-page.survey-page form .text-area > .text-card .jspsych-survey-likert-preamble,
+html body #jspsych-content.text-page.survey-page form .text-area > .text-card .jspsych-survey-text-preamble { width: auto !important; margin: 0 0 6px 0 !important; }
+html body #jspsych-content.text-page.survey-page form .text-area > .text-card .jspsych-survey-likert-preamble > div { max-width: none !important; margin: 0 !important; }
+html body #jspsych-content.text-page.survey-page form .text-area > .text-card.few-items .jspsych-survey-likert-preamble { margin-bottom: 28px !important; }

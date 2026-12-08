@@ -32,6 +32,29 @@ In AI Practice und Main Task erscheint beim Final Verdict zusaetzlich die Anzahl
 
 Ein Rundencounter zeigt die aktuelle Trialnummer, klein und grau rechts ueber dem KI-Panel, nicht darin (Nutzerentscheidung 09.11.2026: das KI-Panel zeigt nur die Ausgabe des Agenten; moeglichst wenig Text, daher nur die Zahl). AI Practice (PrePO) zeigt `x/10`, Main Task (PostPO) zeigt `x/30`; beide Phasen zaehlen separat ab 1.
 
+## Nutzerentscheidungen 08.12.2026
+
+- Hauptaufgabe: Trials mit Targets außerhalb 7–14 bzw. schwachem Dunkel-Muster neu generiert: Trial 5 (13 statt 18 Targets), Trial 28 (8 statt 3 Targets, .80), Trial 27 (gleiche Zahlen, .80 statt .50; vorher 54 % der Targets auf dunklem Grund). Misses/FAs und KI-Urteile unverändert, weiterhin 10 falsche Urteile (Trials 6, 7, 12, 13, 15, 17, 22, 24, 26, 29). Trials 24–26, 29, 30 behalten .50 (vertretbar, Anteil auf dunkel 67–83 %). Details: scripts/README.md.
+
+## Nutzerentscheidungen 04.12.2026
+
+- Neue Seite „Instructions“ direkt vor „Context“: „On the following pages, you will learn about the task and the AI agent you will work with. Please read all instructions carefully. You will need this information to complete the task.“
+- Eine Schrift im ganzen Experiment: Inter (lokal in `fonts/`, OFL), auch auf Einwilligung und Debriefing (vorher Arial bzw. Systemschrift). Fließtext 16 px, Überschriften 20 px.
+- Textseiten nach dem Vorbild von SoSci Survey (`normalizeTextPage()`, style.css 38): weiße Box 760 px breit an fester Stelle, Mindesthöhe min(600 px, Fensterhöhe − 160 px), Next außerhalb unten rechts. Gilt für alle Seiten mit nur einem Button und für Fragebogenseiten (Next bleibt im Formular). Next steht auf allen Seiten, deren Inhalt in die Box passt (Text, Fragebögen bis 3 Aussagen, Musterfragen), exakt an derselben Stelle. Fragebögen mit 1–2 Aussagen: mehr Abstand über/unter der Instruktion. Konfigurationsseite unverändert, Instruktion dort in weißer Box.
+- Kurze Überschriften über allen Instruktionsseiten, Title Case (Before You Start, Instructions, Context, The Task, Practice, The AI Agent, Your Role, Customize the Agent / Get to Know the Agent, Agent Identification, Customize the Search Order / The Agent’s Search Order, Agent Errors, Practice with the Agent, Questionnaire, Main Inspection Task, Task Completed, Final Questions). Keine Überschrift auf reinen Fragebogenseiten und der Speichermeldung; Einwilligung/Debriefing unverändert.
+- Pass/Reject in allen Texten einheitlich fett kursiv, Grün #1e7d46 und Rot #a32935 (`PASS_WORD`, `REJECT_WORD`); Ausnahme: Etikett im Beispielbild der Konfigurationsseite.
+- AI-Name überall fett; erste Erwähnung in Standard fett kursiv.
+- Fehlerseite: Klammer „(missed defects or falsely marked symbols)“ in High gestrichen; der Genauigkeitssatz steht unter dem Fehlerarten-Kasten vor „Your task is still…“, beginnt mit dem Agentennamen und lautet weiterhin „… classifies approximately 90% of individual symbols correctly“ („more than 90%“ kurz erwogen und verworfen, 04.12.2026). Im Fehlerarten-Kasten Zeilenumbruch nach „…in the same component.“
+- Textseiten (Nachtrag): Box so hoch wie ihr Text, vertikal mittig in einem festen Bereich (min(600 px, Fensterhöhe − 160 px)); Next darunter an fester Stelle.
+- Schimmer: Statuszeilen werden nicht mehr bei jedem Suchschritt neu erzeugt (`setShimmerText()`), sonst startete die Animation ständig neu und blieb an den ersten Buchstaben hängen.
+- Satz vor der Hauptaufgabe: „The practice phase is over. From now on, you will inspect the components of the actual inspection run together with AB12. For each component, AB12 gives its verdict, and you make the final decision.“
+- Standard-Konfigurationsseite: „DA02 was set up with a specific search order that was defined during its development.“
+- Agent-Panel: „Verdict submitted“ (im Verlaufsdesign) ersetzt „Search complete“; Urteilsbox nur noch PASS/REJECT (ohne „Final verdict:“). Schimmer als heller Streifen über dem ruhigen Verlauf (läuft gleichmäßig durchs Wort).
+- Ecken des Verlaufsrahmens um das Konfigurationsboard geschlossen (Kopfbereich ragte über die Rundung).
+- Musterfragen: Antworten untereinander zum Ankreuzen, Konfidenzfrage („How confident are you in your answer?“, 1–7) auf derselben Seite darunter; Next erst nach beiden Antworten. Frage nicht mehr fett.
+- Standard-Freitextfelder über die ganze Breite.
+- Debriefing: „Withdrawing does not affect your payment“ nur noch in der aufklappenden Bestätigung; Feedbackfeld unter dem Widerrufsblock.
+
 ## Nutzerentscheidungen 03.12.2026
 
 - Identität vs. Aktivität (Variante G1): Name und Einstellungskarte bilden einen grauen Block; darunter, durch eine Linie getrennt, Statuszeilen, Protokoll und Endurteil. Einstellungskarte zugeklappt nur „Settings ⌄“ (Wort und klassischer Dropdown-Pfeil als Einheit zentriert, S6).

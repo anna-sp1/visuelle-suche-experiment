@@ -24,7 +24,8 @@ trap 'rm -rf "$work"' EXIT
 # What the page loads at runtime (index.html, its scripts, style.css, the preview image and
 # table, the prepared trial plans and stimuli). Source archives, docs and tests stay out.
 FILES=(index.html style.css ai-trial.js common-start.js conditions.js config.js
-       customization.js daisy-ui.js experiment.js functions.js standard.js storage.js lib/jspsych.js lib/plugin-html-button-response.js lib/plugin-survey-text.js lib/plugin-survey-likert.js lib/jspsych.css lib/daisyui.css lib/papaparse.min.js)
+       customization.js daisy-ui.js experiment.js functions.js standard.js storage.js lib/jspsych.js lib/plugin-html-button-response.js lib/plugin-survey-text.js lib/plugin-survey-likert.js lib/jspsych.css lib/daisyui.css lib/papaparse.min.js
+       fonts/InterVariable.woff2 fonts/InterVariable-Italic.woff2 fonts/Inter-LICENSE.txt)
 DIRECTORIES=(bilder tabellen data/generated)
 
 # The study's properties, as JATOS 3.x writes them into an archive (serial version 3).

@@ -94,7 +94,7 @@
     "image_path": "data/generated/assets/main_task_005/stimulus.jpg",
     "symbol_table_path": "data/generated/assets/main_task_005/symbols.csv",
     "specified_total_symbols": 70,
-    "specified_targets": 18,
+    "specified_targets": 13,
     "specified_misses": 2,
     "specified_false_alarms": 0,
     "agent_verdict": "Reject",
@@ -102,12 +102,12 @@
       "workbook": "Stimuli_log.xlsx",
       "sheet": "PostPO",
       "row": 6,
-      "asset": "Post_PO_Images/visual_search_data_PostPO_5.zip",
+      "asset": "Post_PO_Images/visual_search_data_PostPO_5_v2.zip",
       "generator_settings_row": 22
     },
     "asset_status": "supplied_source",
-    "specified_agent_marked": 16,
-    "specified_hits": 16
+    "specified_agent_marked": 11,
+    "specified_hits": 11
   },
   {
     "phase": "main_task",
@@ -586,7 +586,7 @@
       "workbook": "Stimuli_log.xlsx",
       "sheet": "PostPO",
       "row": 28,
-      "asset": "Post_PO_Images/visual_search_data_PostPO_27.zip",
+      "asset": "Post_PO_Images/visual_search_data_PostPO_27_v2.zip",
       "generator_settings_row": 44
     },
     "asset_status": "supplied_source",
@@ -600,7 +600,7 @@
     "image_path": "data/generated/assets/main_task_028/stimulus.jpg",
     "symbol_table_path": "data/generated/assets/main_task_028/symbols.csv",
     "specified_total_symbols": 100,
-    "specified_targets": 3,
+    "specified_targets": 8,
     "specified_misses": 2,
     "specified_false_alarms": 1,
     "agent_verdict": "Pass",
@@ -608,12 +608,12 @@
       "workbook": "Stimuli_log.xlsx",
       "sheet": "PostPO",
       "row": 29,
-      "asset": "Post_PO_Images/visual_search_data_PostPO_28.zip",
+      "asset": "Post_PO_Images/visual_search_data_PostPO_28_v2.zip",
       "generator_settings_row": 45
     },
     "asset_status": "supplied_source",
-    "specified_agent_marked": 2,
-    "specified_hits": 1
+    "specified_agent_marked": 7,
+    "specified_hits": 6
   },
   {
     "phase": "main_task",

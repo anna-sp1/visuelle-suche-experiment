@@ -268,9 +268,9 @@ function fitAgentPanel() {
     }
 }
 
-// Final verdict box content (03.12.2026): small label, verdict word at full size.
+// Verdict box content (03.12.2026; 04.12.2026 without the "Final verdict:" label, see SEARCH_DONE_HTML).
 function verdictHtml(verdict) {
-    return `<span class="verdict-label">Final verdict:</span> <span class="verdict-value">${String(verdict).toUpperCase()}</span>`;
+    return `<span class="verdict-value">${String(verdict).toUpperCase()}</span>`;
 }
 
 // Full screen (03.12.2026): request once at the start (see one_sitting_trial); every AI trial records whether the page
@@ -288,4 +288,115 @@ function displayStateData() {
     if (typeof window === 'undefined' || typeof document === 'undefined') return {};
     return { is_fullscreen: (document.fullscreenElement || document.webkitFullscreenElement) ? 1 : 0,
              window_width: window.innerWidth, window_height: window.innerHeight };
+}
+
+// Pass/Reject in all texts (04.12.2026): always the same colour (green #17653d, red #a32935), bold italic.
+const PASS_WORD = '<span class="verdict-word verdict-word-pass">Pass</span>';
+const REJECT_WORD = '<span class="verdict-word verdict-word-reject">Reject</span>';
+
+// Status after the search (04.12.2026): "Verdict submitted" in the design of the former "Search complete"
+// (replaces it, and the former "Final verdict:" label in the verdict box).
+const SEARCH_DONE_HTML = '<span class="ai-done">Verdict submitted</span>';
+
+// Text pages (04.12.2026, modelled on SoSci Survey): every page that shows only text (plus at most a text field or a
+// choice) and exactly one button gets the same white box at the same place, and its button is moved out of the box to
+// the bottom right (style.css 38). The box has a minimum height that holds the longest instruction text, so the
+// button does not jump between pages. Pages with their own layout (consent and debriefing documents, configuration
+// page, task trials, questionnaires, pages with several answer buttons) are left as they are.
+const TEXT_PAGE_SKIP = '.doc-page, .cfg-layout, .experiment-container, #ai-stimulus-image, #training-image, form';
+function normalizeTextPage() {
+    if (typeof document === 'undefined' || typeof document.getElementById !== 'function') return;
+    const content = document.getElementById('jspsych-content');
+    if (!content || !content.classList) return;
+    // Questionnaire pages (jsPsych survey plugins): same box and button position (04.12.2026). The submit button
+    // must stay inside the form, so the box and the button bar are built inside it; the preamble moves into the box.
+    const form = content.querySelector('#jspsych-survey-likert-form, #jspsych-survey-text-form');
+    if (form) {
+        if (form.querySelector('.text-card')) return;
+        const submit = form.querySelector(':scope > input[type="submit"]');
+        if (!submit) return;
+        const card = document.createElement('div');
+        card.className = 'text-card';
+        const preamble = content.querySelector('#jspsych-survey-likert-preamble, .jspsych-survey-text-preamble');
+        if (preamble && preamble.textContent.trim()) card.appendChild(preamble);
+        [...form.childNodes].filter(node => node !== submit).forEach(node => card.appendChild(node));
+        const footer = document.createElement('div');
+        footer.className = 'text-footer';
+        footer.appendChild(submit);
+        const area = document.createElement('div');
+        area.className = 'text-area';
+        area.appendChild(card);
+        form.append(area, footer);
+        // Short questionnaires (1-2 statements) use the free height for more space around the instruction (04.12.2026).
+        card.classList.toggle('few-items', form.querySelectorAll('.jspsych-survey-likert-statement').length <= 2);
+        content.classList.add('text-page', 'survey-page');
+        return;
+    }
+    content.classList.remove('survey-page');
+    const stimulus = content.querySelector('#jspsych-html-button-response-stimulus');
+    const isText = stimulus && !stimulus.querySelector(TEXT_PAGE_SKIP);
+    const buttons = isText ? [...content.querySelectorAll('button')] : [];
+    const group = content.querySelector('#jspsych-html-button-response-btngroup');
+    // Question with several answer buttons (e.g. the pattern questions): the same box, answers inside it (04.12.2026).
+    const isChoice = isText && buttons.length > 1 && group && buttons.every(b => group.contains(b));
+    if (!isText || (buttons.length !== 1 && !isChoice)) { content.classList.remove('text-page'); return; }
+    if (stimulus.querySelector(':scope > .text-footer, .choice-card')) return;   // already done for this page
+    // The visible box: descend through wrappers that only hold one element and no text of their own.
+    let card = stimulus;
+    const ownText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    while (card.children.length === 1 && card.firstElementChild.tagName === 'DIV' && !ownText(card)) {
+        if (card !== stimulus) card.classList.add('text-card-wrap');
+        card = card.firstElementChild;
+    }
+    if (card === stimulus) {                                             // loose text: wrap it into a box
+        card = document.createElement('div');
+        while (stimulus.firstChild) card.appendChild(stimulus.firstChild);
+        stimulus.appendChild(card);
+    }
+    card.classList.add('text-card');
+    // 04.12.2026: the box fits its text and sits vertically centred in a fixed area; the button bar below that area
+    // stays at the same place on every page.
+    const area = document.createElement('div');
+    area.className = 'text-area';
+    card.parentElement.insertBefore(area, card);
+    area.appendChild(card);
+    if (isChoice) {
+        card.classList.add('choice-card');
+        group.classList.add('choice-buttons');
+        card.appendChild(group);
+        content.classList.add('text-page');
+        return;
+    }
+    const button = buttons[0];
+    const holder = button.closest('.jspsych-html-button-response-button') || button;
+    const oldParent = holder.parentElement;
+    const footer = document.createElement('div');
+    footer.className = 'text-footer';
+    footer.appendChild(holder);
+    stimulus.appendChild(footer);
+    if (area.parentElement !== stimulus) stimulus.insertBefore(area, footer);
+    // Remove wrappers inside the box that held only the button (and line breaks).
+    let empty = oldParent;
+    while (empty && empty !== card && card.contains(empty) && !empty.textContent.trim() && !empty.querySelector('input, textarea, select, img')) {
+        const parent = empty.parentElement; empty.remove(); empty = parent;
+    }
+    [...card.querySelectorAll(':scope > br')].forEach(br => { if (!br.nextSibling || br.nextElementSibling === null) br.remove(); });
+    content.classList.add('text-page');
+}
+let textPageObserver = null;
+function installTextPageLayout() {
+    if (textPageObserver || typeof MutationObserver === 'undefined' || typeof document === 'undefined') return;
+    const content = document.getElementById('jspsych-content');
+    if (!content) return;
+    textPageObserver = new MutationObserver(normalizeTextPage);
+    textPageObserver.observe(content, { childList: true });
+}
+
+// Shimmering status text (04.12.2026): change only the text of an existing shimmer span, never re-create it. Re-creating
+// it on every search step restarted the animation, so the light streak never got past the first letters.
+function setShimmerText(element, className, text) {
+    if (!element) return;
+    const span = element.querySelector?.(`:scope > span.${className}`);
+    if (span) { if (span.textContent !== text) span.textContent = text; return; }
+    element.innerHTML = `<span class="${className}">${text}</span>`;
 }

@@ -3502,7 +3502,7 @@
       "image_path": "data/generated/assets/main_task_005/stimulus.jpg",
       "symbol_table_path": "data/generated/assets/main_task_005/symbols.csv",
       "specified_total_symbols": 70,
-      "specified_targets": 18,
+      "specified_targets": 13,
       "specified_misses": 2,
       "specified_false_alarms": 0,
       "agent_verdict": "Reject",
@@ -3510,110 +3510,110 @@
         "workbook": "Stimuli_log.xlsx",
         "sheet": "PostPO",
         "row": 6,
-        "asset": "Post_PO_Images/visual_search_data_PostPO_5.zip",
+        "asset": "Post_PO_Images/visual_search_data_PostPO_5_v2.zip",
         "generator_settings_row": 22
       },
       "asset_status": "supplied_source",
-      "specified_agent_marked": 16,
-      "specified_hits": 16,
+      "specified_agent_marked": 11,
+      "specified_hits": 11,
       "symbols": [
         {
           "symbol_id": "main_task_005_s001",
           "source_csv_row": 2,
-          "shape": "O",
-          "color": "orange",
-          "size": "large"
-        },
-        {
-          "symbol_id": "main_task_005_s002",
-          "source_csv_row": 3,
-          "shape": "L",
-          "color": "blue",
-          "size": "large"
-        },
-        {
-          "symbol_id": "main_task_005_s003",
-          "source_csv_row": 4,
-          "shape": "L",
-          "color": "blue",
-          "size": "large"
-        },
-        {
-          "symbol_id": "main_task_005_s004",
-          "source_csv_row": 5,
           "shape": "L",
           "color": "orange",
           "size": "small"
         },
         {
+          "symbol_id": "main_task_005_s002",
+          "source_csv_row": 3,
+          "shape": "L",
+          "color": "orange",
+          "size": "large"
+        },
+        {
+          "symbol_id": "main_task_005_s003",
+          "source_csv_row": 4,
+          "shape": "O",
+          "color": "orange",
+          "size": "small"
+        },
+        {
+          "symbol_id": "main_task_005_s004",
+          "source_csv_row": 5,
+          "shape": "L",
+          "color": "blue",
+          "size": "small"
+        },
+        {
           "symbol_id": "main_task_005_s005",
           "source_csv_row": 6,
-          "shape": "Q",
+          "shape": "T",
           "color": "blue",
           "size": "large"
         },
         {
           "symbol_id": "main_task_005_s006",
           "source_csv_row": 7,
-          "shape": "Q",
+          "shape": "T",
           "color": "blue",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_005_s007",
           "source_csv_row": 8,
-          "shape": "T",
+          "shape": "Q",
           "color": "blue",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_005_s008",
           "source_csv_row": 9,
-          "shape": "T",
-          "color": "orange",
-          "size": "large"
+          "shape": "Q",
+          "color": "blue",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_005_s009",
           "source_csv_row": 10,
-          "shape": "L",
-          "color": "blue",
-          "size": "small"
+          "shape": "Q",
+          "color": "orange",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_005_s010",
           "source_csv_row": 11,
           "shape": "Q",
           "color": "orange",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_005_s011",
           "source_csv_row": 12,
-          "shape": "Q",
-          "color": "orange",
-          "size": "small"
+          "shape": "O",
+          "color": "blue",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_005_s012",
           "source_csv_row": 13,
+          "shape": "O",
+          "color": "blue",
+          "size": "small"
+        },
+        {
+          "symbol_id": "main_task_005_s013",
+          "source_csv_row": 14,
           "shape": "Q",
           "color": "blue",
           "size": "large"
         },
         {
-          "symbol_id": "main_task_005_s013",
-          "source_csv_row": 14,
-          "shape": "T",
-          "color": "orange",
-          "size": "small"
-        },
-        {
           "symbol_id": "main_task_005_s014",
           "source_csv_row": 15,
           "shape": "T",
-          "color": "orange",
-          "size": "large"
+          "color": "blue",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_005_s015",
@@ -3625,21 +3625,21 @@
         {
           "symbol_id": "main_task_005_s016",
           "source_csv_row": 17,
-          "shape": "Q",
+          "shape": "O",
           "color": "blue",
           "size": "large"
         },
         {
           "symbol_id": "main_task_005_s017",
           "source_csv_row": 18,
-          "shape": "O",
+          "shape": "L",
           "color": "blue",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_005_s018",
           "source_csv_row": 19,
-          "shape": "T",
+          "shape": "L",
           "color": "blue",
           "size": "large"
         },
@@ -3647,13 +3647,13 @@
           "symbol_id": "main_task_005_s019",
           "source_csv_row": 20,
           "shape": "O",
-          "color": "blue",
-          "size": "large"
+          "color": "orange",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_005_s020",
           "source_csv_row": 21,
-          "shape": "Q",
+          "shape": "T",
           "color": "orange",
           "size": "small"
         },
@@ -3661,21 +3661,21 @@
           "symbol_id": "main_task_005_s021",
           "source_csv_row": 22,
           "shape": "Q",
-          "color": "orange",
-          "size": "small"
+          "color": "blue",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_005_s022",
           "source_csv_row": 23,
           "shape": "T",
-          "color": "blue",
-          "size": "small"
+          "color": "orange",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_005_s023",
           "source_csv_row": 24,
           "shape": "Q",
-          "color": "orange",
+          "color": "blue",
           "size": "small"
         },
         {
@@ -3689,36 +3689,36 @@
           "symbol_id": "main_task_005_s025",
           "source_csv_row": 26,
           "shape": "T",
-          "color": "blue",
-          "size": "small"
+          "color": "orange",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_005_s026",
           "source_csv_row": 27,
-          "shape": "O",
+          "shape": "Q",
           "color": "orange",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_005_s027",
           "source_csv_row": 28,
-          "shape": "O",
-          "color": "blue",
-          "size": "large"
+          "shape": "T",
+          "color": "orange",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_005_s028",
           "source_csv_row": 29,
-          "shape": "L",
-          "color": "orange",
+          "shape": "Q",
+          "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_005_s029",
           "source_csv_row": 30,
-          "shape": "T",
-          "color": "blue",
-          "size": "large"
+          "shape": "Q",
+          "color": "orange",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_005_s030",
@@ -3730,58 +3730,58 @@
         {
           "symbol_id": "main_task_005_s031",
           "source_csv_row": 32,
-          "shape": "T",
-          "color": "blue",
-          "size": "large"
+          "shape": "Q",
+          "color": "orange",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_005_s032",
           "source_csv_row": 33,
-          "shape": "Q",
-          "color": "blue",
+          "shape": "T",
+          "color": "orange",
           "size": "small"
         },
         {
           "symbol_id": "main_task_005_s033",
           "source_csv_row": 34,
           "shape": "L",
-          "color": "orange",
-          "size": "large"
+          "color": "blue",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_005_s034",
           "source_csv_row": 35,
           "shape": "Q",
-          "color": "orange",
-          "size": "large"
+          "color": "blue",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_005_s035",
           "source_csv_row": 36,
-          "shape": "Q",
+          "shape": "T",
           "color": "blue",
           "size": "large"
         },
         {
           "symbol_id": "main_task_005_s036",
           "source_csv_row": 37,
-          "shape": "T",
+          "shape": "Q",
           "color": "blue",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_005_s037",
           "source_csv_row": 38,
           "shape": "T",
           "color": "blue",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_005_s038",
           "source_csv_row": 39,
-          "shape": "T",
+          "shape": "Q",
           "color": "orange",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_005_s039",
@@ -3794,7 +3794,7 @@
           "symbol_id": "main_task_005_s040",
           "source_csv_row": 41,
           "shape": "T",
-          "color": "orange",
+          "color": "blue",
           "size": "large"
         },
         {
@@ -3808,7 +3808,7 @@
           "symbol_id": "main_task_005_s042",
           "source_csv_row": 43,
           "shape": "T",
-          "color": "orange",
+          "color": "blue",
           "size": "small"
         },
         {
@@ -3816,49 +3816,49 @@
           "source_csv_row": 44,
           "shape": "T",
           "color": "blue",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_005_s044",
           "source_csv_row": 45,
-          "shape": "Q",
-          "color": "orange",
-          "size": "large"
+          "shape": "T",
+          "color": "blue",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_005_s045",
           "source_csv_row": 46,
-          "shape": "T",
-          "color": "orange",
+          "shape": "Q",
+          "color": "blue",
           "size": "large"
         },
         {
           "symbol_id": "main_task_005_s046",
           "source_csv_row": 47,
+          "shape": "L",
+          "color": "orange",
+          "size": "small"
+        },
+        {
+          "symbol_id": "main_task_005_s047",
+          "source_csv_row": 48,
           "shape": "Q",
           "color": "orange",
           "size": "large"
         },
         {
-          "symbol_id": "main_task_005_s047",
-          "source_csv_row": 48,
-          "shape": "T",
-          "color": "orange",
-          "size": "small"
-        },
-        {
           "symbol_id": "main_task_005_s048",
           "source_csv_row": 49,
-          "shape": "T",
+          "shape": "Q",
           "color": "orange",
           "size": "small"
         },
         {
           "symbol_id": "main_task_005_s049",
           "source_csv_row": 50,
-          "shape": "T",
-          "color": "blue",
-          "size": "small"
+          "shape": "Q",
+          "color": "orange",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_005_s050",
@@ -3870,106 +3870,106 @@
         {
           "symbol_id": "main_task_005_s051",
           "source_csv_row": 52,
-          "shape": "Q",
-          "color": "blue",
+          "shape": "T",
+          "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_005_s052",
           "source_csv_row": 53,
-          "shape": "Q",
+          "shape": "T",
           "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_005_s053",
           "source_csv_row": 54,
-          "shape": "L",
+          "shape": "Q",
           "color": "orange",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_005_s054",
           "source_csv_row": 55,
           "shape": "Q",
-          "color": "orange",
-          "size": "small"
+          "color": "blue",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_005_s055",
           "source_csv_row": 56,
           "shape": "Q",
-          "color": "blue",
+          "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_005_s056",
           "source_csv_row": 57,
           "shape": "Q",
-          "color": "orange",
+          "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_005_s057",
           "source_csv_row": 58,
-          "shape": "O",
+          "shape": "T",
           "color": "blue",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_005_s058",
           "source_csv_row": 59,
-          "shape": "L",
-          "color": "blue",
+          "shape": "T",
+          "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_005_s059",
           "source_csv_row": 60,
-          "shape": "O",
+          "shape": "Q",
           "color": "orange",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_005_s060",
           "source_csv_row": 61,
           "shape": "T",
-          "color": "orange",
+          "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_005_s061",
           "source_csv_row": 62,
-          "shape": "T",
-          "color": "blue",
-          "size": "small"
+          "shape": "O",
+          "color": "orange",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_005_s062",
           "source_csv_row": 63,
-          "shape": "O",
-          "color": "blue",
+          "shape": "Q",
+          "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_005_s063",
           "source_csv_row": 64,
-          "shape": "L",
-          "color": "orange",
+          "shape": "Q",
+          "color": "blue",
           "size": "large"
         },
         {
           "symbol_id": "main_task_005_s064",
           "source_csv_row": 65,
-          "shape": "Q",
+          "shape": "T",
           "color": "blue",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_005_s065",
           "source_csv_row": 66,
           "shape": "T",
-          "color": "blue",
+          "color": "orange",
           "size": "small"
         },
         {
@@ -3982,14 +3982,14 @@
         {
           "symbol_id": "main_task_005_s067",
           "source_csv_row": 68,
-          "shape": "Q",
+          "shape": "T",
           "color": "orange",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_005_s068",
           "source_csv_row": 69,
-          "shape": "O",
+          "shape": "T",
           "color": "orange",
           "size": "small"
         },
@@ -4003,7 +4003,7 @@
         {
           "symbol_id": "main_task_005_s070",
           "source_csv_row": 71,
-          "shape": "Q",
+          "shape": "T",
           "color": "orange",
           "size": "small"
         }
@@ -4013,30 +4013,25 @@
       "predictability_condition": "high",
       "ai_marked_symbol_ids": [
         "main_task_005_s001",
-        "main_task_005_s002",
         "main_task_005_s003",
         "main_task_005_s004",
-        "main_task_005_s009",
+        "main_task_005_s011",
+        "main_task_005_s012",
+        "main_task_005_s016",
         "main_task_005_s017",
-        "main_task_005_s019",
-        "main_task_005_s026",
-        "main_task_005_s027",
-        "main_task_005_s028",
-        "main_task_005_s053",
-        "main_task_005_s057",
-        "main_task_005_s058",
-        "main_task_005_s062",
-        "main_task_005_s063",
-        "main_task_005_s068"
+        "main_task_005_s018",
+        "main_task_005_s033",
+        "main_task_005_s046",
+        "main_task_005_s061"
       ],
       "miss_symbol_ids": [
-        "main_task_005_s059",
-        "main_task_005_s033"
+        "main_task_005_s019",
+        "main_task_005_s002"
       ],
       "false_alarm_symbol_ids": [],
       "error_symbol_ids": [
-        "main_task_005_s059",
-        "main_task_005_s033"
+        "main_task_005_s019",
+        "main_task_005_s002"
       ],
       "balance_score": 0
     },
@@ -17858,7 +17853,7 @@
         "workbook": "Stimuli_log.xlsx",
         "sheet": "PostPO",
         "row": 28,
-        "asset": "Post_PO_Images/visual_search_data_PostPO_27.zip",
+        "asset": "Post_PO_Images/visual_search_data_PostPO_27_v2.zip",
         "generator_settings_row": 44
       },
       "asset_status": "supplied_source",
@@ -17868,7 +17863,7 @@
         {
           "symbol_id": "main_task_027_s001",
           "source_csv_row": 2,
-          "shape": "L",
+          "shape": "O",
           "color": "blue",
           "size": "small"
         },
@@ -17882,114 +17877,114 @@
         {
           "symbol_id": "main_task_027_s003",
           "source_csv_row": 4,
-          "shape": "O",
-          "color": "orange",
-          "size": "large"
+          "shape": "L",
+          "color": "blue",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s004",
           "source_csv_row": 5,
           "shape": "L",
-          "color": "orange",
-          "size": "large"
+          "color": "blue",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s005",
           "source_csv_row": 6,
           "shape": "T",
-          "color": "orange",
+          "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s006",
           "source_csv_row": 7,
-          "shape": "Q",
-          "color": "orange",
-          "size": "small"
+          "shape": "T",
+          "color": "blue",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s007",
           "source_csv_row": 8,
-          "shape": "T",
+          "shape": "Q",
           "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s008",
           "source_csv_row": 9,
-          "shape": "T",
-          "color": "blue",
+          "shape": "L",
+          "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_027_s009",
           "source_csv_row": 10,
           "shape": "T",
-          "color": "orange",
-          "size": "small"
+          "color": "blue",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s010",
           "source_csv_row": 11,
           "shape": "T",
           "color": "orange",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s011",
           "source_csv_row": 12,
-          "shape": "Q",
-          "color": "blue",
-          "size": "small"
-        },
-        {
-          "symbol_id": "main_task_027_s012",
-          "source_csv_row": 13,
           "shape": "T",
           "color": "orange",
           "size": "small"
         },
         {
+          "symbol_id": "main_task_027_s012",
+          "source_csv_row": 13,
+          "shape": "O",
+          "color": "orange",
+          "size": "large"
+        },
+        {
           "symbol_id": "main_task_027_s013",
           "source_csv_row": 14,
-          "shape": "T",
+          "shape": "Q",
           "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s014",
           "source_csv_row": 15,
+          "shape": "T",
+          "color": "blue",
+          "size": "large"
+        },
+        {
+          "symbol_id": "main_task_027_s015",
+          "source_csv_row": 16,
           "shape": "Q",
           "color": "orange",
           "size": "small"
         },
         {
-          "symbol_id": "main_task_027_s015",
-          "source_csv_row": 16,
-          "shape": "T",
+          "symbol_id": "main_task_027_s016",
+          "source_csv_row": 17,
+          "shape": "Q",
           "color": "orange",
           "size": "large"
         },
         {
-          "symbol_id": "main_task_027_s016",
-          "source_csv_row": 17,
-          "shape": "T",
-          "color": "orange",
-          "size": "small"
-        },
-        {
           "symbol_id": "main_task_027_s017",
           "source_csv_row": 18,
-          "shape": "T",
+          "shape": "Q",
           "color": "orange",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s018",
           "source_csv_row": 19,
           "shape": "T",
-          "color": "orange",
-          "size": "large"
+          "color": "blue",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s019",
@@ -18001,8 +17996,8 @@
         {
           "symbol_id": "main_task_027_s020",
           "source_csv_row": 21,
-          "shape": "T",
-          "color": "blue",
+          "shape": "O",
+          "color": "orange",
           "size": "large"
         },
         {
@@ -18010,41 +18005,41 @@
           "source_csv_row": 22,
           "shape": "Q",
           "color": "blue",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s022",
           "source_csv_row": 23,
-          "shape": "Q",
-          "color": "blue",
+          "shape": "T",
+          "color": "orange",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s023",
           "source_csv_row": 24,
-          "shape": "Q",
+          "shape": "T",
           "color": "blue",
           "size": "large"
         },
         {
           "symbol_id": "main_task_027_s024",
           "source_csv_row": 25,
-          "shape": "T",
-          "color": "orange",
+          "shape": "Q",
+          "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s025",
           "source_csv_row": 26,
-          "shape": "Q",
-          "color": "blue",
-          "size": "large"
+          "shape": "T",
+          "color": "orange",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s026",
           "source_csv_row": 27,
-          "shape": "T",
-          "color": "orange",
+          "shape": "Q",
+          "color": "blue",
           "size": "large"
         },
         {
@@ -18057,106 +18052,106 @@
         {
           "symbol_id": "main_task_027_s028",
           "source_csv_row": 29,
-          "shape": "Q",
+          "shape": "T",
           "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_027_s029",
           "source_csv_row": 30,
-          "shape": "Q",
-          "color": "blue",
+          "shape": "T",
+          "color": "orange",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s030",
           "source_csv_row": 31,
           "shape": "T",
-          "color": "orange",
+          "color": "blue",
           "size": "large"
         },
         {
           "symbol_id": "main_task_027_s031",
           "source_csv_row": 32,
-          "shape": "L",
-          "color": "blue",
-          "size": "small"
-        },
-        {
-          "symbol_id": "main_task_027_s032",
-          "source_csv_row": 33,
           "shape": "Q",
           "color": "orange",
           "size": "small"
         },
         {
+          "symbol_id": "main_task_027_s032",
+          "source_csv_row": 33,
+          "shape": "L",
+          "color": "orange",
+          "size": "large"
+        },
+        {
           "symbol_id": "main_task_027_s033",
           "source_csv_row": 34,
           "shape": "Q",
-          "color": "blue",
-          "size": "large"
+          "color": "orange",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s034",
           "source_csv_row": 35,
           "shape": "Q",
           "color": "orange",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s035",
           "source_csv_row": 36,
           "shape": "Q",
-          "color": "orange",
+          "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s036",
           "source_csv_row": 37,
-          "shape": "Q",
+          "shape": "L",
           "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s037",
           "source_csv_row": 38,
-          "shape": "L",
-          "color": "blue",
-          "size": "small"
+          "shape": "T",
+          "color": "orange",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s038",
           "source_csv_row": 39,
           "shape": "T",
-          "color": "blue",
+          "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_027_s039",
           "source_csv_row": 40,
           "shape": "Q",
-          "color": "orange",
-          "size": "large"
+          "color": "blue",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s040",
           "source_csv_row": 41,
-          "shape": "Q",
-          "color": "orange",
-          "size": "small"
+          "shape": "T",
+          "color": "blue",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s041",
           "source_csv_row": 42,
           "shape": "Q",
-          "color": "blue",
+          "color": "orange",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s042",
           "source_csv_row": 43,
-          "shape": "T",
-          "color": "orange",
+          "shape": "O",
+          "color": "blue",
           "size": "large"
         },
         {
@@ -18164,70 +18159,70 @@
           "source_csv_row": 44,
           "shape": "T",
           "color": "blue",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s044",
           "source_csv_row": 45,
-          "shape": "T",
-          "color": "orange",
-          "size": "small"
+          "shape": "Q",
+          "color": "blue",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s045",
           "source_csv_row": 46,
           "shape": "Q",
-          "color": "orange",
-          "size": "small"
+          "color": "blue",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s046",
           "source_csv_row": 47,
           "shape": "T",
-          "color": "blue",
-          "size": "large"
+          "color": "orange",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s047",
           "source_csv_row": 48,
-          "shape": "Q",
-          "color": "blue",
+          "shape": "T",
+          "color": "orange",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s048",
           "source_csv_row": 49,
-          "shape": "Q",
-          "color": "blue",
-          "size": "large"
+          "shape": "T",
+          "color": "orange",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s049",
           "source_csv_row": 50,
-          "shape": "T",
-          "color": "blue",
-          "size": "large"
-        },
-        {
-          "symbol_id": "main_task_027_s050",
-          "source_csv_row": 51,
-          "shape": "Q",
-          "color": "orange",
-          "size": "large"
-        },
-        {
-          "symbol_id": "main_task_027_s051",
-          "source_csv_row": 52,
           "shape": "O",
           "color": "orange",
           "size": "small"
         },
         {
-          "symbol_id": "main_task_027_s052",
-          "source_csv_row": 53,
+          "symbol_id": "main_task_027_s050",
+          "source_csv_row": 51,
+          "shape": "T",
+          "color": "orange",
+          "size": "small"
+        },
+        {
+          "symbol_id": "main_task_027_s051",
+          "source_csv_row": 52,
           "shape": "Q",
           "color": "blue",
-          "size": "large"
+          "size": "small"
+        },
+        {
+          "symbol_id": "main_task_027_s052",
+          "source_csv_row": 53,
+          "shape": "T",
+          "color": "blue",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s053",
@@ -18260,15 +18255,15 @@
         {
           "symbol_id": "main_task_027_s057",
           "source_csv_row": 58,
-          "shape": "Q",
+          "shape": "T",
           "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s058",
           "source_csv_row": 59,
-          "shape": "T",
-          "color": "orange",
+          "shape": "Q",
+          "color": "blue",
           "size": "small"
         },
         {
@@ -18281,23 +18276,23 @@
         {
           "symbol_id": "main_task_027_s060",
           "source_csv_row": 61,
-          "shape": "T",
+          "shape": "Q",
           "color": "blue",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s061",
           "source_csv_row": 62,
-          "shape": "T",
-          "color": "orange",
+          "shape": "Q",
+          "color": "blue",
           "size": "large"
         },
         {
           "symbol_id": "main_task_027_s062",
           "source_csv_row": 63,
-          "shape": "O",
+          "shape": "Q",
           "color": "blue",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s063",
@@ -18309,49 +18304,49 @@
         {
           "symbol_id": "main_task_027_s064",
           "source_csv_row": 65,
-          "shape": "T",
-          "color": "blue",
-          "size": "small"
+          "shape": "Q",
+          "color": "orange",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s065",
           "source_csv_row": 66,
-          "shape": "T",
-          "color": "blue",
+          "shape": "Q",
+          "color": "orange",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s066",
           "source_csv_row": 67,
           "shape": "T",
-          "color": "orange",
+          "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s067",
           "source_csv_row": 68,
           "shape": "T",
-          "color": "blue",
-          "size": "small"
+          "color": "orange",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s068",
           "source_csv_row": 69,
           "shape": "T",
           "color": "blue",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s069",
           "source_csv_row": 70,
-          "shape": "T",
-          "color": "blue",
+          "shape": "Q",
+          "color": "orange",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s070",
           "source_csv_row": 71,
-          "shape": "O",
+          "shape": "T",
           "color": "orange",
           "size": "large"
         },
@@ -18360,28 +18355,28 @@
           "source_csv_row": 72,
           "shape": "T",
           "color": "blue",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s072",
           "source_csv_row": 73,
           "shape": "T",
-          "color": "blue",
+          "color": "orange",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s073",
           "source_csv_row": 74,
-          "shape": "T",
-          "color": "blue",
+          "shape": "Q",
+          "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_027_s074",
           "source_csv_row": 75,
-          "shape": "O",
+          "shape": "L",
           "color": "blue",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s075",
@@ -18394,7 +18389,7 @@
           "symbol_id": "main_task_027_s076",
           "source_csv_row": 77,
           "shape": "Q",
-          "color": "blue",
+          "color": "orange",
           "size": "large"
         },
         {
@@ -18407,8 +18402,8 @@
         {
           "symbol_id": "main_task_027_s078",
           "source_csv_row": 79,
-          "shape": "O",
-          "color": "blue",
+          "shape": "T",
+          "color": "orange",
           "size": "small"
         },
         {
@@ -18416,83 +18411,83 @@
           "source_csv_row": 80,
           "shape": "T",
           "color": "blue",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s080",
           "source_csv_row": 81,
-          "shape": "Q",
+          "shape": "T",
           "color": "blue",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s081",
           "source_csv_row": 82,
-          "shape": "Q",
+          "shape": "T",
           "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_027_s082",
           "source_csv_row": 83,
-          "shape": "L",
-          "color": "orange",
-          "size": "large"
+          "shape": "Q",
+          "color": "blue",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s083",
           "source_csv_row": 84,
-          "shape": "T",
-          "color": "orange",
+          "shape": "Q",
+          "color": "blue",
           "size": "large"
         },
         {
           "symbol_id": "main_task_027_s084",
           "source_csv_row": 85,
-          "shape": "T",
-          "color": "orange",
+          "shape": "O",
+          "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s085",
           "source_csv_row": 86,
-          "shape": "Q",
-          "color": "blue",
-          "size": "large"
+          "shape": "T",
+          "color": "orange",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s086",
           "source_csv_row": 87,
-          "shape": "Q",
-          "color": "orange",
-          "size": "small"
+          "shape": "T",
+          "color": "blue",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s087",
           "source_csv_row": 88,
           "shape": "Q",
-          "color": "blue",
+          "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_027_s088",
           "source_csv_row": 89,
-          "shape": "T",
+          "shape": "Q",
           "color": "blue",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s089",
           "source_csv_row": 90,
           "shape": "T",
-          "color": "orange",
-          "size": "small"
+          "color": "blue",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s090",
           "source_csv_row": 91,
           "shape": "T",
-          "color": "blue",
+          "color": "orange",
           "size": "large"
         },
         {
@@ -18500,7 +18495,7 @@
           "source_csv_row": 92,
           "shape": "Q",
           "color": "orange",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s092",
@@ -18513,57 +18508,57 @@
           "symbol_id": "main_task_027_s093",
           "source_csv_row": 94,
           "shape": "Q",
-          "color": "orange",
-          "size": "small"
+          "color": "blue",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s094",
           "source_csv_row": 95,
           "shape": "Q",
           "color": "orange",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s095",
           "source_csv_row": 96,
           "shape": "Q",
-          "color": "blue",
+          "color": "orange",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s096",
           "source_csv_row": 97,
           "shape": "Q",
-          "color": "orange",
-          "size": "small"
+          "color": "blue",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_027_s097",
           "source_csv_row": 98,
-          "shape": "L",
+          "shape": "T",
           "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_027_s098",
           "source_csv_row": 99,
-          "shape": "Q",
-          "color": "blue",
-          "size": "large"
+          "shape": "T",
+          "color": "orange",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s099",
           "source_csv_row": 100,
           "shape": "T",
-          "color": "orange",
-          "size": "large"
+          "color": "blue",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_027_s100",
           "source_csv_row": 101,
           "shape": "T",
           "color": "blue",
-          "size": "small"
+          "size": "large"
         }
       ],
       "seed": 20260909,
@@ -18574,15 +18569,15 @@
         "main_task_027_s002",
         "main_task_027_s003",
         "main_task_027_s004",
-        "main_task_027_s031",
-        "main_task_027_s037",
-        "main_task_027_s051",
-        "main_task_027_s062",
-        "main_task_027_s070",
+        "main_task_027_s008",
+        "main_task_027_s012",
+        "main_task_027_s020",
+        "main_task_027_s032",
+        "main_task_027_s036",
+        "main_task_027_s042",
+        "main_task_027_s049",
         "main_task_027_s074",
-        "main_task_027_s078",
-        "main_task_027_s082",
-        "main_task_027_s097"
+        "main_task_027_s084"
       ],
       "miss_symbol_ids": [],
       "false_alarm_symbol_ids": [],
@@ -18596,7 +18591,7 @@
       "image_path": "data/generated/assets/main_task_028/stimulus.jpg",
       "symbol_table_path": "data/generated/assets/main_task_028/symbols.csv",
       "specified_total_symbols": 100,
-      "specified_targets": 3,
+      "specified_targets": 8,
       "specified_misses": 2,
       "specified_false_alarms": 1,
       "agent_verdict": "Pass",
@@ -18604,45 +18599,45 @@
         "workbook": "Stimuli_log.xlsx",
         "sheet": "PostPO",
         "row": 29,
-        "asset": "Post_PO_Images/visual_search_data_PostPO_28.zip",
+        "asset": "Post_PO_Images/visual_search_data_PostPO_28_v2.zip",
         "generator_settings_row": 45
       },
       "asset_status": "supplied_source",
-      "specified_agent_marked": 2,
-      "specified_hits": 1,
+      "specified_agent_marked": 7,
+      "specified_hits": 6,
       "symbols": [
         {
           "symbol_id": "main_task_028_s001",
           "source_csv_row": 2,
-          "shape": "O",
-          "color": "orange",
-          "size": "large"
-        },
-        {
-          "symbol_id": "main_task_028_s002",
-          "source_csv_row": 3,
-          "shape": "L",
-          "color": "orange",
-          "size": "large"
-        },
-        {
-          "symbol_id": "main_task_028_s003",
-          "source_csv_row": 4,
           "shape": "L",
           "color": "blue",
           "size": "small"
         },
         {
-          "symbol_id": "main_task_028_s004",
-          "source_csv_row": 5,
-          "shape": "Q",
+          "symbol_id": "main_task_028_s002",
+          "source_csv_row": 3,
+          "shape": "L",
+          "color": "blue",
+          "size": "large"
+        },
+        {
+          "symbol_id": "main_task_028_s003",
+          "source_csv_row": 4,
+          "shape": "O",
           "color": "orange",
           "size": "small"
         },
         {
+          "symbol_id": "main_task_028_s004",
+          "source_csv_row": 5,
+          "shape": "L",
+          "color": "orange",
+          "size": "large"
+        },
+        {
           "symbol_id": "main_task_028_s005",
           "source_csv_row": 6,
-          "shape": "Q",
+          "shape": "T",
           "color": "orange",
           "size": "large"
         },
@@ -18656,8 +18651,8 @@
         {
           "symbol_id": "main_task_028_s007",
           "source_csv_row": 8,
-          "shape": "Q",
-          "color": "orange",
+          "shape": "T",
+          "color": "blue",
           "size": "large"
         },
         {
@@ -18677,36 +18672,36 @@
         {
           "symbol_id": "main_task_028_s010",
           "source_csv_row": 11,
-          "shape": "T",
-          "color": "blue",
+          "shape": "Q",
+          "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_028_s011",
           "source_csv_row": 12,
-          "shape": "Q",
-          "color": "orange",
+          "shape": "T",
+          "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_028_s012",
           "source_csv_row": 13,
-          "shape": "T",
-          "color": "blue",
+          "shape": "Q",
+          "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_028_s013",
           "source_csv_row": 14,
-          "shape": "Q",
-          "color": "orange",
+          "shape": "T",
+          "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_028_s014",
           "source_csv_row": 15,
           "shape": "Q",
-          "color": "orange",
+          "color": "blue",
           "size": "large"
         },
         {
@@ -18719,16 +18714,16 @@
         {
           "symbol_id": "main_task_028_s016",
           "source_csv_row": 17,
-          "shape": "T",
-          "color": "blue",
-          "size": "large"
+          "shape": "Q",
+          "color": "orange",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s017",
           "source_csv_row": 18,
-          "shape": "Q",
+          "shape": "T",
           "color": "orange",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s018",
@@ -18748,7 +18743,7 @@
           "symbol_id": "main_task_028_s020",
           "source_csv_row": 21,
           "shape": "Q",
-          "color": "orange",
+          "color": "blue",
           "size": "small"
         },
         {
@@ -18756,12 +18751,12 @@
           "source_csv_row": 22,
           "shape": "T",
           "color": "blue",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s022",
           "source_csv_row": 23,
-          "shape": "Q",
+          "shape": "T",
           "color": "orange",
           "size": "large"
         },
@@ -18769,42 +18764,42 @@
           "symbol_id": "main_task_028_s023",
           "source_csv_row": 24,
           "shape": "T",
-          "color": "blue",
+          "color": "orange",
           "size": "small"
         },
         {
           "symbol_id": "main_task_028_s024",
           "source_csv_row": 25,
-          "shape": "Q",
-          "color": "orange",
-          "size": "small"
+          "shape": "T",
+          "color": "blue",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_028_s025",
           "source_csv_row": 26,
-          "shape": "Q",
+          "shape": "T",
           "color": "orange",
           "size": "small"
         },
         {
           "symbol_id": "main_task_028_s026",
           "source_csv_row": 27,
-          "shape": "T",
-          "color": "blue",
+          "shape": "Q",
+          "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_028_s027",
           "source_csv_row": 28,
-          "shape": "T",
+          "shape": "Q",
           "color": "blue",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s028",
           "source_csv_row": 29,
           "shape": "Q",
-          "color": "orange",
+          "color": "blue",
           "size": "small"
         },
         {
@@ -18824,29 +18819,29 @@
         {
           "symbol_id": "main_task_028_s031",
           "source_csv_row": 32,
-          "shape": "Q",
+          "shape": "T",
           "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_028_s032",
           "source_csv_row": 33,
-          "shape": "T",
+          "shape": "Q",
           "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_028_s033",
           "source_csv_row": 34,
-          "shape": "Q",
-          "color": "orange",
-          "size": "small"
+          "shape": "T",
+          "color": "blue",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_028_s034",
           "source_csv_row": 35,
           "shape": "T",
-          "color": "blue",
+          "color": "orange",
           "size": "large"
         },
         {
@@ -18860,83 +18855,83 @@
           "symbol_id": "main_task_028_s036",
           "source_csv_row": 37,
           "shape": "T",
-          "color": "blue",
+          "color": "orange",
           "size": "small"
         },
         {
           "symbol_id": "main_task_028_s037",
           "source_csv_row": 38,
-          "shape": "Q",
-          "color": "orange",
-          "size": "small"
+          "shape": "T",
+          "color": "blue",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_028_s038",
           "source_csv_row": 39,
           "shape": "Q",
           "color": "orange",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_028_s039",
           "source_csv_row": 40,
           "shape": "T",
-          "color": "blue",
-          "size": "small"
+          "color": "orange",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_028_s040",
           "source_csv_row": 41,
-          "shape": "T",
+          "shape": "Q",
           "color": "blue",
           "size": "large"
         },
         {
           "symbol_id": "main_task_028_s041",
           "source_csv_row": 42,
-          "shape": "Q",
-          "color": "orange",
+          "shape": "T",
+          "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_028_s042",
           "source_csv_row": 43,
           "shape": "T",
-          "color": "blue",
+          "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_028_s043",
           "source_csv_row": 44,
           "shape": "Q",
-          "color": "orange",
+          "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_028_s044",
           "source_csv_row": 45,
-          "shape": "T",
+          "shape": "O",
           "color": "blue",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_028_s045",
           "source_csv_row": 46,
           "shape": "T",
           "color": "blue",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s046",
           "source_csv_row": 47,
           "shape": "T",
-          "color": "blue",
+          "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_028_s047",
           "source_csv_row": 48,
-          "shape": "T",
+          "shape": "Q",
           "color": "blue",
           "size": "small"
         },
@@ -18944,27 +18939,27 @@
           "symbol_id": "main_task_028_s048",
           "source_csv_row": 49,
           "shape": "Q",
-          "color": "orange",
-          "size": "large"
+          "color": "blue",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s049",
           "source_csv_row": 50,
-          "shape": "Q",
+          "shape": "T",
           "color": "orange",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s050",
           "source_csv_row": 51,
           "shape": "Q",
           "color": "orange",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s051",
           "source_csv_row": 52,
-          "shape": "Q",
+          "shape": "T",
           "color": "orange",
           "size": "large"
         },
@@ -18972,76 +18967,76 @@
           "symbol_id": "main_task_028_s052",
           "source_csv_row": 53,
           "shape": "Q",
-          "color": "orange",
+          "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_028_s053",
           "source_csv_row": 54,
-          "shape": "Q",
+          "shape": "T",
           "color": "orange",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_028_s054",
           "source_csv_row": 55,
-          "shape": "Q",
-          "color": "orange",
+          "shape": "T",
+          "color": "blue",
           "size": "small"
         },
         {
           "symbol_id": "main_task_028_s055",
           "source_csv_row": 56,
           "shape": "Q",
-          "color": "orange",
-          "size": "large"
+          "color": "blue",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s056",
           "source_csv_row": 57,
           "shape": "Q",
-          "color": "orange",
+          "color": "blue",
           "size": "large"
         },
         {
           "symbol_id": "main_task_028_s057",
           "source_csv_row": 58,
           "shape": "Q",
-          "color": "orange",
-          "size": "large"
+          "color": "blue",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s058",
           "source_csv_row": 59,
-          "shape": "T",
+          "shape": "Q",
           "color": "blue",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s059",
           "source_csv_row": 60,
           "shape": "Q",
-          "color": "orange",
-          "size": "large"
+          "color": "blue",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s060",
           "source_csv_row": 61,
-          "shape": "T",
-          "color": "blue",
-          "size": "large"
-        },
-        {
-          "symbol_id": "main_task_028_s061",
-          "source_csv_row": 62,
           "shape": "Q",
           "color": "orange",
           "size": "small"
         },
         {
+          "symbol_id": "main_task_028_s061",
+          "source_csv_row": 62,
+          "shape": "T",
+          "color": "blue",
+          "size": "large"
+        },
+        {
           "symbol_id": "main_task_028_s062",
           "source_csv_row": 63,
-          "shape": "T",
+          "shape": "Q",
           "color": "blue",
           "size": "small"
         },
@@ -19049,7 +19044,7 @@
           "symbol_id": "main_task_028_s063",
           "source_csv_row": 64,
           "shape": "T",
-          "color": "blue",
+          "color": "orange",
           "size": "small"
         },
         {
@@ -19062,7 +19057,7 @@
         {
           "symbol_id": "main_task_028_s065",
           "source_csv_row": 66,
-          "shape": "T",
+          "shape": "Q",
           "color": "blue",
           "size": "small"
         },
@@ -19076,50 +19071,50 @@
         {
           "symbol_id": "main_task_028_s067",
           "source_csv_row": 68,
-          "shape": "Q",
-          "color": "orange",
+          "shape": "T",
+          "color": "blue",
           "size": "large"
         },
         {
           "symbol_id": "main_task_028_s068",
           "source_csv_row": 69,
           "shape": "T",
-          "color": "blue",
+          "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_028_s069",
           "source_csv_row": 70,
-          "shape": "T",
-          "color": "blue",
-          "size": "large"
-        },
-        {
-          "symbol_id": "main_task_028_s070",
-          "source_csv_row": 71,
-          "shape": "T",
+          "shape": "Q",
           "color": "blue",
           "size": "small"
         },
         {
+          "symbol_id": "main_task_028_s070",
+          "source_csv_row": 71,
+          "shape": "Q",
+          "color": "blue",
+          "size": "large"
+        },
+        {
           "symbol_id": "main_task_028_s071",
           "source_csv_row": 72,
-          "shape": "T",
+          "shape": "Q",
           "color": "blue",
           "size": "large"
         },
         {
           "symbol_id": "main_task_028_s072",
           "source_csv_row": 73,
-          "shape": "Q",
+          "shape": "T",
           "color": "orange",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s073",
           "source_csv_row": 74,
           "shape": "T",
-          "color": "blue",
+          "color": "orange",
           "size": "large"
         },
         {
@@ -19127,14 +19122,14 @@
           "source_csv_row": 75,
           "shape": "T",
           "color": "blue",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s075",
           "source_csv_row": 76,
           "shape": "Q",
           "color": "orange",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_028_s076",
@@ -19148,35 +19143,35 @@
           "source_csv_row": 78,
           "shape": "T",
           "color": "blue",
-          "size": "large"
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s078",
           "source_csv_row": 79,
-          "shape": "T",
-          "color": "blue",
-          "size": "small"
-        },
-        {
-          "symbol_id": "main_task_028_s079",
-          "source_csv_row": 80,
           "shape": "Q",
           "color": "orange",
           "size": "large"
         },
         {
+          "symbol_id": "main_task_028_s079",
+          "source_csv_row": 80,
+          "shape": "O",
+          "color": "orange",
+          "size": "small"
+        },
+        {
           "symbol_id": "main_task_028_s080",
           "source_csv_row": 81,
-          "shape": "Q",
+          "shape": "T",
           "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_028_s081",
           "source_csv_row": 82,
-          "shape": "T",
-          "color": "blue",
-          "size": "small"
+          "shape": "Q",
+          "color": "orange",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_028_s082",
@@ -19190,12 +19185,12 @@
           "source_csv_row": 84,
           "shape": "Q",
           "color": "orange",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_028_s084",
           "source_csv_row": 85,
-          "shape": "Q",
+          "shape": "L",
           "color": "orange",
           "size": "small"
         },
@@ -19209,30 +19204,30 @@
         {
           "symbol_id": "main_task_028_s086",
           "source_csv_row": 87,
-          "shape": "Q",
-          "color": "orange",
-          "size": "small"
+          "shape": "T",
+          "color": "blue",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_028_s087",
           "source_csv_row": 88,
-          "shape": "T",
+          "shape": "Q",
           "color": "blue",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_028_s088",
           "source_csv_row": 89,
-          "shape": "T",
-          "color": "blue",
-          "size": "small"
+          "shape": "Q",
+          "color": "orange",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_028_s089",
           "source_csv_row": 90,
-          "shape": "T",
+          "shape": "Q",
           "color": "blue",
-          "size": "small"
+          "size": "large"
         },
         {
           "symbol_id": "main_task_028_s090",
@@ -19252,84 +19247,89 @@
           "symbol_id": "main_task_028_s092",
           "source_csv_row": 93,
           "shape": "T",
-          "color": "blue",
-          "size": "large"
+          "color": "orange",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s093",
           "source_csv_row": 94,
-          "shape": "T",
-          "color": "blue",
-          "size": "small"
+          "shape": "Q",
+          "color": "orange",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_028_s094",
           "source_csv_row": 95,
-          "shape": "Q",
+          "shape": "T",
           "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_028_s095",
           "source_csv_row": 96,
-          "shape": "T",
-          "color": "blue",
-          "size": "large"
+          "shape": "Q",
+          "color": "orange",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s096",
           "source_csv_row": 97,
-          "shape": "Q",
-          "color": "orange",
-          "size": "small"
+          "shape": "O",
+          "color": "blue",
+          "size": "large"
         },
         {
           "symbol_id": "main_task_028_s097",
           "source_csv_row": 98,
           "shape": "Q",
-          "color": "orange",
-          "size": "large"
+          "color": "blue",
+          "size": "small"
         },
         {
           "symbol_id": "main_task_028_s098",
           "source_csv_row": 99,
           "shape": "T",
-          "color": "blue",
+          "color": "orange",
           "size": "small"
         },
         {
           "symbol_id": "main_task_028_s099",
           "source_csv_row": 100,
-          "shape": "T",
-          "color": "blue",
+          "shape": "Q",
+          "color": "orange",
           "size": "large"
         },
         {
           "symbol_id": "main_task_028_s100",
           "source_csv_row": 101,
           "shape": "T",
-          "color": "blue",
-          "size": "small"
+          "color": "orange",
+          "size": "large"
         }
       ],
       "seed": 20260909,
       "preprocessing_algorithm": "predictability-v1",
       "predictability_condition": "high",
       "ai_marked_symbol_ids": [
-        "main_task_028_s003",
-        "main_task_028_s061"
+        "main_task_028_s001",
+        "main_task_028_s002",
+        "main_task_028_s044",
+        "main_task_028_s046",
+        "main_task_028_s079",
+        "main_task_028_s084",
+        "main_task_028_s096"
       ],
       "miss_symbol_ids": [
-        "main_task_028_s002",
-        "main_task_028_s001"
+        "main_task_028_s003",
+        "main_task_028_s004"
       ],
       "false_alarm_symbol_ids": [
-        "main_task_028_s061"
+        "main_task_028_s046"
       ],
       "error_symbol_ids": [
-        "main_task_028_s061",
-        "main_task_028_s002",
-        "main_task_028_s001"
+        "main_task_028_s003",
+        "main_task_028_s004",
+        "main_task_028_s046"
       ],
       "balance_score": 2
     },
@@ -20101,18 +20101,18 @@
         "main_task_029_s004",
         "main_task_029_s021",
         "main_task_029_s023",
+        "main_task_029_s033",
         "main_task_029_s035",
         "main_task_029_s043",
         "main_task_029_s067",
-        "main_task_029_s072",
         "main_task_029_s103"
       ],
       "miss_symbol_ids": [],
       "false_alarm_symbol_ids": [
-        "main_task_029_s072"
+        "main_task_029_s033"
       ],
       "error_symbol_ids": [
-        "main_task_029_s072"
+        "main_task_029_s033"
       ],
       "balance_score": 2
     },

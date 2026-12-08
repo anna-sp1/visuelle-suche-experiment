@@ -109,7 +109,8 @@ for (const version of [1, 2, 3, 4]) {
                 s.tick(2000);
                 const panel = s.document.getElementById('ai-agent-verdict');
                 assert.equal(panel.innerHTML, s.context.verdictHtml(verdict));
-                assert.match(panel.innerHTML, new RegExp(`Final verdict:.*${verdict.toUpperCase()}`));
+                assert.match(panel.innerHTML, new RegExp(verdict.toUpperCase()));
+                assert.doesNotMatch(panel.innerHTML, /Final verdict/);
                 assert.ok(panel.classList.contains(verdict === 'Pass' ? 'ai-verdict-pass' : 'ai-verdict-reject'));
                 // Both test verdicts have 10 rings. REJECT must never be recomputed as PASS.
                 const wrapper = s.document.getElementById('ai-image-wrapper');
@@ -273,7 +274,8 @@ test('Pass/Reject before the verdict: click ignored, accepted once the verdict i
     s.document.getElementById('ai-pass').click();
     assert.equal(s.finished.length, 0);
     s.tick(3000);
-    assert.match(s.document.getElementById('ai-agent-verdict').innerHTML, /Final verdict:/);
+    assert.match(s.document.getElementById('ai-agent-verdict').innerHTML, /verdict-value/);
+    assert.match(s.document.getElementById('ai-search-status').innerHTML, /Verdict submitted/);
     s.document.getElementById('ai-pass').click();
     assert.equal(s.finished.length, 1);
     assert.equal(s.finished[0].responded_before_ai_verdict, undefined);
@@ -311,8 +313,8 @@ test('search log (27.11./30.11./03.12.2026): opened via the status line, collaps
     assert.equal(texts[1], 'Checking light areas for small Os');
     assert.equal(texts[35], 'Checking dark areas for large Ls');
     assert.ok(texts.every(t => !/none|found|marked|defect/i.test(t)));
-    // 03.12.2026: after the search "Search complete" replaces "Searching"; the last area line stays as the log toggle.
-    assert.match(s.document.getElementById('ai-search-status').innerHTML, /Search complete/);
+    // 03.12.2026: after the search "Verdict submitted" (04.12.2026, formerly "Search complete") replaces "Searching"; the last area line stays as the log toggle.
+    assert.match(s.document.getElementById('ai-search-status').innerHTML, /Verdict submitted/);
     assert.match(s.document.getElementById('ai-search-step').innerHTML, /Area 4 of 4/);
     s.advance(100);
     s.document.getElementById('ai-pass').click();
@@ -364,7 +366,7 @@ test('error explanation (02.12.2026): same vague cause in both conditions, High 
     const src = fs.readFileSync(path.join(__dirname, '..', 'experiment.js'), 'utf8');
     const fn = src.slice(src.indexOf('function errorExplanation()'), src.indexOf('const ai_mistakes_trial'));
     for (const [mode, expected] of [['low', /^Its errors result from technical limitations of its image analysis that cannot be fully eliminated\.$/],
-                                    ['high', /cannot be fully eliminated and mainly lead to errors on <span style="color:#C25E00;">orange<\/span> symbols \(missed defects or falsely marked symbols\)\.$/]]) {
+                                    ['high', /cannot be fully eliminated and mainly lead to errors on <span style="color:#C25E00;">orange<\/span> symbols\.$/]]) {
         const ctx = vm.createContext({ condition: { predictabilityCondition: mode } });
         assert.match(vm.runInContext(`${fn}; errorExplanation()`, ctx), expected);
     }

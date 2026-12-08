@@ -14,7 +14,7 @@ Eine Zeile je abgeschlossenem jsPsych-Trial, UTF-8, CSV mit doppelten Anfuehrung
 | agent_id | DA02 bei Standard; uppercase Teilnehmer-Agent-ID bei Customization, zuvor null. jsPsych addProperties ergaenzt auch vorhandene Zeilen. |
 | wearing_glasses | 1=benoetigt und traegt Sehhilfe; 0=benoetigt keine. Kein Yes/No-Surveyitem. |
 | record_index | 1-basierter Exportzeilenindex |
-| phase | one_sitting_info (Hinweis nach der Einwilligung, seit 19.11.2026), manual_training, ai_practice, main_task; pre_perceptions, post_perceptions, final_perceptions, ai_perceptions, final_pattern_probe; pre_perceptions_intro, main_task_transition, post_task_intro, responsibility_scenario, final_questionnaire_intro, submission. Aeltere Einfuehrungsseiten haben ggf. keine phase. |
+| phase | one_sitting_info (Hinweis nach der Einwilligung, seit 19.11.2026), read_carefully_info (Hinweis „read all instructions carefully“ vor der Coverstory, seit 04.12.2026), manual_training, ai_practice, main_task; pre_perceptions, post_perceptions, final_perceptions, ai_perceptions, final_pattern_probe; pre_perceptions_intro, main_task_transition, post_task_intro, responsibility_scenario, final_questionnaire_intro, submission. Aeltere Einfuehrungsseiten haben ggf. keine phase. |
 | scale | ownership, satisfaction, trust, responsibility, manipulation, attitude bei Skalen |
 | trial_index | Training 1-5, AI Practice 1-10, Main 1-30; sonst jsPsych-Index |
 | trial_type, internal_node_id, time_elapsed | jsPsych Pluginname, Timeline-Knoten-ID und kumulative Millisekunden (soweit vom Plugin geliefert) |
@@ -36,7 +36,7 @@ Eine Zeile je abgeschlossenem jsPsych-Trial, UTF-8, CSV mit doppelten Anfuehrung
 | preprocessing_seed | Fester Seed des generierten Plans |
 | miss_symbol_ids, false_alarm_symbol_ids, ai_marked_symbol_ids, error_symbol_ids | JSON-Listen konkreter IDs; nur diese mehrwertigen Zuordnungen bleiben JSON |
 | submitted | true auf der Abschlusszeile nach Submit |
-| participant_feedback | Optionaler Freitext auf der Debriefing-Seite (Zeile mit phase `submission`, seit 27.11.2026), höchstens 2000 Zeichen, leer wenn nichts eingegeben. Bei Widerruf wird nichts gespeichert. Ältere Pilotdaten: `pilot_feedback` (eigene Seite, nur mit `feedback=1`). |
+| participant_feedback | Optionaler Freitext auf der Debriefing-Seite (Zeile mit phase `submission`, seit 27.11.2026; seit 04.12.2026 unter dem Widerrufsblock), höchstens 2000 Zeichen, leer wenn nichts eingegeben. Bei Widerruf wird nichts gespeichert. Ältere Pilotdaten: `pilot_feedback` (eigene Seite, nur mit `feedback=1`). |
 
 ## Survey-Spalten
 
@@ -64,7 +64,7 @@ Alle folgenden Likert-Felder sind ganzzahlig 1-7. Pluginindices 0-6 werden einma
 
 Anker (alle Stufen verbalisiert): 1=Strongly disagree, 2=Disagree, 3=Somewhat disagree, 4=Neither agree nor disagree, 5=Somewhat agree, 6=Agree, 7=Strongly agree; nur AI attitude: 1=Not at all, 7=Definitely.
 
-Pattern-Spalten (Erkennen der Muster, alle Bedingungen): defect_pattern_choice = dark/light/no_difference (richtig: dark, Defekte liegen überwiegend auf dunklem Hintergrund); ai_error_pattern_choice = orange/blue/no_difference (richtig: orange in High, no_difference in Low, dort sind die KI-Fehler exakt 50/50 verteilt). *_choice_order = gezeigte Reihenfolge der Optionen (die ersten beiden pro Person zufällig, no_difference immer zuletzt). *_confidence = Sicherheit in die vorherige Antwort, 1 (not at all confident) bis 7 (very confident). Die Fragen stehen als Bestwette ("Even if you are not sure, please give your best guess") nach den Manipulationsitems; es gibt keine Ja/Nein- oder Freitextfrage mehr.
+Pattern-Spalten (Erkennen der Muster, alle Bedingungen): defect_pattern_choice = dark/light/no_difference (richtig: dark, Defekte liegen überwiegend auf dunklem Hintergrund); ai_error_pattern_choice = orange/blue/no_difference (richtig: orange in High, no_difference in Low, dort sind die KI-Fehler exakt 50/50 verteilt). *_choice_order = gezeigte Reihenfolge der Optionen (die ersten beiden pro Person zufällig, no_difference immer zuletzt). *_confidence = Sicherheit in die Antwort, 1 (not at all confident) bis 7 (very confident). Seit 04.12.2026 stehen Wahl (Antworten zum Ankreuzen) und Sicherheit ("How confident are you in your answer?") auf derselben Seite; *_choice, *_choice_order und *_confidence stehen daher in derselben Zeile (phase `final_pattern_probe`, eine Zeile je Musterfrage statt zwei). Die Fragen stehen als Bestwette ("Even if you are not sure, please give your best guess") nach den Manipulationsitems; es gibt keine Ja/Nein- oder Freitextfrage mehr.
 
 Seit 30.11.2026 lautet die Frage zu `ai_error_pattern_choice` „On which colour did the agent more often mark symbols incorrectly or miss defects?“ (Antworten „Orange symbols“ / „Blue symbols“ / „No difference“; gespeicherte Werte unverändert orange/blue/no_difference). Vorher: „Which findings did the agent get wrong more often?“. Weil High jetzt vorab den Hinweis „mostly on orange symbols“ bekommt, prüft die Frage in erster Linie, ob der Hinweis verstanden und behalten wurde, nicht mehr, ob das Muster selbst bemerkt wurde.
 

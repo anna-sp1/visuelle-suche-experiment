@@ -149,7 +149,7 @@ const glasses_check_trial = {
 // ab hier ist auch die Browser-Warnung beim Verlassen/Neuladen aktiv.
 const one_sitting_trial = {
     type: jsPsychHtmlButtonResponse,
-    stimulus: `<div><h2 class="before-start-title" style="margin-top:0;">Before you start</h2>
+    stimulus: `<div><h2 class="before-start-title" style="margin-top:0;">Before You Start</h2>
         <p>Please complete the study in one sitting. It takes about 35–45 minutes.</p>
         <p>Do not reload this page or use your browser's back button, as this would end the study.</p>
         <p style="margin-bottom:24px">When you click <strong>Next</strong>, the study switches to full-screen mode. Please stay in full-screen mode until the end.</p></div>`,
@@ -172,6 +172,18 @@ let intro_timeline = [
     one_sitting_trial, // Hinweis: in einem Zug, nicht neu laden
     glasses_check_trial, // <--- Startbildschirm mit Brillen-Abfrage
     {
+        // 04.12.2026: short request to read the instructions carefully, right before the cover story.
+        type: jsPsychHtmlButtonResponse,
+        stimulus: createInfoScreen(
+            "Instructions",
+            `<p>On the following pages, you will learn about the task and the AI agent you will work with.</p>
+             <p>Please read all instructions carefully. You will need this information to complete the task.</p>`
+        ),
+        choices: [],
+        data: { phase: 'read_carefully_info' },
+        on_load: () => document.getElementById('custom-next-btn').addEventListener('click', () => jsPsych.finishTrial())
+    },
+    {
         // Text 1
         type: jsPsychHtmlButtonResponse,
         stimulus: createInfoScreen(
@@ -190,7 +202,7 @@ let intro_timeline = [
             "The Task", 
             `<p>You will view component images one by one. Your task is to classify each part based on its defects.</p>
              <p>An <strong>L</strong> or an <strong>O</strong> is a defect. Ignore all other letters. Orange and blue letters as well as large and small ones are equally important.</p>
-             <p>Flag a component as <strong><i style="color: #d9534f;">Reject</i></strong> if it contains <strong style="color: #d9534f;">more than 10</strong> defects. Otherwise, flag it as <strong><i style="color: #5cb85c;">Pass</i></strong>.</p>
+             <p>Flag a component as ${REJECT_WORD} if it contains <strong>more than 10</strong> defects. Otherwise, flag it as ${PASS_WORD}.</p>
              <p>During practice, you can click on defects to mark them for easier counting. Click again to deselect.</p>`
         ),
         choices: [], 
@@ -206,8 +218,8 @@ let intro_timeline = [
                  <p>Later in the study, you will work with an AI agent that also follows a search strategy. While practicing, pay attention to how you search the images: where do you start, and what do you look for first? Marking the defects as you find them can help you notice your own search order.</p>
                  <p>Use the buttons below to classify each component:</p>
                  <ul style="display: inline-block; text-align: left; margin: 10px auto;">
-                     <li><strong><i style="color: #5cb85c;">Pass</i></strong>: 10 or less defects</li>
-                     <li><strong><i style="color: #d9534f;">Reject</i></strong>: more than 10 defects</li>
+                     <li>${PASS_WORD}: 10 or less defects</li>
+                     <li>${REJECT_WORD}: more than 10 defects</li>
                  </ul>
                  <p>Defects are <strong>Ls</strong> and <strong>Os</strong>.</p>
              </div>`, 
@@ -246,8 +258,8 @@ for (let t = 1; t <= ANZAHL_TRAINING_RUNDEN; t++) {
                     <p class="training-hint">You can click anywhere on the image to place a marker as a counting aid.</p>
                     <p class="training-hint">You can click on an existing marker to remove it.</p>
                     <p class="decision-criteria">
-                            <b><i style="color:#2e7d5b;">Pass</i></b>: 10 or less defects<br>
-                            <b><i style="color:#c0392b;">Reject</i></b>: more than 10 defects
+                            ${PASS_WORD}: 10 or less defects<br>
+                            ${REJECT_WORD}: more than 10 defects
                             <span class="criteria-note">Defects are <b>L</b>s and <b>O</b>s.</span>
                         </p>
                     <div class="button-container">
@@ -336,6 +348,7 @@ const practice_finished_trial = {
     type: jsPsychHtmlButtonResponse,
     stimulus: `
     <div style="background:#0f172a; padding: 60px 40px; color:white; font-family:sans-serif; text-align:center; border-radius: 8px; max-width: 700px; margin: 40px auto;">
+        <h2 class="page-title">The AI Agent</h2>
         <p style="font-size: 24px; line-height: 1.4; margin-bottom: 30px;">
             You have finished the practice.
         </p>
